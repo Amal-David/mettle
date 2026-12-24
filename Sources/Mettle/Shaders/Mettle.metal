@@ -96,6 +96,14 @@ fragment float4 fm_composite(VertexOut in [[stage_in]],
     return source.read(p) * (coverage * options.x);
 }
 
+// place: offset, scale and opacity. Target pixel times scale plus offset gives the layer pixel.
+fragment float4 fm_blurred(VertexOut in [[stage_in]],
+                          texture2d<float> layer [[texture(0)]],
+                          constant float4 &place [[buffer(0)]]) {
+    constexpr sampler pixels(coord::pixel, address::clamp_to_zero, filter::linear);
+    return layer.sample(pixels, in.position.xy * place.z + place.xy) * place.w;
+}
+
 struct Shadow { float4 color; float4 offsets; float4 mode; };
 fragment float4 fm_shadow(VertexOut in [[stage_in]],
                          texture2d<float> silhouette [[texture(0)]],

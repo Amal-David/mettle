@@ -87,12 +87,14 @@ public struct Node: Codable, Sendable {
     public var children: [Node]
     /// Painted in order, so later shadows cover earlier ones. Requires format version 3.
     public var shadows: [Shadow]?
+    /// Radius that blurs everything this layer paints, its shadows included. Requires format version 5.
+    public var blur: Double?
     public init(id: String, name: String = "", transform: Affine = .identity,
                 size: Point = Point(100,100), opacity: Double = 1, origin: Point = Point(),
                 draws: [Draw] = [], clip: [VectorPath] = [], bindings: [MettleBinding] = [], children: [Node] = [],
-                shadows: [Shadow]? = nil) {
+                shadows: [Shadow]? = nil, blur: Double? = nil) {
         self.id = id; self.name = name; self.transform = transform; self.size = size; self.opacity = opacity
-        self.origin = origin; self.draws = draws; self.clip = clip; self.bindings = bindings; self.children = children; self.shadows = shadows
+        self.origin = origin; self.draws = draws; self.clip = clip; self.bindings = bindings; self.children = children; self.shadows = shadows; self.blur = blur
     }
 }
 public struct MettleScene: Codable, Sendable {
@@ -127,7 +129,7 @@ public struct SceneDocument: Codable, Sendable {
     public var scenes: [MettleScene]
     public var diagnostics: [Diagnostic]
     public init(scenes: [MettleScene], diagnostics: [Diagnostic] = []) {
-        self.format = "figma-metal"; self.version = scenes.contains { $0.images != nil } ? 4 : scenes.contains { $0.root.hasShadows } ? 3 : 2; self.scenes = scenes; self.diagnostics = diagnostics
+        self.format = "figma-metal"; self.version = scenes.contains { $0.root.hasBlur } ? 5 : scenes.contains { $0.images != nil } ? 4 : scenes.contains { $0.root.hasShadows } ? 3 : 2; self.scenes = scenes; self.diagnostics = diagnostics
     }
     public static func load(url: URL, allowPartial: Bool = false) throws -> SceneDocument {
         let values = try url.resourceValues(forKeys: [.fileSizeKey])
@@ -153,7 +155,7 @@ public struct SceneDocument: Codable, Sendable {
         return document
     }
     public func validate(allowPartial: Bool = false) throws {
-        guard format == "figma-metal", (1...4).contains(version) else { throw SceneError.unsupported("Document format/version") }
+        guard format == "figma-metal", (1...5).contains(version) else { throw SceneError.unsupported("Document format/version") }
         guard !scenes.isEmpty, scenes.count <= 64 else { throw SceneError.invalid("Expected 1...64 scenes") }
         if !allowPartial, let issue = diagnostics.first(where: {$0.severity == "error"}) {
             throw SceneError.unsupported("\(issue.code) at \(issue.nodeID): \(issue.message)")
@@ -198,6 +200,10 @@ public struct SceneDocument: Codable, Sendable {
                 try validateColor(shadow.color)
                 for path in shadow.contour ?? [] { try validatePath(path) }
             }
+        }
+        if let blur = node.blur {
+            guard blur == 0 || version >= 5 else { throw SceneError.invalid("Layer blur requires scene format version 5") }
+            guard blur.isFinite, (0...4096).contains(blur) else { throw SceneError.invalid("Layer blur at \(node.id)") }
         }
         for draw in node.draws {
             guard draw.transform.isFinite, draw.size.x.isFinite, draw.size.y.isFinite,

@@ -166,11 +166,13 @@ export function summarize(document) {
 
 const FIXES={
   AMBIGUOUS_LAYER_NAMES:'Give layers inside the same parent different names, using the same names in both states.',
+  BLUR_PROGRESSIVE:'Switch the blur from Progressive to Uniform.',
+  BLUR_SCALE_MOTION:'Compare the blur with Figma while the layer scales.',
   CLIP_GEOMETRY:'Turn off “Clip content” on this frame, or recreate the frame.',
   COLOR_PROFILE:'Check saturated colors on a device, or switch the file to sRGB in Figma’s color settings.',
   CONTENT_OUTSIDE_CANVAS:'Enlarge the frame or move the layers inside it. Static and two-state exports can use Figma reference bounds instead.',
   DUPLICATE_MOTION_FIELD:'Animate either the combined property or its separate X and Y, not both.',
-  EFFECTS:'Remove or hide this effect. Drop and inner shadows are supported; blurs, glass, noise and texture are not.',
+  EFFECTS:'Remove or hide this effect. Shadows and layer blur are supported; background blur, glass, noise and texture are not.',
   EXPLICIT_TRANSFORM_ORIGIN:'Compare the rotation or scaling with Figma. If it pivots from the wrong point, change the origin under the advanced options.',
   EXPLICIT_TRANSITION_TIMING:'Connect the two states with a Smart Animate interaction, or confirm that the duration in this panel is right.',
   GRADIENT_STOPS:'Use between 2 and 64 gradient stops.',
@@ -211,6 +213,7 @@ const FIXES={
   TEXT_OUTLINE_FAILED:'Install the missing font and use one color per text layer, or outline the text in Figma.',
   TRANSFORM_3D:'Turn off the 3D transform on this layer.',
   TRANSFORM_GROUP:'Flatten or ungroup this repeat so each copy is a real layer.',
+  TRANSITION_BLUR:'Use the same blur in both states.',
   TRANSITION_DRAW_COUNT:'Use the same fills and strokes in both states. Fade one with opacity instead of removing it.',
   TRANSITION_DRAW_GEOMETRY:'Use the same shape in both states. Only position, opacity and solid colors can change.',
   TRANSITION_GEOMETRY:'Keep the layer the same size in both states.',

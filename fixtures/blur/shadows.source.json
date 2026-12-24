@@ -1,0 +1,927 @@
+{
+ "provenance": {
+  "fileKey": "dKRxrva7njGnaezwZCp75G",
+  "node": "14:2",
+  "kind": "live-Figma-Plugin-API",
+  "note": "Captured 2026-12-25 from shapes made for this project. Geometry, paints and effects as returned by Figma."
+ },
+ "snapshot": {
+  "id": "14:2",
+  "name": "Blur shadows",
+  "type": "FRAME",
+  "visible": true,
+  "opacity": 1,
+  "blendMode": "PASS_THROUGH",
+  "width": 640,
+  "height": 280,
+  "relativeTransform": [
+   [
+    1,
+    0,
+    740
+   ],
+   [
+    0,
+    1,
+    0
+   ]
+  ],
+  "effects": [],
+  "clipsContent": true,
+  "fills": [
+   {
+    "type": "SOLID",
+    "visible": true,
+    "opacity": 1,
+    "blendMode": "NORMAL",
+    "color": {
+     "r": 1,
+     "g": 1,
+     "b": 1
+    },
+    "boundVariables": {}
+   }
+  ],
+  "strokes": [],
+  "fillGeometry": [
+   {
+    "windingRule": "NONZERO",
+    "data": "M0 0 L640 0 L640 280 L0 280 L0 0 Z"
+   }
+  ],
+  "strokeGeometry": [],
+  "children": [
+   {
+    "id": "14:3",
+    "name": "inner over blur",
+    "type": "FRAME",
+    "visible": true,
+    "opacity": 1,
+    "blendMode": "PASS_THROUGH",
+    "width": 90,
+    "height": 70,
+    "relativeTransform": [
+     [
+      1,
+      0,
+      40
+     ],
+     [
+      0,
+      1,
+      30
+     ]
+    ],
+    "effects": [
+     {
+      "type": "INNER_SHADOW",
+      "visible": true,
+      "radius": 0,
+      "boundVariables": {},
+      "color": {
+       "r": 0,
+       "g": 0,
+       "b": 0,
+       "a": 1
+      },
+      "offset": {
+       "x": 10,
+       "y": 6
+      },
+      "spread": 0,
+      "blendMode": "NORMAL"
+     }
+    ],
+    "clipsContent": false,
+    "fills": [],
+    "strokes": [],
+    "fillGeometry": [
+     {
+      "windingRule": "NONZERO",
+      "data": "M0 0 L90 0 L90 70 L0 70 L0 0 Z"
+     }
+    ],
+    "strokeGeometry": [],
+    "children": [
+     {
+      "id": "14:4",
+      "name": "Rectangle",
+      "type": "RECTANGLE",
+      "visible": true,
+      "opacity": 1,
+      "blendMode": "PASS_THROUGH",
+      "width": 50,
+      "height": 40,
+      "relativeTransform": [
+       [
+        1,
+        0,
+        20
+       ],
+       [
+        0,
+        1,
+        15
+       ]
+      ],
+      "effects": [
+       {
+        "type": "LAYER_BLUR",
+        "visible": true,
+        "radius": 12,
+        "boundVariables": {},
+        "blurType": "NORMAL"
+       }
+      ],
+      "clipsContent": false,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+         "r": 0.10000000149011612,
+         "g": 0.4000000059604645,
+         "b": 1
+        },
+        "boundVariables": {}
+       }
+      ],
+      "strokes": [],
+      "fillGeometry": [
+       {
+        "windingRule": "NONZERO",
+        "data": "M0 0 L50 0 L50 40 L0 40 L0 0 Z"
+       }
+      ],
+      "strokeGeometry": [],
+      "children": []
+     }
+    ]
+   },
+   {
+    "id": "14:5",
+    "name": "hidden shadow over blur",
+    "type": "FRAME",
+    "visible": true,
+    "opacity": 1,
+    "blendMode": "PASS_THROUGH",
+    "width": 90,
+    "height": 70,
+    "relativeTransform": [
+     [
+      1,
+      0,
+      190
+     ],
+     [
+      0,
+      1,
+      30
+     ]
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "radius": 0,
+      "boundVariables": {},
+      "color": {
+       "r": 1,
+       "g": 0,
+       "b": 0,
+       "a": 1
+      },
+      "offset": {
+       "x": 12,
+       "y": 12
+      },
+      "spread": 0,
+      "blendMode": "NORMAL",
+      "showShadowBehindNode": false
+     }
+    ],
+    "clipsContent": false,
+    "fills": [],
+    "strokes": [],
+    "fillGeometry": [
+     {
+      "windingRule": "NONZERO",
+      "data": "M0 0 L90 0 L90 70 L0 70 L0 0 Z"
+     }
+    ],
+    "strokeGeometry": [],
+    "children": [
+     {
+      "id": "14:6",
+      "name": "Rectangle",
+      "type": "RECTANGLE",
+      "visible": true,
+      "opacity": 1,
+      "blendMode": "PASS_THROUGH",
+      "width": 50,
+      "height": 40,
+      "relativeTransform": [
+       [
+        1,
+        0,
+        20
+       ],
+       [
+        0,
+        1,
+        15
+       ]
+      ],
+      "effects": [
+       {
+        "type": "LAYER_BLUR",
+        "visible": true,
+        "radius": 12,
+        "boundVariables": {},
+        "blurType": "NORMAL"
+       }
+      ],
+      "clipsContent": false,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+         "r": 0.10000000149011612,
+         "g": 0.4000000059604645,
+         "b": 1
+        },
+        "boundVariables": {}
+       }
+      ],
+      "strokes": [],
+      "fillGeometry": [
+       {
+        "windingRule": "NONZERO",
+        "data": "M0 0 L50 0 L50 40 L0 40 L0 0 Z"
+       }
+      ],
+      "strokeGeometry": [],
+      "children": []
+     }
+    ]
+   },
+   {
+    "id": "14:7",
+    "name": "see-through hidden",
+    "type": "FRAME",
+    "visible": true,
+    "opacity": 1,
+    "blendMode": "PASS_THROUGH",
+    "width": 90,
+    "height": 70,
+    "relativeTransform": [
+     [
+      1,
+      0,
+      340
+     ],
+     [
+      0,
+      1,
+      30
+     ]
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "radius": 0,
+      "boundVariables": {},
+      "color": {
+       "r": 1,
+       "g": 0,
+       "b": 0,
+       "a": 1
+      },
+      "offset": {
+       "x": 12,
+       "y": 12
+      },
+      "spread": 0,
+      "blendMode": "NORMAL",
+      "showShadowBehindNode": false
+     }
+    ],
+    "clipsContent": false,
+    "fills": [],
+    "strokes": [],
+    "fillGeometry": [
+     {
+      "windingRule": "NONZERO",
+      "data": "M0 0 L90 0 L90 70 L0 70 L0 0 Z"
+     }
+    ],
+    "strokeGeometry": [],
+    "children": [
+     {
+      "id": "14:8",
+      "name": "Rectangle",
+      "type": "RECTANGLE",
+      "visible": true,
+      "opacity": 1,
+      "blendMode": "PASS_THROUGH",
+      "width": 50,
+      "height": 40,
+      "relativeTransform": [
+       [
+        1,
+        0,
+        20
+       ],
+       [
+        0,
+        1,
+        15
+       ]
+      ],
+      "effects": [
+       {
+        "type": "LAYER_BLUR",
+        "visible": true,
+        "radius": 12,
+        "boundVariables": {},
+        "blurType": "NORMAL"
+       }
+      ],
+      "clipsContent": false,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 0.5,
+        "blendMode": "NORMAL",
+        "color": {
+         "r": 0.10000000149011612,
+         "g": 0.4000000059604645,
+         "b": 1
+        },
+        "boundVariables": {}
+       }
+      ],
+      "strokes": [],
+      "fillGeometry": [
+       {
+        "windingRule": "NONZERO",
+        "data": "M0 0 L50 0 L50 40 L0 40 L0 0 Z"
+       }
+      ],
+      "strokeGeometry": [],
+      "children": []
+     }
+    ]
+   },
+   {
+    "id": "14:9",
+    "name": "filled clipped inner",
+    "type": "FRAME",
+    "visible": true,
+    "opacity": 1,
+    "blendMode": "PASS_THROUGH",
+    "width": 90,
+    "height": 70,
+    "relativeTransform": [
+     [
+      1,
+      0,
+      490
+     ],
+     [
+      0,
+      1,
+      30
+     ]
+    ],
+    "effects": [
+     {
+      "type": "INNER_SHADOW",
+      "visible": true,
+      "radius": 0,
+      "boundVariables": {},
+      "color": {
+       "r": 0,
+       "g": 0,
+       "b": 0,
+       "a": 1
+      },
+      "offset": {
+       "x": 10,
+       "y": 6
+      },
+      "spread": 0,
+      "blendMode": "NORMAL"
+     }
+    ],
+    "clipsContent": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "opacity": 1,
+      "blendMode": "NORMAL",
+      "color": {
+       "r": 1,
+       "g": 0.8500000238418579,
+       "b": 0.20000000298023224
+      },
+      "boundVariables": {}
+     }
+    ],
+    "strokes": [],
+    "fillGeometry": [
+     {
+      "windingRule": "NONZERO",
+      "data": "M0 0 L90 0 L90 70 L0 70 L0 0 Z"
+     }
+    ],
+    "strokeGeometry": [],
+    "children": [
+     {
+      "id": "14:10",
+      "name": "Rectangle",
+      "type": "RECTANGLE",
+      "visible": true,
+      "opacity": 1,
+      "blendMode": "PASS_THROUGH",
+      "width": 50,
+      "height": 40,
+      "relativeTransform": [
+       [
+        1,
+        0,
+        20
+       ],
+       [
+        0,
+        1,
+        15
+       ]
+      ],
+      "effects": [
+       {
+        "type": "LAYER_BLUR",
+        "visible": true,
+        "radius": 12,
+        "boundVariables": {},
+        "blurType": "NORMAL"
+       }
+      ],
+      "clipsContent": false,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+         "r": 0.10000000149011612,
+         "g": 0.4000000059604645,
+         "b": 1
+        },
+        "boundVariables": {}
+       }
+      ],
+      "strokes": [],
+      "fillGeometry": [
+       {
+        "windingRule": "NONZERO",
+        "data": "M0 0 L50 0 L50 40 L0 40 L0 0 Z"
+       }
+      ],
+      "strokeGeometry": [],
+      "children": []
+     }
+    ]
+   },
+   {
+    "id": "14:11",
+    "name": "blurred frame, shadowed child",
+    "type": "FRAME",
+    "visible": true,
+    "opacity": 1,
+    "blendMode": "PASS_THROUGH",
+    "width": 90,
+    "height": 70,
+    "relativeTransform": [
+     [
+      1,
+      0,
+      40
+     ],
+     [
+      0,
+      1,
+      160
+     ]
+    ],
+    "effects": [
+     {
+      "type": "LAYER_BLUR",
+      "visible": true,
+      "radius": 12,
+      "boundVariables": {},
+      "blurType": "NORMAL"
+     }
+    ],
+    "clipsContent": false,
+    "fills": [],
+    "strokes": [],
+    "fillGeometry": [
+     {
+      "windingRule": "NONZERO",
+      "data": "M0 0 L90 0 L90 70 L0 70 L0 0 Z"
+     }
+    ],
+    "strokeGeometry": [],
+    "children": [
+     {
+      "id": "14:12",
+      "name": "Rectangle",
+      "type": "RECTANGLE",
+      "visible": true,
+      "opacity": 1,
+      "blendMode": "PASS_THROUGH",
+      "width": 50,
+      "height": 40,
+      "relativeTransform": [
+       [
+        1,
+        0,
+        20
+       ],
+       [
+        0,
+        1,
+        15
+       ]
+      ],
+      "effects": [
+       {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 10,
+        "boundVariables": {},
+        "color": {
+         "r": 1,
+         "g": 0,
+         "b": 0,
+         "a": 1
+        },
+        "offset": {
+         "x": 12,
+         "y": 12
+        },
+        "spread": 0,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": true
+       }
+      ],
+      "clipsContent": false,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+         "r": 0.10000000149011612,
+         "g": 0.4000000059604645,
+         "b": 1
+        },
+        "boundVariables": {}
+       }
+      ],
+      "strokes": [],
+      "fillGeometry": [
+       {
+        "windingRule": "NONZERO",
+        "data": "M0 0 L50 0 L50 40 L0 40 L0 0 Z"
+       }
+      ],
+      "strokeGeometry": [],
+      "children": []
+     }
+    ]
+   },
+   {
+    "id": "14:13",
+    "name": "blurred frame, nested shadow blur",
+    "type": "FRAME",
+    "visible": true,
+    "opacity": 1,
+    "blendMode": "PASS_THROUGH",
+    "width": 90,
+    "height": 70,
+    "relativeTransform": [
+     [
+      1,
+      0,
+      190
+     ],
+     [
+      0,
+      1,
+      160
+     ]
+    ],
+    "effects": [
+     {
+      "type": "LAYER_BLUR",
+      "visible": true,
+      "radius": 6,
+      "boundVariables": {},
+      "blurType": "NORMAL"
+     }
+    ],
+    "clipsContent": false,
+    "fills": [],
+    "strokes": [],
+    "fillGeometry": [
+     {
+      "windingRule": "NONZERO",
+      "data": "M0 0 L90 0 L90 70 L0 70 L0 0 Z"
+     }
+    ],
+    "strokeGeometry": [],
+    "children": [
+     {
+      "id": "14:14",
+      "name": "Rectangle",
+      "type": "RECTANGLE",
+      "visible": true,
+      "opacity": 1,
+      "blendMode": "PASS_THROUGH",
+      "width": 50,
+      "height": 40,
+      "relativeTransform": [
+       [
+        1,
+        0,
+        20
+       ],
+       [
+        0,
+        1,
+        15
+       ]
+      ],
+      "effects": [
+       {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 0,
+        "boundVariables": {},
+        "color": {
+         "r": 1,
+         "g": 0,
+         "b": 0,
+         "a": 1
+        },
+        "offset": {
+         "x": 12,
+         "y": 12
+        },
+        "spread": 0,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": false
+       },
+       {
+        "type": "LAYER_BLUR",
+        "visible": true,
+        "radius": 12,
+        "boundVariables": {},
+        "blurType": "NORMAL"
+       }
+      ],
+      "clipsContent": false,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+         "r": 0.10000000149011612,
+         "g": 0.4000000059604645,
+         "b": 1
+        },
+        "boundVariables": {}
+       }
+      ],
+      "strokes": [],
+      "fillGeometry": [
+       {
+        "windingRule": "NONZERO",
+        "data": "M0 0 L50 0 L50 40 L0 40 L0 0 Z"
+       }
+      ],
+      "strokeGeometry": [],
+      "children": []
+     }
+    ]
+   },
+   {
+    "id": "14:15",
+    "name": "soft shadow over blur",
+    "type": "FRAME",
+    "visible": true,
+    "opacity": 1,
+    "blendMode": "PASS_THROUGH",
+    "width": 90,
+    "height": 70,
+    "relativeTransform": [
+     [
+      1,
+      0,
+      340
+     ],
+     [
+      0,
+      1,
+      160
+     ]
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "radius": 16,
+      "boundVariables": {},
+      "color": {
+       "r": 1,
+       "g": 0,
+       "b": 0,
+       "a": 1
+      },
+      "offset": {
+       "x": 12,
+       "y": 12
+      },
+      "spread": 0,
+      "blendMode": "NORMAL",
+      "showShadowBehindNode": true
+     }
+    ],
+    "clipsContent": false,
+    "fills": [],
+    "strokes": [],
+    "fillGeometry": [
+     {
+      "windingRule": "NONZERO",
+      "data": "M0 0 L90 0 L90 70 L0 70 L0 0 Z"
+     }
+    ],
+    "strokeGeometry": [],
+    "children": [
+     {
+      "id": "14:16",
+      "name": "Rectangle",
+      "type": "RECTANGLE",
+      "visible": true,
+      "opacity": 1,
+      "blendMode": "PASS_THROUGH",
+      "width": 50,
+      "height": 40,
+      "relativeTransform": [
+       [
+        1,
+        0,
+        20
+       ],
+       [
+        0,
+        1,
+        15
+       ]
+      ],
+      "effects": [
+       {
+        "type": "LAYER_BLUR",
+        "visible": true,
+        "radius": 12,
+        "boundVariables": {},
+        "blurType": "NORMAL"
+       }
+      ],
+      "clipsContent": false,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+         "r": 0.10000000149011612,
+         "g": 0.4000000059604645,
+         "b": 1
+        },
+        "boundVariables": {}
+       }
+      ],
+      "strokes": [],
+      "fillGeometry": [
+       {
+        "windingRule": "NONZERO",
+        "data": "M0 0 L50 0 L50 40 L0 40 L0 0 Z"
+       }
+      ],
+      "strokeGeometry": [],
+      "children": []
+     }
+    ]
+   },
+   {
+    "id": "14:17",
+    "name": "gradient glow",
+    "type": "ELLIPSE",
+    "visible": true,
+    "opacity": 1,
+    "blendMode": "PASS_THROUGH",
+    "width": 90,
+    "height": 70,
+    "relativeTransform": [
+     [
+      1,
+      0,
+      490
+     ],
+     [
+      0,
+      1,
+      160
+     ]
+    ],
+    "effects": [
+     {
+      "type": "LAYER_BLUR",
+      "visible": true,
+      "radius": 30,
+      "boundVariables": {},
+      "blurType": "NORMAL"
+     }
+    ],
+    "clipsContent": false,
+    "fills": [
+     {
+      "type": "GRADIENT_LINEAR",
+      "visible": true,
+      "opacity": 1,
+      "blendMode": "NORMAL",
+      "gradientStops": [
+       {
+        "color": {
+         "r": 1,
+         "g": 0.30000001192092896,
+         "b": 0,
+         "a": 1
+        },
+        "position": 0,
+        "boundVariables": {}
+       },
+       {
+        "color": {
+         "r": 0.30000001192092896,
+         "g": 0,
+         "b": 1,
+         "a": 0.4000000059604645
+        },
+        "position": 1,
+        "boundVariables": {}
+       }
+      ],
+      "gradientTransform": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ]
+      ]
+     }
+    ],
+    "strokes": [],
+    "fillGeometry": [
+     {
+      "windingRule": "NONZERO",
+      "data": "M90 35 C90 54.33 69.8528 70 45 70 C20.1472 70 0 54.33 0 35 C0 15.67 20.1472 0 45 0 C69.8528 0 90 15.67 90 35 Z"
+     }
+    ],
+    "strokeGeometry": [],
+    "children": []
+   }
+  ]
+ }
+}

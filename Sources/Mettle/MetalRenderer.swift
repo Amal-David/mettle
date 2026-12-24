@@ -46,6 +46,7 @@ private struct Bounds {
         return r.low.x < r.high.x && r.low.y < r.high.y ? r : nil
     }
     func grown(_ x: Double, _ y: Double) -> Bounds { Bounds(low:Point(low.x-x,low.y-y),high:Point(high.x+x,high.y+y)) }
+    func scaled(_ by: Double) -> Bounds { Bounds(low:Point(low.x*by,low.y*by),high:Point(high.x*by,high.y*by)) }
     func moved(_ by: Point) -> Bounds { Bounds(low:low+by,high:high+by) }
     func transformed(_ t: Affine) -> Bounds {
         let corners = [low,Point(high.x,low.y),high,Point(low.x,high.y)].map(t.apply)
@@ -109,8 +110,9 @@ private enum Operation {
     case paint(Mesh, Uniforms, [GPUStop])
     case image(Mesh, Uniforms, MTLTexture)
     case composite(Surface, mask: Surface?, alpha: Float)
+    case blurred(Surface, place: SIMD4<Float>, MTLScissorRect)
     case shadow(Surface, mask: Surface?, ShadowUniforms, MTLScissorRect)
-    var samples: Bool { switch self { case .paint, .image: return false; case .composite, .shadow: return true } }
+    var samples: Bool { switch self { case .paint, .image: return false; case .composite, .blurred, .shadow: return true } }
 }
 /// Shader source compiles once per device, not once per renderer. Pipelines are immutable
 /// and thread-safe; the lock lets renderers be created on background threads.
@@ -187,6 +189,7 @@ public final class MetalRenderer {
     private let compositePipeline: MTLRenderPipelineState
     private let resolvePipeline: MTLRenderPipelineState?
     private let shadowPipeline: MTLRenderPipelineState?
+    private let blurredPipeline: MTLRenderPipelineState?
     private let imagePipeline: MTLRenderPipelineState?
     private let textures: [String: MTLTexture]
     private var blurs: [Float: MPSImageGaussianBlur] = [:]
@@ -198,7 +201,7 @@ public final class MetalRenderer {
     public init(scene: MettleScene, device: MTLDevice? = MTLCreateSystemDefaultDevice(),
                 sampleCount requestedSamples: Int = 4, rasterScale: Int = 1, curveTolerance: Double = Tessellator.renderTolerance) throws {
         try SceneDocument(scenes:[scene]).validate()
-        if scene.root.hasShadows, let device, !MPSSupportsMTLDevice(device) { throw SceneError.gpu("This device cannot blur shadows") }
+        if scene.root.hasShadows || scene.root.hasBlur, let device, !MPSSupportsMTLDevice(device) { throw SceneError.gpu("This device cannot blur layers or shadows") }
         guard curveTolerance.isFinite, curveTolerance > 0, requestedSamples > 0,
               [1, 2].contains(rasterScale) else {
             throw SceneError.invalid("Curve tolerance and sample count must be positive and finite; raster scale must be 1 or 2")
@@ -214,6 +217,7 @@ public final class MetalRenderer {
         self.compositePipeline = try pipeline("fm_fullscreen","fm_composite",samples:samples)
         self.resolvePipeline = rasterScale == 1 ? nil : try pipeline("fm_fullscreen","fm_downsample",samples:1,blend:false)
         self.shadowPipeline = scene.root.hasShadows ? try pipeline("fm_fullscreen","fm_shadow",samples:samples) : nil
+        self.blurredPipeline = scene.root.hasBlur ? try pipeline("fm_fullscreen","fm_blurred",samples:samples) : nil
         self.textures = try ImageTexture.load(scene.images ?? [:],device:device,queue:queue)
         self.imagePipeline = textures.isEmpty ? nil : try pipeline("fm_vertex","fm_image",samples:samples)
         self.curveTolerance = curveTolerance
@@ -368,6 +372,15 @@ public final class MetalRenderer {
                 e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:3)
                 // Sampled for the last time: later passes may overwrite it.
                 source.uses -= 1; mask?.uses -= 1
+            case .blurred(let source, var place, let area):
+                guard let blurredPipeline else { continue }
+                e.setRenderPipelineState(blurredPipeline)
+                e.setFragmentTexture(source.color,index:0)
+                e.setFragmentBytes(&place,length:MemoryLayout<SIMD4<Float>>.stride,index:0)
+                e.setScissorRect(area)
+                e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:3)
+                e.setScissorRect(MTLScissorRect(x:0,y:0,width:surface.width,height:surface.height))
+                source.uses -= 1
             case .shadow(let blurred, let mask, var u, let area):
                 guard let shadowPipeline else { continue }
                 e.setRenderPipelineState(shadowPipeline)
@@ -421,9 +434,37 @@ public final class MetalRenderer {
                             frame:FrameResources, command:MTLCommandBuffer, stats:inout RenderStatistics) throws {
         let state = node.source.evaluate(at:time)
         if state.opacity <= 0 { return }
-        let world = parent * state.transform
+        let fullSigma = Self.sigma(radius:node.source.blur ?? 0,scale:frame.scale)
+        if fullSigma > Self.smallestSigma {
+            // Heavy blurs hide fine detail, so those layers are drawn smaller to save memory and time.
+            let shrink = max(1,pow(2,floor(log2(fullSigma/16)))), sigma = fullSigma/shrink, reach = Self.reach(sigma)
+            let fullScale = frame.scale
+            frame.scale /= shrink
+            defer { frame.scale = fullScale }
+            let smaller = Affine.scale(1/shrink,1/shrink)*parent
+            guard let area = bounds(of:node,parent:smaller,time:time,effectScale:frame.scale)?
+                .intersection(target.bounds.scaled(1/shrink).grown(reach,reach)) else { return }
+            let surface = try acquire(frame,parent:target,covering:area,command:command,stats:&stats)
+            try renderContents(of:node,state:state,parent:smaller,time:time,into:surface,frame:frame,command:command,stats:&stats)
+            try finish(surface,frame:frame,command:command,stats:&stats)
+            let blurred = try blur(surface,sigma:sigma,parent:target,frame:frame,command:command,stats:&stats)
+            guard let visible = blurred.bounds.scaled(shrink).intersection(target.bounds) else { blurred.uses -= 1; return }
+            let place = SIMD4(Float(Double(target.origin.x)/shrink-Double(blurred.origin.x)),Float(Double(target.origin.y)/shrink-Double(blurred.origin.y)),
+                              Float(1/shrink),Float(state.opacity))
+            target.operations.append(.blurred(blurred,place:place,scissor(visible,in:target)))
+            return
+        }
         let isolated = state.opacity < 1
         let surface = isolated ? try acquire(frame,parent:target,command:command,stats:&stats) : target
+        try renderContents(of:node,state:state,parent:parent,time:time,into:surface,frame:frame,command:command,stats:&stats)
+        if isolated {
+            try finish(surface,frame:frame,command:command,stats:&stats)
+            target.operations.append(.composite(surface,mask:nil,alpha:Float(state.opacity)))
+        }
+    }
+    private func renderContents(of node: PreparedNode, state: NodeState, parent: Affine, time: Double, into surface: Surface,
+                                frame: FrameResources, command: MTLCommandBuffer, stats: inout RenderStatistics) throws {
+        let world = parent*state.transform
         try castShadows(of:node,kind:"drop",parent:parent,time:time,into:surface,frame:frame,command:command,stats:&stats)
         func drawRole(_ role:String) {
             for item in node.draws where item.source.role == role {
@@ -439,21 +480,26 @@ public final class MetalRenderer {
         try castShadows(of:node,kind:"inner",parent:parent,time:time,into:surface,frame:frame,command:command,stats:&stats)
         // Frame strokes remain above children and are not clipped away by clipsContent.
         drawRole("strokes")
-        if isolated {
-            try finish(surface,frame:frame,command:command,stats:&stats)
-            target.operations.append(.composite(surface,mask:nil,alpha:Float(state.opacity)))
-        }
     }
 
-    /// Canvas area a node's artwork can cover, ignoring shadows.
-    private func bounds(of node: PreparedNode, parent: Affine, time: Double) -> Bounds? {
+    /// Canvas area a node's artwork can cover. Drop shadows and layer blur count only when
+    /// `effectScale` gives the output pixels per scene unit.
+    private func bounds(of node: PreparedNode, parent: Affine, time: Double, effectScale: Double? = nil) -> Bounds? {
         let state = node.source.evaluate(at:time)
         if state.opacity <= 0 { return nil }
         let world = parent*state.transform
         var children: Bounds?
-        for child in node.children { if let b = bounds(of:child,parent:world,time:time) { children = b.union(children) } }
+        for child in node.children { if let b = bounds(of:child,parent:world,time:time,effectScale:effectScale) { children = b.union(children) } }
         if !node.source.clip.isEmpty { children = node.clip.flatMap { children?.intersection($0.bounds.transformed(world)) } }
-        return node.draws.reduce(children) { $1.mesh.bounds.transformed(world*$1.source.transform).union($0) }
+        var result = node.draws.reduce(children) { $1.mesh.bounds.transformed(world*$1.source.transform).union($0) }
+        guard let scale = effectScale else { return result }
+        for shadow in node.shadows where shadow.source.kind == "drop" && shadow.source.color.a > 0 {
+            let reach = Self.reach(Self.sigma(radius:shadow.source.radius,scale:scale)), offset = shadow.source.offset
+            guard let shape = shadow.contour?.bounds.transformed(world) ?? bounds(of:node,parent:parent,time:time) else { continue }
+            result = shape.moved(Point(offset.x*scale,offset.y*scale)).grown(reach,reach).union(result)
+        }
+        let reach = Self.reach(Self.sigma(radius:node.source.blur ?? 0,scale:scale))
+        return result?.grown(reach,reach)
     }
     /// The shape that casts a shadow. Figma treats every visible paint, layer and image pixel as
     /// opaque and leaves out shadows cast inside the layer.
@@ -497,21 +543,14 @@ public final class MetalRenderer {
         let shadows = node.shadows.filter { $0.source.kind == kind && $0.source.color.a > 0 }
         guard !shadows.isEmpty, let shape = bounds(of:node,parent:parent,time:time) else { return }
         let scale = frame.scale, world = parent*node.source.evaluate(at:time).transform
-        func sigma(_ shadow: Shadow) -> Double { shadow.radius*scale*Self.blurSigmaPerRadius }
+        func sigma(_ shadow: Shadow) -> Double { Self.sigma(radius:shadow.radius,scale:scale) }
         // Geometry this far outside the surface can still blur or move into it.
-        let reach = shadows.map { ceil(3*sigma($0.source))+1 }.max()!
+        let reach = shadows.map { Self.reach(sigma($0.source)) }.max()!
         let shiftX = shadows.map { abs($0.source.offset.x)*scale }.max()!, shiftY = shadows.map { abs($0.source.offset.y)*scale }.max()!
         let relevant = surface.bounds.grown(reach+shiftX,reach+shiftY)
         func silhouette(_ area: Bounds, _ record: (Surface, inout RenderStatistics) throws -> Void) throws -> Surface? {
             guard let area = area.grown(reach,reach).intersection(relevant) else { return nil }
-            // Every supported GPU allows 16384. Checked before the conversion below, which traps on huge values.
-            guard area.high.x-area.low.x <= 16_000, area.high.y-area.low.y <= 16_000, abs(area.low.x) <= 1e6, abs(area.low.y) <= 1e6 else {
-                throw SceneError.gpu("A shadow is too large at this render size")
-            }
-            let x = Int(floor(area.low.x)), y = Int(floor(area.low.y))
-            // Rounded so that a moving or resizing layer keeps reusing the same textures.
-            func length(_ from: Int, _ to: Double) -> Int { (Int(ceil(to))-from+63)/64*64 }
-            let result = try acquire(frame,parent:surface,width:length(x,area.high.x),height:length(y,area.high.y),origin:SIMD2(x,y),command:command,stats:&stats)
+            let result = try acquire(frame,parent:surface,covering:area,command:command,stats:&stats)
             try record(result,&stats)
             try finish(result,frame:frame,command:command,stats:&stats)
             return result
@@ -538,27 +577,48 @@ public final class MetalRenderer {
             caster.uses += 1
             var blurred = caster
             let sigma = sigma(source)
-            if sigma > 0.1 {
-                blurred = try acquire(frame,parent:surface,width:caster.width,height:caster.height,origin:caster.origin,blurTarget:true,command:command,stats:&stats)
-                blur(sigma:Float(sigma)).encode(commandBuffer:command,sourceTexture:caster.color,destinationTexture:blurred.color)
-                caster.uses -= 1
-            }
+            if sigma > Self.smallestSigma { blurred = try blur(caster,sigma:sigma,parent:surface,frame:frame,command:command,stats:&stats) }
             if source.contour != nil { caster.uses -= 1 }
             let offset = Point(source.offset.x*scale,source.offset.y*scale)
             let mask = kind == "inner" || source.hiddenBehindLayer == true ? layer : nil
             guard let area = (kind == "inner" ? shape : blurred.bounds.moved(offset)).intersection(surface.bounds) else { blurred.uses -= 1; continue }
             mask?.uses += 1
-            let x = Int(floor(area.low.x)), y = Int(floor(area.low.y)), o = surface.origin, c = source.color
+            let o = surface.origin, c = source.color
             let u = ShadowUniforms(color:SIMD4(Float(c.r),Float(c.g),Float(c.b),Float(c.a)),
                                    offsets:SIMD4(Float(Double(o.x-blurred.origin.x)-offset.x),Float(Double(o.y-blurred.origin.y)-offset.y),
                                                  Float(o.x-(mask?.origin.x ?? 0)),Float(o.y-(mask?.origin.y ?? 0))),
                                    mode:SIMD4(kind == "inner" ? 2 : mask == nil ? 0 : 1,0,0,0))
-            surface.operations.append(.shadow(blurred,mask:mask,u,
-                MTLScissorRect(x:x-o.x,y:y-o.y,width:Int(ceil(area.high.x))-x,height:Int(ceil(area.high.y))-y)))
+            surface.operations.append(.shadow(blurred,mask:mask,u,scissor(area,in:surface)))
         }
     }
     /// Fitted to Figma renders at radius 10, 40 and 80. CSS and most design notes use 0.5.
     private static let blurSigmaPerRadius = 0.43
+    /// Below this a blur changes nothing visible.
+    private static let smallestSigma = 0.1
+    private static func sigma(radius: Double, scale: Double) -> Double { radius*scale*blurSigmaPerRadius }
+    /// How far a blur spreads, in output pixels.
+    private static func reach(_ sigma: Double) -> Double { ceil(3*sigma)+1 }
+    private func scissor(_ area: Bounds, in surface: Surface) -> MTLScissorRect {
+        let x = Int(floor(area.low.x)), y = Int(floor(area.low.y))
+        return MTLScissorRect(x:x-surface.origin.x,y:y-surface.origin.y,width:Int(ceil(area.high.x))-x,height:Int(ceil(area.high.y))-y)
+    }
+    private func acquire(_ frame: FrameResources, parent: Surface, covering area: Bounds, command: MTLCommandBuffer, stats: inout RenderStatistics) throws -> Surface {
+        // Every supported GPU allows 16384. Checked before the conversion below, which traps on huge values.
+        guard area.high.x-area.low.x <= 16_000, area.high.y-area.low.y <= 16_000, abs(area.low.x) <= 1e6, abs(area.low.y) <= 1e6 else {
+            throw SceneError.gpu("A shadow or blur is too large at this render size")
+        }
+        let x = Int(floor(area.low.x)), y = Int(floor(area.low.y))
+        // Rounded so that a moving or resizing layer keeps reusing the same textures.
+        func length(_ from: Int, _ to: Double) -> Int { (Int(ceil(to))-from+63)/64*64 }
+        return try acquire(frame,parent:parent,width:length(x,area.high.x),height:length(y,area.high.y),origin:SIMD2(x,y),command:command,stats:&stats)
+    }
+    /// Blurs a finished surface into a new one and gives up one use of the original.
+    private func blur(_ source: Surface, sigma: Double, parent: Surface, frame: FrameResources, command: MTLCommandBuffer, stats: inout RenderStatistics) throws -> Surface {
+        let result = try acquire(frame,parent:parent,width:source.width,height:source.height,origin:source.origin,blurTarget:true,command:command,stats:&stats)
+        blur(sigma:Float(sigma)).encode(commandBuffer:command,sourceTexture:source.color,destinationTexture:result.color)
+        source.uses -= 1
+        return result
+    }
     private func blur(sigma: Float) -> MPSImageGaussianBlur {
         if let cached = blurs[sigma] { return cached }
         let blur = MPSImageGaussianBlur(device:device,sigma:sigma)

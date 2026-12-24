@@ -286,7 +286,7 @@ function spreadContour(source,spread,inner,report) {
 }
 function shadows(source,report) {
   const result=[];
-  for(const effect of (source.effects??[]).filter(e=>e.visible!==false)) {
+  for(const effect of (source.effects??[]).filter(e=>e.visible!==false&&e.type!=='LAYER_BLUR')) {
     const inner=effect.type==='INNER_SHADOW';
     if(!inner&&effect.type!=='DROP_SHADOW') {report('error','EFFECTS',source,`${effect.type} needs a native render pass; the effect was not approximated.`);continue;}
     if((effect.blendMode??'NORMAL')!=='NORMAL') {report('error','SHADOW_BLEND',source,`Shadow blend ${effect.blendMode} is unsupported.`);continue;}
@@ -302,6 +302,14 @@ function shadows(source,report) {
     result.push(shadow);
   }
   return result;
+}
+/** Radius that blurs the finished layer. Its place in the effect list does not matter in Figma. */
+function layerBlur(source,report) {
+  const effect=(source.effects??[]).find(e=>e.visible!==false&&e.type==='LAYER_BLUR');
+  if(!effect) return 0;
+  if((effect.blurType??'NORMAL')!=='NORMAL') {report('error','BLUR_PROGRESSIVE',source,'Progressive blur is not implemented; only an even blur is.');return 0;}
+  if(!finite(effect.radius)||effect.radius<0) {report('error','EFFECTS',source,'The blur has a missing or invalid radius.');return 0;}
+  return effect.radius;
 }
 function motionBindings(source,report,options) {
   styleCoverage(source,report);
@@ -379,7 +387,7 @@ function compileScene(snapshot,options={}) {
   const diagnostics=[];
   const sourceMotion={};
   const report=(severity,code,node,message)=>diagnostics.push({severity,code,nodeID:node.id??'',message});
-  let duration=0,count=0,hasShadows=false;
+  let duration=0,count=0,hasShadows=false,hasBlur=false;
   const timelineIDs=new Set();
   const viewport=options.viewport;
   if(viewport!==undefined && (!viewport || Array.isArray(viewport) || !['x','y','width','height'].every(key=>finite(viewport[key])) ||
@@ -435,6 +443,11 @@ function compileScene(snapshot,options={}) {
     }
     const cast=shadows(source,report);
     scaled=scaled||output.bindings.some(b=>b.field==='scaleX'||b.field==='scaleY');
+    const blur=layerBlur(source,report);
+    if(blur) {
+      output.blur=blur;hasBlur=true;
+      if(scaled) report('warning','BLUR_SCALE_MOTION',source,'This blur keeps its strength while the layer scales. That has not been verified against Figma playback.');
+    }
     if(cast.length) {
       output.shadows=cast;hasShadows=true;
       if(scaled) report('warning','SHADOW_SCALE_MOTION',source,'This shadow keeps its blur and distance while the layer scales. That has not been verified against Figma playback.');
@@ -466,8 +479,8 @@ function compileScene(snapshot,options={}) {
     scene.images=Object.fromEntries([...used].map(hash=>[hash,{data:images[hash].data,width:images[hash].width,height:images[hash].height}]));
     checkImageLimits(scene,snapshot,report);
   }
-  // Older players ignore unknown keys and would drop shadows without a word.
-  return {format:'figma-metal',version:used.size?4:hasShadows?3:2,scenes:[scene],diagnostics,sourceMotion,motionSupport:{...MOTION_SUPPORT},exporter:{name:'Mettle',version:'0.3.0',source:'Figma Plugin API'}};
+  // Older players ignore unknown keys and would drop effects without a word.
+  return {format:'figma-metal',version:hasBlur?5:used.size?4:hasShadows?3:2,scenes:[scene],diagnostics,sourceMotion,motionSupport:{...MOTION_SUPPORT},exporter:{name:'Mettle',version:'0.3.0',source:'Figma Plugin API'}};
 }
 
 /** The player refuses more than 1024 images, more than 64 megapixels and files over 32 MiB, of which 4 are left for the artwork. */
@@ -514,6 +527,7 @@ function compileTransition(a,b,options={}) {
   function compare(x,y) {
     if(!equal(x.size,y.size)||!equal(x.clip,y.clip)) report('TRANSITION_GEOMETRY',x.id,'Animated size/clip geometry is not implemented.');
     if(!equal(x.shadows,y.shadows)) report('TRANSITION_SHADOW',x.id,'Animated shadows are not implemented.');
+    if(!equal(x.blur,y.blur)) report('TRANSITION_BLUR',x.id,'Animated blur is not implemented.');
     if(['a','b','c','d'].some(k=>Math.abs(x.transform[k]-y.transform[k])>1e-7)) report('TRANSITION_LINEAR_TRANSFORM',x.id,'A→B rotation, skew, or scale changes are not implemented.');
     track(x,'translationX',[x.transform.tx],[y.transform.tx]);track(x,'translationY',[x.transform.ty],[y.transform.ty]);
     track(x,'opacity',[x.opacity],[y.opacity]);
@@ -922,11 +936,13 @@ function summarize(document) {
 
 const FIXES={
   AMBIGUOUS_LAYER_NAMES:'Give layers inside the same parent different names, using the same names in both states.',
+  BLUR_PROGRESSIVE:'Switch the blur from Progressive to Uniform.',
+  BLUR_SCALE_MOTION:'Compare the blur with Figma while the layer scales.',
   CLIP_GEOMETRY:'Turn off “Clip content” on this frame, or recreate the frame.',
   COLOR_PROFILE:'Check saturated colors on a device, or switch the file to sRGB in Figma’s color settings.',
   CONTENT_OUTSIDE_CANVAS:'Enlarge the frame or move the layers inside it. Static and two-state exports can use Figma reference bounds instead.',
   DUPLICATE_MOTION_FIELD:'Animate either the combined property or its separate X and Y, not both.',
-  EFFECTS:'Remove or hide this effect. Drop and inner shadows are supported; blurs, glass, noise and texture are not.',
+  EFFECTS:'Remove or hide this effect. Shadows and layer blur are supported; background blur, glass, noise and texture are not.',
   EXPLICIT_TRANSFORM_ORIGIN:'Compare the rotation or scaling with Figma. If it pivots from the wrong point, change the origin under the advanced options.',
   EXPLICIT_TRANSITION_TIMING:'Connect the two states with a Smart Animate interaction, or confirm that the duration in this panel is right.',
   GRADIENT_STOPS:'Use between 2 and 64 gradient stops.',
@@ -967,6 +983,7 @@ const FIXES={
   TEXT_OUTLINE_FAILED:'Install the missing font and use one color per text layer, or outline the text in Figma.',
   TRANSFORM_3D:'Turn off the 3D transform on this layer.',
   TRANSFORM_GROUP:'Flatten or ungroup this repeat so each copy is a real layer.',
+  TRANSITION_BLUR:'Use the same blur in both states.',
   TRANSITION_DRAW_COUNT:'Use the same fills and strokes in both states. Fade one with opacity instead of removing it.',
   TRANSITION_DRAW_GEOMETRY:'Use the same shape in both states. Only position, opacity and solid colors can change.',
   TRANSITION_GEOMETRY:'Keep the layer the same size in both states.',

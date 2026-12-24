@@ -26,7 +26,10 @@ The October Community pass adds replayable source bundles, verified descendant p
 | Shadow spread | Filled rectangles, full ellipses and frames that clip content. Error on other shapes, with corner smoothing, or with an inner shadow and a center/outside stroke. |
 | Shadow blend modes, animated shadows | Error. |
 | Shadow on a scaling layer | Exported with a warning; blur and distance stay fixed, which is unverified against Figma playback. |
-| Layer/background blur, glass, noise, texture | Error; not recreated approximately. |
+| Layer blur | Supported on any supported layer, group or frame. It blurs the layer's strokes and shadows too; a shadow on a parent keeps the sharp outline, as in Figma. Compared with two Figma frames in `fixtures/blur`. |
+| Progressive layer blur, animated blur | Error. |
+| Blur on a scaling layer | Exported with a warning; the blur's strength stays fixed, which is unverified against Figma playback. |
+| Background blur, glass, noise, texture | Error; not recreated approximately. |
 | Strokes | Temporary-copy outline adapter; rotated outside-stroke geometry and negative local origin verified in live Figma. Other stroke cases need fixtures. |
 | Text | Direct uniform glyph paths when available; temporary-copy fallback. Ag8 counters/curves verified live. Missing fonts and mixed colors rejected; no font files included. |
 | Independent regional paints | Error where detected. |

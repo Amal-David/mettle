@@ -63,4 +63,12 @@ final class RuntimeValidationTests: XCTestCase {
         document.version = 3; document.scenes[0].root.shadows![0].radius = -1
         XCTAssertThrowsError(try document.validate())
     }
+    func testLayerBlurNeedsAVersionOlderPlayersRefuse() throws {
+        var document = SceneDocument(scenes: [MettleScene(width: 10, height: 10, root: Node(id: "a", children: [Node(id: "b", blur: 4)]))])
+        XCTAssertNoThrow(try document.validate())
+        document.version = 4
+        XCTAssertThrowsError(try document.validate())
+        document.version = 5; document.scenes[0].root.children[0].blur = .infinity
+        XCTAssertThrowsError(try document.validate())
+    }
 }

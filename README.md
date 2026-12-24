@@ -51,7 +51,7 @@ python3 scripts/compare_corpus.py --check-sources
 
 **v0.3 adds resolved custom/composite styles, separate style-local timing, additive slide tracks, exact Back easing curves, and consumer-mode easing/timing token resolution.** Missing styles or unresolved variables block export instead of becoming static artwork.
 
-Exports now use schema **version 2**; update the plugin and Swift runtime together. Scenes with shadows use **version 3** and scenes with images **version 4**, which older runtimes refuse instead of dropping them. Older version-1 scenes still load. Native Figma Lottie export remains a separate route—Mettle does not import it or depend on it. The newly announced audio and per-character text animation features are **not yet supported**; the inspected API does not provide a verified capture contract for them. Whole-text transforms/opacity are not the same as per-character animation.
+Exports now use schema **version 2**; update the plugin and Swift runtime together. Scenes with shadows use **version 3**, scenes with images **version 4** and scenes with layer blur **version 5**, which older runtimes refuse instead of dropping them. Older version-1 scenes still load. Native Figma Lottie export remains a separate route—Mettle does not import it or depend on it. The newly announced audio and per-character text animation features are **not yet supported**; the inspected API does not provide a verified capture contract for them. Whole-text transforms/opacity are not the same as per-character animation.
 
 **Historical validation:** the September update recorded 140 tests on the development M4 Pro, Metal API Validation, and an iOS simulator library build. Its 21-frame style probe was compared against Figma video. Those results describe the earlier controlled fixture, not the new Community corpus or the current changes.
 
@@ -157,12 +157,13 @@ Keep labels, focus, buttons, and navigation in native SwiftUI/UIKit controls; th
 | Paint | Solid fills, linear/radial gradients, paint alpha, verified ordinary paint stacking. |
 | Images | PNG and JPEG fills with Fill, Fit, Crop and Tile, quarter turns, transparency and paint opacity. Each picture is stored once in the exported file. |
 | Shadows | Drop and inner shadows with offset, blur and color on any supported layer, stacked in order; spread on filled rectangles, full ellipses and clipped frames. |
+| Blur | Even layer blur on any supported layer, group or frame. |
 | Composition | Nested affine transforms, rounded frame clipping, isolated group opacity, transparent output, up to 4× MSAA. |
 | Animation | Translation, rotation, scale, opacity, and solid-color tracks; linear/hold/cubic Bézier easing; deterministic evaluation and looping. **Source rotation/scale pivot parity remains unverified.** |
 | Text and strokes | Uniform glyph paths exposed by Figma; temporary-copy outline fallback. Text is not editable, searchable, or intrinsically accessible in the runtime. |
 | Tools | Figma exporter with replayable source/report/reference export, Swift Package, SwiftUI view, reloadable macOS preview, validator, exact-time PNG/sequence export, benchmark, source and pixel comparison harnesses. |
 
-**Not implemented:** arbitrary Figma shaders, layer/background blur, shadow blend modes, animated shadows, image adjustments, images on strokes, animated GIFs, video/pattern paints, advanced blending, sibling masks, path morph/trim, spring easing, changing text/layout, independent nested timelines, general prototype events, or hit testing. Some regional-paint cases are rejected. [Full compatibility notes →](docs/COMPATIBILITY.md)
+**Not implemented:** arbitrary Figma shaders, background and progressive blur, shadow blend modes, animated shadows, image adjustments, images on strokes, animated GIFs, video/pattern paints, advanced blending, sibling masks, path morph/trim, spring easing, changing text/layout, independent nested timelines, general prototype events, or hit testing. Some regional-paint cases are rejected. [Full compatibility notes →](docs/COMPATIBILITY.md)
 
 The current checks cover the exporter/host, Swift core/playback, adversarial comparison measurements, actual Metal tests and independent source endpoints. The [Community verification report](docs/COMMUNITY_VERIFICATION.md) records the observed virtualized Mac device and limits. [Historical v0.3 evidence →](docs/MOTION_2026_09.md)
 
@@ -233,7 +234,7 @@ Only open **trusted exports**. File/geometry/allocation limits are safeguards, n
 
 The most useful contribution is a small failing design plus an independent reference, followed by a regression test. Please do not replace Figma goldens with Mettle output to make a test pass. See [CONTRIBUTING.md](CONTRIBUTING.md), the [architecture notes](docs/ARCHITECTURE.md), and [security guidance](SECURITY.md).
 
-Next validation work: production-file coverage, text/edge antialiasing, source rotation/scale pivots, physical-device playback, then image fills and blur. Nothing in that list is a shipped feature.
+Next validation work: production-file coverage, text/edge antialiasing, source rotation/scale pivots, physical-device playback, then background blur. Nothing in that list is a shipped feature.
 
 ## License
 
