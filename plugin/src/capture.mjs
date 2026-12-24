@@ -1,6 +1,6 @@
 import {resolveMotionVariables} from './motion.mjs';
 /** Shared, capability-guarded live Figma capture. No UI, compiler, or network. */
-export function createCapture(figma) {
+export function createCapture(figma,{onProgress}={}) {
 let captureCount = 0;
 const audit = {created:[], removed:[]};
 const temporaryIDs = new Set();
@@ -70,7 +70,8 @@ async function captureNode(node,options={}) {
   return visit(node,0,options);
 }
 async function visit(node,depth,options) {
-  if(depth>64||++captureCount>5000) throw new Error('Export exceeds 64 levels or 5000 nodes');
+  if(depth>64||++captureCount>5000) throw new Error(`Export exceeds 64 levels or 5000 layers at “${node.name}”. Export a smaller frame.`);
+  if(captureCount%100===0) onProgress?.({layers:captureCount,name:node.name});
   const captureDiagnostics=[];
   const out={id:node.id,name:node.name,type:node.type,...geometrySnapshot(node),
     visible:node.visible,opacity:read(node,'opacity',1),blendMode:read(node,'blendMode','NORMAL'),
@@ -85,6 +86,12 @@ async function visit(node,depth,options) {
   if(depth===0) for(const property of ['absoluteTransform','absoluteRenderBounds','absoluteBoundingBox']) {
     if(property in node) out[property]=read(node,property,null);
   }
+  // The 3D beta can expose getters that throw on accounts without it. Such an
+  // account has no 3D to lose, so this is not a failed read of source artwork.
+  for(const property of ['transform3d','scene3d']) {
+    try { const value=read(node,property,null);if(value) out[property]=value; } catch {}
+  }
+  if(depth===0&&figma.root?.documentColorProfile) out.documentColorProfile=figma.root.documentColorProfile;
   // CHANGE_TO reactions target the main component's variant ID, not an
   // instance's scene ID. Retain that verified identity for matching two
   // selected instances. Never clone the live ComponentNode (it is cyclic),

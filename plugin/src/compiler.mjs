@@ -101,6 +101,9 @@ function motionBindings(source,report,options) {
           return {time:k.timelinePosition,value:v,easing:easing(k.easing)};
         });
         if(!keyframes.length) throw new Error('Empty motion track');
+        // Identical easings evaluate the same whether Figma applies them to the
+        // segment entering or leaving a key. Only mixed ones depend on the answer.
+        if(keyframes.some(k=>!equal(k.easing,keyframes[0].easing))) report('warning','MIXED_EASING',source,`${field} uses different easings on its keyframes. Which segment each easing controls has not been verified against Figma playback.`);
         return {operation:op,keyframes,...(timelineOffset!==0?{timelineOffset}:{})};
       });
       if (tracks.length>64) throw new Error('At most 64 tracks per field are supported');
@@ -155,6 +158,10 @@ export function compileScene(snapshot,options={}) {
     if(!finite(source.width)||!finite(source.height)||source.width<0||source.height<0) throw new Error(`Invalid dimensions for ${source.id}`);
     for(const issue of source.captureDiagnostics??[]) report(issue.severity??'error',issue.code,source,issue.message);
     if(source.effects?.some(e=>e.visible!==false)) report('error','EFFECTS',source,'Blur, shadow, shader, and other effects need native render passes; no effect was silently approximated.');
+    const spatial=source.transform3d;
+    if((spatial&&spatial.type!=='NONE'&&spatial.visible!==false)||source.scene3d?.preserve3d) report('error','TRANSFORM_3D',source,'3D transforms are not implemented; the layer was not flattened.');
+    if(source.type==='TRANSFORM_GROUP') report('error','TRANSFORM_GROUP',source,'Repeat and other transform modifiers are not implemented; only the original layers would be drawn.');
+    if(source.documentColorProfile==='DISPLAY_P3') report('warning','COLOR_PROFILE',source,'This document uses Display P3. Mettle renders its color values as sRGB, so saturated colors will look different.');
     if(source.isMask) report('error','SIBLING_MASK',source,'Sibling alpha/vector masks are not implemented. Frame clipsContent is supported.');
     if(source.blendMode&&!['NORMAL','PASS_THROUGH'].includes(source.blendMode)) report('error','NODE_BLEND',source,`Node blend ${source.blendMode} is unsupported.`);
     if(source.regionalPaints) report('error','REGIONAL_PAINTS',source,'Vector regions have independent paints; region-level extraction is not implemented.');

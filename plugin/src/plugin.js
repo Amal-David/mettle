@@ -2,7 +2,7 @@
 figma.showUI(__html__, { width: 480, height: 690, themeColors: true });
 let busy=false;
 let selectionToRestore=null;
-const capture=FMC.createCapture(figma);
+const capture=FMC.createCapture(figma,{onProgress:progress=>figma.ui.postMessage({type:'progress',...progress})});
 const captureNode=capture.captureNode;
 function notifySelection(reason='selection') {
   if(busy) return;
@@ -28,7 +28,7 @@ async function createTestFrames() {
   const b=a.clone();b.name='Metal test — B';b.x=a.x+540;b.children[0].x=300;b.children[1].x=300;b.children[1].opacity=.35;
   await a.setReactionsAsync([{trigger:{type:'ON_CLICK'},actions:[{type:'NODE',destinationId:b.id,navigation:'NAVIGATE',transition:{type:'SMART_ANIMATE',duration:.8,easing:{type:'EASE_IN_AND_OUT'}},preserveScrollPosition:false}]}]);
   figma.currentPage.selection=[a,b];figma.viewport.scrollAndZoomIntoView([a,b]);
-  figma.ui.postMessage({type:'notice',text:'Created A/B test frames. Choose two-frame export. Timing is read from the prototype connection.'});
+  figma.ui.postMessage({type:'notice',text:'Created A/B test frames. Choose “Smart Animate · two states”. Timing is read from the prototype connection.'});
 }
 figma.ui.onmessage=async message=>{
   if(busy) return;
@@ -44,7 +44,11 @@ figma.ui.onmessage=async message=>{
     }
     if(message.type==='create-test') {await createTestFrames();return;}
     if(message.type!=='export') return;
-    const selection=Array.from(figma.currentPage.selection);
+    let selection=Array.from(figma.currentPage.selection);
+    if(message.nodeIDs) {
+      selection=await Promise.all(message.nodeIDs.map(id=>figma.getNodeByIdAsync(id)));
+      if(selection.some(node=>!node||node.removed)) throw new Error('The inspected layer is no longer in this file. Select a frame and inspect it again.');
+    }
     const expected=message.mode==='transition'?2:1;
     if(selection.length!==expected) throw new Error(`Select exactly ${expected} frame/component${expected===2?'s':''}.`);
     if(selection.some(n=>!('width' in n)||!('height' in n))) throw new Error('Selection must have a width and height.');
@@ -78,7 +82,7 @@ figma.ui.onmessage=async message=>{
     const document=FME.compileCapture(source);
     const blocked=document.diagnostics.some(d=>d.severity==='error')&&!message.allowPartial;
     const filename=(source.nodes[0].name.replace(/[^a-z0-9_-]+/gi,'-').slice(0,64)||'scene')+'.figmetal.json';
-    figma.ui.postMessage({type:'result',document,source,summary:FME.summarize(document),filename,blocked,referenceFrames});
+    figma.ui.postMessage({type:'result',document,source,summary:FME.summarize(document),issues:FME.listIssues(document,source),filename,blocked,referenceFrames});
   } catch(error) { figma.ui.postMessage({type:'failure',message:error.message??String(error)}); }
   finally {
     // Outline capture restores its own synchronous temporary selections. Keep

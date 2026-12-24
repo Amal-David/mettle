@@ -248,6 +248,9 @@ function motionBindings(source,report,options) {
           return {time:k.timelinePosition,value:v,easing:easing(k.easing)};
         });
         if(!keyframes.length) throw new Error('Empty motion track');
+        // Identical easings evaluate the same whether Figma applies them to the
+        // segment entering or leaving a key. Only mixed ones depend on the answer.
+        if(keyframes.some(k=>!equal(k.easing,keyframes[0].easing))) report('warning','MIXED_EASING',source,`${field} uses different easings on its keyframes. Which segment each easing controls has not been verified against Figma playback.`);
         return {operation:op,keyframes,...(timelineOffset!==0?{timelineOffset}:{})};
       });
       if (tracks.length>64) throw new Error('At most 64 tracks per field are supported');
@@ -302,6 +305,10 @@ function compileScene(snapshot,options={}) {
     if(!finite(source.width)||!finite(source.height)||source.width<0||source.height<0) throw new Error(`Invalid dimensions for ${source.id}`);
     for(const issue of source.captureDiagnostics??[]) report(issue.severity??'error',issue.code,source,issue.message);
     if(source.effects?.some(e=>e.visible!==false)) report('error','EFFECTS',source,'Blur, shadow, shader, and other effects need native render passes; no effect was silently approximated.');
+    const spatial=source.transform3d;
+    if((spatial&&spatial.type!=='NONE'&&spatial.visible!==false)||source.scene3d?.preserve3d) report('error','TRANSFORM_3D',source,'3D transforms are not implemented; the layer was not flattened.');
+    if(source.type==='TRANSFORM_GROUP') report('error','TRANSFORM_GROUP',source,'Repeat and other transform modifiers are not implemented; only the original layers would be drawn.');
+    if(source.documentColorProfile==='DISPLAY_P3') report('warning','COLOR_PROFILE',source,'This document uses Display P3. Mettle renders its color values as sRGB, so saturated colors will look different.');
     if(source.isMask) report('error','SIBLING_MASK',source,'Sibling alpha/vector masks are not implemented. Frame clipsContent is supported.');
     if(source.blendMode&&!['NORMAL','PASS_THROUGH'].includes(source.blendMode)) report('error','NODE_BLEND',source,`Node blend ${source.blendMode} is unsupported.`);
     if(source.regionalPaints) report('error','REGIONAL_PAINTS',source,'Vector regions have independent paints; region-level extraction is not implemented.');
@@ -442,7 +449,7 @@ return {compileScene,compileTransition};
 const FMC=(()=>{
 const {resolveMotionVariables}=FMM;
 /** Shared, capability-guarded live Figma capture. No UI, compiler, or network. */
-function createCapture(figma) {
+function createCapture(figma,{onProgress}={}) {
 let captureCount = 0;
 const audit = {created:[], removed:[]};
 const temporaryIDs = new Set();
@@ -512,7 +519,8 @@ async function captureNode(node,options={}) {
   return visit(node,0,options);
 }
 async function visit(node,depth,options) {
-  if(depth>64||++captureCount>5000) throw new Error('Export exceeds 64 levels or 5000 nodes');
+  if(depth>64||++captureCount>5000) throw new Error(`Export exceeds 64 levels or 5000 layers at “${node.name}”. Export a smaller frame.`);
+  if(captureCount%100===0) onProgress?.({layers:captureCount,name:node.name});
   const captureDiagnostics=[];
   const out={id:node.id,name:node.name,type:node.type,...geometrySnapshot(node),
     visible:node.visible,opacity:read(node,'opacity',1),blendMode:read(node,'blendMode','NORMAL'),
@@ -527,6 +535,12 @@ async function visit(node,depth,options) {
   if(depth===0) for(const property of ['absoluteTransform','absoluteRenderBounds','absoluteBoundingBox']) {
     if(property in node) out[property]=read(node,property,null);
   }
+  // The 3D beta can expose getters that throw on accounts without it. Such an
+  // account has no 3D to lose, so this is not a failed read of source artwork.
+  for(const property of ['transform3d','scene3d']) {
+    try { const value=read(node,property,null);if(value) out[property]=value; } catch {}
+  }
+  if(depth===0&&figma.root?.documentColorProfile) out.documentColorProfile=figma.root.documentColorProfile;
   // CHANGE_TO reactions target the main component's variant ID, not an
   // instance's scene ID. Retain that verified identity for matching two
   // selected instances. Never clone the live ComponentNode (it is cyclic),
@@ -750,13 +764,77 @@ function summarize(document) {
     warnings:document.diagnostics.filter(issue=>issue.severity==='warning').length};
 }
 
-return {makeCapture,compileCapture,summarize,referenceViewport};
+const FIXES={
+  AMBIGUOUS_LAYER_NAMES:'Give layers inside the same parent different names, using the same names in both states.',
+  CLIP_GEOMETRY:'Turn off “Clip content” on this frame, or recreate the frame.',
+  COLOR_PROFILE:'Check saturated colors on a device, or switch the file to sRGB in Figma’s color settings.',
+  CONTENT_OUTSIDE_CANVAS:'Enlarge the frame or move the layers inside it. Static and two-state exports can use Figma reference bounds instead.',
+  DUPLICATE_MOTION_FIELD:'Animate either the combined property or its separate X and Y, not both.',
+  EFFECTS:'Remove or hide the effect on this layer. Shadows, blurs and glass are not supported yet.',
+  EXPLICIT_TRANSFORM_ORIGIN:'Compare the rotation or scaling with Figma. If it pivots from the wrong point, change the origin under the advanced options.',
+  EXPLICIT_TRANSITION_TIMING:'Connect the two states with a Smart Animate interaction, or confirm that the duration in this panel is right.',
+  GRADIENT_STOPS:'Use between 2 and 64 gradient stops.',
+  GROUP_TRANSFORM:'Give the group a visible width and height, or ungroup it.',
+  INSTANCE_COMPONENT_UNAVAILABLE:'Choose the start state in this panel instead of following the source interaction.',
+  MANUAL_TRACK_FALLBACK:'Play the animation once in Figma, then inspect it again. Compare the timing if this stays.',
+  MISSING_GEOMETRY:'Check that the layer has a size, or flatten it, then inspect again.',
+  MIXED_EASING:'Compare the timing with Figma, or use the same easing on every keyframe of this property.',
+  MIXED_PAINTS:'Split the text into layers with one color each.',
+  MOTION_API_UNAVAILABLE:'Update the Figma desktop app. If this artwork is static, choose “Static artwork”.',
+  MOTION_BINDING:'Change this property to a supported easing or keyframe type. Spring easings are not supported yet.',
+  MOTION_VARIABLE_UNRESOLVED:'Check that the variable still exists and is available to this file, or use a fixed value.',
+  MULTIPLE_TIMELINES:'Move the animation onto one timeline, or export each animated frame separately.',
+  NODE_BLEND:'Set the layer’s blend mode to Normal or Pass through.',
+  NO_MOTION_TRACKS:'Add keyframes to the frame, or choose “Static artwork” or “Smart Animate · two states”.',
+  NON_SOLID_COLOR_MOTION:'Animate a solid fill or stroke instead.',
+  PAINT_BLEND:'Set the blend mode of this fill or stroke to Normal.',
+  PATH_DATA:'Simplify the vector or split it into smaller layers.',
+  PATH_WINDING:'Flatten the vector in Figma, then inspect again.',
+  PRESET_MOTION_UNAVAILABLE:'Play the animation once in Figma, then inspect it again.',
+  PROTOTYPE_EVENTS_NOT_EXPORTED:'Handle taps in your app. To export the transition itself, choose “Smart Animate · two states”.',
+  REGIONAL_PAINTS:'Split the vector so each region with its own fill is a separate layer.',
+  SHADER_PROPERTY_MOTION:'Remove the shader animation from this layer.',
+  SIBLING_MASK:'Replace the mask with a frame that has “Clip content” turned on.',
+  STROKE_OUTLINE:'Use a center-aligned stroke, or outline the stroke in Figma.',
+  STROKE_OUTLINE_FAILED:'Outline the stroke in Figma, then inspect again.',
+  TEXT_OUTLINE_FAILED:'Install the missing font and use one color per text layer, or outline the text in Figma.',
+  TRANSFORM_3D:'Turn off the 3D transform on this layer.',
+  TRANSFORM_GROUP:'Flatten or ungroup this repeat so each copy is a real layer.',
+  TRANSITION_DRAW_COUNT:'Use the same fills and strokes in both states. Fade one with opacity instead of removing it.',
+  TRANSITION_DRAW_GEOMETRY:'Use the same shape in both states. Only position, opacity and solid colors can change.',
+  TRANSITION_GEOMETRY:'Keep the layer the same size in both states.',
+  TRANSITION_HIERARCHY:'Use the same layers in the same order in both states. Hide a layer with 0% opacity instead of removing it.',
+  TRANSITION_LINEAR_TRANSFORM:'Keep rotation and scale the same in both states, or animate them with keyframes.',
+  TRANSITION_PAINT:'Use the same gradient in both states.',
+  TRANSITION_SIZE:'Make both frames the same size.',
+  UNRESOLVED_ANIMATION_STYLE:'Wait a moment or play the animation in Figma, then inspect again.',
+  UNRESOLVED_MANUAL_TRACK:'Wait a moment or play the animation in Figma, then inspect again.',
+  UNSUPPORTED_MOTION_FIELD:'Remove this animated property. Position, rotation, scale, opacity and solid colors are supported.',
+  UNSUPPORTED_PAINT:'Use a solid, linear gradient or radial gradient fill.',
+  UNSUPPORTED_TIMELINE_DATA:'Remove audio or other new timeline content before exporting.'
+};
+
+/** Diagnostics for the panel: repeats merged, blocking problems first. */
+function listIssues(document,source) {
+  const names=new Map(),merged=new Map(),order=['error','warning','info'];
+  const visit=node=>{names.set(node.id,node.name??node.id);node.children?.forEach(visit);};
+  source.nodes.forEach(visit);
+  for(const {severity,code,nodeID,message} of document.diagnostics) {
+    const key=JSON.stringify([severity,code,message]);
+    if(!merged.has(key)) merged.set(key,{severity,code,message,fix:FIXES[code]??'',layers:[]});
+    const layers=merged.get(key).layers;
+    if(nodeID&&!layers.some(layer=>layer.id===nodeID)) layers.push({id:nodeID,name:names.get(nodeID)??nodeID});
+  }
+  return [...merged.values()].sort((a,b)=>order.indexOf(a.severity)-order.indexOf(b.severity));
+}
+
+return {makeCapture,compileCapture,summarize,listIssues,referenceViewport};
 })();
 /* Figma host UI adapter. FM/FMC/FME are injected by build.mjs. */
 figma.showUI(__html__, { width: 480, height: 690, themeColors: true });
 let busy=false;
 let selectionToRestore=null;
-const capture=FMC.createCapture(figma);
+const capture=FMC.createCapture(figma,{onProgress:progress=>figma.ui.postMessage({type:'progress',...progress})});
 const captureNode=capture.captureNode;
 function notifySelection(reason='selection') {
   if(busy) return;
@@ -782,7 +860,7 @@ async function createTestFrames() {
   const b=a.clone();b.name='Metal test — B';b.x=a.x+540;b.children[0].x=300;b.children[1].x=300;b.children[1].opacity=.35;
   await a.setReactionsAsync([{trigger:{type:'ON_CLICK'},actions:[{type:'NODE',destinationId:b.id,navigation:'NAVIGATE',transition:{type:'SMART_ANIMATE',duration:.8,easing:{type:'EASE_IN_AND_OUT'}},preserveScrollPosition:false}]}]);
   figma.currentPage.selection=[a,b];figma.viewport.scrollAndZoomIntoView([a,b]);
-  figma.ui.postMessage({type:'notice',text:'Created A/B test frames. Choose two-frame export. Timing is read from the prototype connection.'});
+  figma.ui.postMessage({type:'notice',text:'Created A/B test frames. Choose “Smart Animate · two states”. Timing is read from the prototype connection.'});
 }
 figma.ui.onmessage=async message=>{
   if(busy) return;
@@ -798,7 +876,11 @@ figma.ui.onmessage=async message=>{
     }
     if(message.type==='create-test') {await createTestFrames();return;}
     if(message.type!=='export') return;
-    const selection=Array.from(figma.currentPage.selection);
+    let selection=Array.from(figma.currentPage.selection);
+    if(message.nodeIDs) {
+      selection=await Promise.all(message.nodeIDs.map(id=>figma.getNodeByIdAsync(id)));
+      if(selection.some(node=>!node||node.removed)) throw new Error('The inspected layer is no longer in this file. Select a frame and inspect it again.');
+    }
     const expected=message.mode==='transition'?2:1;
     if(selection.length!==expected) throw new Error(`Select exactly ${expected} frame/component${expected===2?'s':''}.`);
     if(selection.some(n=>!('width' in n)||!('height' in n))) throw new Error('Selection must have a width and height.');
@@ -832,7 +914,7 @@ figma.ui.onmessage=async message=>{
     const document=FME.compileCapture(source);
     const blocked=document.diagnostics.some(d=>d.severity==='error')&&!message.allowPartial;
     const filename=(source.nodes[0].name.replace(/[^a-z0-9_-]+/gi,'-').slice(0,64)||'scene')+'.figmetal.json';
-    figma.ui.postMessage({type:'result',document,source,summary:FME.summarize(document),filename,blocked,referenceFrames});
+    figma.ui.postMessage({type:'result',document,source,summary:FME.summarize(document),issues:FME.listIssues(document,source),filename,blocked,referenceFrames});
   } catch(error) { figma.ui.postMessage({type:'failure',message:error.message??String(error)}); }
   finally {
     // Outline capture restores its own synchronous temporary selections. Keep

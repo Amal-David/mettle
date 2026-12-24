@@ -163,3 +163,67 @@ export function summarize(document) {
     errors:document.diagnostics.filter(issue=>issue.severity==='error').length,
     warnings:document.diagnostics.filter(issue=>issue.severity==='warning').length};
 }
+
+const FIXES={
+  AMBIGUOUS_LAYER_NAMES:'Give layers inside the same parent different names, using the same names in both states.',
+  CLIP_GEOMETRY:'Turn off “Clip content” on this frame, or recreate the frame.',
+  COLOR_PROFILE:'Check saturated colors on a device, or switch the file to sRGB in Figma’s color settings.',
+  CONTENT_OUTSIDE_CANVAS:'Enlarge the frame or move the layers inside it. Static and two-state exports can use Figma reference bounds instead.',
+  DUPLICATE_MOTION_FIELD:'Animate either the combined property or its separate X and Y, not both.',
+  EFFECTS:'Remove or hide the effect on this layer. Shadows, blurs and glass are not supported yet.',
+  EXPLICIT_TRANSFORM_ORIGIN:'Compare the rotation or scaling with Figma. If it pivots from the wrong point, change the origin under the advanced options.',
+  EXPLICIT_TRANSITION_TIMING:'Connect the two states with a Smart Animate interaction, or confirm that the duration in this panel is right.',
+  GRADIENT_STOPS:'Use between 2 and 64 gradient stops.',
+  GROUP_TRANSFORM:'Give the group a visible width and height, or ungroup it.',
+  INSTANCE_COMPONENT_UNAVAILABLE:'Choose the start state in this panel instead of following the source interaction.',
+  MANUAL_TRACK_FALLBACK:'Play the animation once in Figma, then inspect it again. Compare the timing if this stays.',
+  MISSING_GEOMETRY:'Check that the layer has a size, or flatten it, then inspect again.',
+  MIXED_EASING:'Compare the timing with Figma, or use the same easing on every keyframe of this property.',
+  MIXED_PAINTS:'Split the text into layers with one color each.',
+  MOTION_API_UNAVAILABLE:'Update the Figma desktop app. If this artwork is static, choose “Static artwork”.',
+  MOTION_BINDING:'Change this property to a supported easing or keyframe type. Spring easings are not supported yet.',
+  MOTION_VARIABLE_UNRESOLVED:'Check that the variable still exists and is available to this file, or use a fixed value.',
+  MULTIPLE_TIMELINES:'Move the animation onto one timeline, or export each animated frame separately.',
+  NODE_BLEND:'Set the layer’s blend mode to Normal or Pass through.',
+  NO_MOTION_TRACKS:'Add keyframes to the frame, or choose “Static artwork” or “Smart Animate · two states”.',
+  NON_SOLID_COLOR_MOTION:'Animate a solid fill or stroke instead.',
+  PAINT_BLEND:'Set the blend mode of this fill or stroke to Normal.',
+  PATH_DATA:'Simplify the vector or split it into smaller layers.',
+  PATH_WINDING:'Flatten the vector in Figma, then inspect again.',
+  PRESET_MOTION_UNAVAILABLE:'Play the animation once in Figma, then inspect it again.',
+  PROTOTYPE_EVENTS_NOT_EXPORTED:'Handle taps in your app. To export the transition itself, choose “Smart Animate · two states”.',
+  REGIONAL_PAINTS:'Split the vector so each region with its own fill is a separate layer.',
+  SHADER_PROPERTY_MOTION:'Remove the shader animation from this layer.',
+  SIBLING_MASK:'Replace the mask with a frame that has “Clip content” turned on.',
+  STROKE_OUTLINE:'Use a center-aligned stroke, or outline the stroke in Figma.',
+  STROKE_OUTLINE_FAILED:'Outline the stroke in Figma, then inspect again.',
+  TEXT_OUTLINE_FAILED:'Install the missing font and use one color per text layer, or outline the text in Figma.',
+  TRANSFORM_3D:'Turn off the 3D transform on this layer.',
+  TRANSFORM_GROUP:'Flatten or ungroup this repeat so each copy is a real layer.',
+  TRANSITION_DRAW_COUNT:'Use the same fills and strokes in both states. Fade one with opacity instead of removing it.',
+  TRANSITION_DRAW_GEOMETRY:'Use the same shape in both states. Only position, opacity and solid colors can change.',
+  TRANSITION_GEOMETRY:'Keep the layer the same size in both states.',
+  TRANSITION_HIERARCHY:'Use the same layers in the same order in both states. Hide a layer with 0% opacity instead of removing it.',
+  TRANSITION_LINEAR_TRANSFORM:'Keep rotation and scale the same in both states, or animate them with keyframes.',
+  TRANSITION_PAINT:'Use the same gradient in both states.',
+  TRANSITION_SIZE:'Make both frames the same size.',
+  UNRESOLVED_ANIMATION_STYLE:'Wait a moment or play the animation in Figma, then inspect again.',
+  UNRESOLVED_MANUAL_TRACK:'Wait a moment or play the animation in Figma, then inspect again.',
+  UNSUPPORTED_MOTION_FIELD:'Remove this animated property. Position, rotation, scale, opacity and solid colors are supported.',
+  UNSUPPORTED_PAINT:'Use a solid, linear gradient or radial gradient fill.',
+  UNSUPPORTED_TIMELINE_DATA:'Remove audio or other new timeline content before exporting.'
+};
+
+/** Diagnostics for the panel: repeats merged, blocking problems first. */
+export function listIssues(document,source) {
+  const names=new Map(),merged=new Map(),order=['error','warning','info'];
+  const visit=node=>{names.set(node.id,node.name??node.id);node.children?.forEach(visit);};
+  source.nodes.forEach(visit);
+  for(const {severity,code,nodeID,message} of document.diagnostics) {
+    const key=JSON.stringify([severity,code,message]);
+    if(!merged.has(key)) merged.set(key,{severity,code,message,fix:FIXES[code]??'',layers:[]});
+    const layers=merged.get(key).layers;
+    if(nodeID&&!layers.some(layer=>layer.id===nodeID)) layers.push({id:nodeID,name:names.get(nodeID)??nodeID});
+  }
+  return [...merged.values()].sort((a,b)=>order.indexOf(a.severity)-order.indexOf(b.severity));
+}
