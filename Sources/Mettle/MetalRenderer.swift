@@ -117,7 +117,7 @@ private final class FrameResources {
 /// Call from ONE thread. SwiftUI integration uses the main thread.
 public final class MetalRenderer {
     public let device: MTLDevice
-    public let scene: Scene
+    public let scene: MettleScene
     public let sampleCount: Int
     /// Internal raster dimensions relative to the output (1 or 2).
     /// Scale 2 resolves the larger premultiplied Metal image into the same output size.
@@ -140,7 +140,7 @@ public final class MetalRenderer {
     private let surfaceBudget = 256*1024*1024
     private let splitBudget = 96*1024*1024
 
-    public init(scene: Scene, device: MTLDevice? = MTLCreateSystemDefaultDevice(),
+    public init(scene: MettleScene, device: MTLDevice? = MTLCreateSystemDefaultDevice(),
                 sampleCount requestedSamples: Int = 4, rasterScale: Int = 1, curveTolerance: Double = Tessellator.renderTolerance) throws {
         try SceneDocument(scenes:[scene]).validate()
         guard curveTolerance.isFinite, curveTolerance > 0, requestedSamples > 0,
@@ -174,7 +174,7 @@ public final class MetalRenderer {
         refinement = level
         if let finer, finer.vertices <= max(vertexCount,Self.denseVertexCount) { root = finer.root; vertexCount = finer.vertices }
     }
-    private static func prepare(_ scene: Scene, device: MTLDevice, tolerance: Double) throws -> (root: PreparedNode, vertices: Int) {
+    private static func prepare(_ scene: MettleScene, device: MTLDevice, tolerance: Double) throws -> (root: PreparedNode, vertices: Int) {
         var vertices = 0
         return (try PreparedNode(scene.root,device:device,vertices:&vertices,tolerance:tolerance),vertices)
     }

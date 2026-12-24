@@ -63,7 +63,7 @@ public struct Track: Codable, Equatable, Sendable {
         return zip(a.value,b.value).map { $0 + ($1-$0)*t }
     }
 }
-public struct Binding: Codable, Equatable, Sendable {
+public struct MettleBinding: Codable, Equatable, Sendable {
     public var field: String
     public var base: [Double]
     public var tracks: [Track]

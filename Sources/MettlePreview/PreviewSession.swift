@@ -53,7 +53,7 @@ public final class PreviewSession: ObservableObject {
     private var loadedStamp: FileStamp?
     private var pendingStamp: FileStamp?
     private var watcher: Timer?
-    public var scene: Scene? {
+    public var scene: MettleScene? {
         guard let document, document.scenes.indices.contains(selectedScene) else { return nil }
         return document.scenes[selectedScene]
     }
@@ -105,7 +105,7 @@ public final class PreviewSession: ObservableObject {
         guard document.scenes.indices.contains(sceneIndex) else { throw SceneError.invalid("Scene index is out of range.") }
         return (document, try makeRenderer(scene: document.scenes[sceneIndex], rasterScale: rasterScale))
     }
-    private static func makeRenderer(scene: Scene, rasterScale: Int) throws -> MetalRenderer {
+    private static func makeRenderer(scene: MettleScene, rasterScale: Int) throws -> MetalRenderer {
         var displayScene = scene
         // The transport owns repeat/ping-pong. The renderer must show the exact
         // endpoint when scrubbing, even if the source scene loops.

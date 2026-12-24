@@ -10,7 +10,7 @@ private final class RedrawProbeView: MTKView {
 
 final class HostTests: XCTestCase {
     private func renderer() throws -> MetalRenderer {
-        try MetalRenderer(scene: Scene(width: 32, height: 32, duration: 10, root: Node(id: "root")))
+        try MetalRenderer(scene: MettleScene(width: 32, height: 32, duration: 10, root: Node(id: "root")))
     }
     func testSwitchingScenesDoesNotResumeThePreviousScenesSeekPosition() throws {
         let first = try renderer(), second = try renderer()
@@ -56,9 +56,9 @@ final class HostTests: XCTestCase {
         coordinator.updatePlayback(renderer: renderer, time: nil, isPlaying: true, reduceMotion: false, sceneIsActive: true)
         XCTAssertEqual(coordinator.elapsed, 2); XCTAssertNil(coordinator.lastHostTime)
     }
-    private func animated(loop: String, bindings: [Mettle.Binding]? = nil) throws -> MetalRenderer {
-        let fade = Mettle.Binding("opacity", base: [1], tracks: [Track([Keyframe(0, [0]), Keyframe(2, [1])])])
-        return try MetalRenderer(scene: Scene(width: 32, height: 32, duration: 2, loop: loop,
+    private func animated(loop: String, bindings: [MettleBinding]? = nil) throws -> MetalRenderer {
+        let fade = MettleBinding("opacity", base: [1], tracks: [Track([Keyframe(0, [0]), Keyframe(2, [1])])])
+        return try MetalRenderer(scene: MettleScene(width: 32, height: 32, duration: 2, loop: loop,
                                               root: Node(id: "root", bindings: bindings ?? [fade])))
     }
     private func play(_ coordinator: MettleView.Coordinator, active: Bool = true, reduceMotion: Bool = false) {
@@ -133,7 +133,7 @@ final class HostTests: XCTestCase {
         }
     }
     func testPausedPreviewRedrawsAfterInitialDrawableResize() throws {
-        let renderer = try MetalRenderer(scene: Scene(width: 32, height: 32, root: Node(id: "root")))
+        let renderer = try MetalRenderer(scene: MettleScene(width: 32, height: 32, root: Node(id: "root")))
         let coordinator = MettleView.Coordinator(renderer, onError: { XCTFail("\($0)") })
         let view = RedrawProbeView(frame: .zero, device: renderer.device)
         view.isPaused = true

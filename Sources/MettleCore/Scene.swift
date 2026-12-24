@@ -53,16 +53,16 @@ public struct Node: Codable, Sendable {
     public var origin: Point
     public var draws: [Draw]
     public var clip: [VectorPath]
-    public var bindings: [Binding]
+    public var bindings: [MettleBinding]
     public var children: [Node]
     public init(id: String, name: String = "", transform: Affine = .identity,
                 size: Point = Point(100,100), opacity: Double = 1, origin: Point = Point(),
-                draws: [Draw] = [], clip: [VectorPath] = [], bindings: [Binding] = [], children: [Node] = []) {
+                draws: [Draw] = [], clip: [VectorPath] = [], bindings: [MettleBinding] = [], children: [Node] = []) {
         self.id = id; self.name = name; self.transform = transform; self.size = size; self.opacity = opacity
         self.origin = origin; self.draws = draws; self.clip = clip; self.bindings = bindings; self.children = children
     }
 }
-public struct Scene: Codable, Sendable {
+public struct MettleScene: Codable, Sendable {
     public var name: String
     public var width: Double
     public var height: Double
@@ -89,9 +89,9 @@ public struct Scene: Codable, Sendable {
 public struct SceneDocument: Codable, Sendable {
     public var format: String
     public var version: Int
-    public var scenes: [Scene]
+    public var scenes: [MettleScene]
     public var diagnostics: [Diagnostic]
-    public init(scenes: [Scene], diagnostics: [Diagnostic] = []) {
+    public init(scenes: [MettleScene], diagnostics: [Diagnostic] = []) {
         self.format = "figma-metal"; self.version = 2; self.scenes = scenes; self.diagnostics = diagnostics
     }
     public static func load(url: URL, allowPartial: Bool = false) throws -> SceneDocument {

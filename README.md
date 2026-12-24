@@ -147,9 +147,6 @@ To seek, or to share a renderer you create yourself, use `MettleView(renderer:ti
 
 Drawing stops when a play-once scene ends, and `onComplete` fires once. Under Reduce Motion a play-once scene shows its last frame and a repeating one its first. An explicit `time:` is always honored. Inactive scene phases pause playback.
 
-> [!NOTE]
-> Mettle's `Scene` and `Binding` types currently share names with SwiftUI. In a file that uses `@Binding` or `some Scene`, write `@SwiftUI.Binding` and `some SwiftUI.Scene`.
-
 Keep labels, focus, buttons, and navigation in native SwiftUI/UIKit controls; the vector canvas is not an accessible UI framework. Use each renderer from one thread.
 
 ## What works, and what does not

@@ -5,15 +5,15 @@ import Combine
 @testable import MettlePreview
 
 final class PreviewSessionTests: XCTestCase {
-    func fixture(_ scenes: [Scene]) throws -> URL {
+    func fixture(_ scenes: [MettleScene]) throws -> URL {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".figmetal.json")
         try JSONEncoder().encode(SceneDocument(scenes: scenes)).write(to: url)
         addTeardownBlock { try? FileManager.default.removeItem(at: url) }; return url
     }
-    func scene(_ name: String = "First", duration: Double = 2, loop: String = "loop") -> Scene {
+    func scene(_ name: String = "First", duration: Double = 2, loop: String = "loop") -> MettleScene {
         var node = Node(id: "shape", size: Point(16,16), draws: [Draw(paths: [VectorPath("M0 0 H16 V16 H0 Z")], paint: Paint(color: RGBA(1,0,0)), size: Point(16,16))])
-        node.bindings = [Binding("translationX", base: [0], tracks: [Track([Keyframe(0,[0]), Keyframe(duration,[16])])])]
-        return Scene(name: name, width: 48, height: 32, duration: duration, loop: loop, root: node)
+        node.bindings = [MettleBinding("translationX", base: [0], tracks: [Track([Keyframe(0,[0]), Keyframe(duration,[16])])])]
+        return MettleScene(name: name, width: 48, height: 32, duration: duration, loop: loop, root: node)
     }
     func waitForLoad(_ session: PreviewSession, when ready: @escaping () -> Bool = { true },
                      action: () -> Void) {
@@ -61,7 +61,7 @@ final class PreviewSessionTests: XCTestCase {
     }
     func testStaticSceneHasNoPlayableTimeline() throws {
         let s = PreviewSession(examples: [])
-        try s.loadSynchronously(url: fixture([Scene(width: 48, height: 32, root: Node(id: "static"))]))
+        try s.loadSynchronously(url: fixture([MettleScene(width: 48, height: 32, root: Node(id: "static"))]))
         XCTAssertFalse(s.hasMotion); s.togglePlayback(); XCTAssertFalse(s.playback.isPlaying)
     }
     func testCloseReturnsToWelcome() throws {
@@ -147,7 +147,7 @@ final class PreviewSessionTests: XCTestCase {
     }
     func testHighQualityLimitFailureIsActionableAndNeverFallsBackOrRepeatsPublications() throws {
         let s = PreviewSession(examples: []); s.setRasterScale(2)
-        try s.loadSynchronously(url: fixture([Scene(width: 5000, height: 1, root: Node(id: "wide"))]))
+        try s.loadSynchronously(url: fixture([MettleScene(width: 5000, height: 1, root: Node(id: "wide"))]))
         let renderer = try XCTUnwrap(s.renderer)
         var limitError: Error?
         do { _ = try renderer.makeTarget(width: 5000, height: 1); XCTFail("High quality must enforce its internal size limit") }
