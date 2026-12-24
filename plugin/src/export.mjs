@@ -179,7 +179,6 @@ const FIXES={
   INSTANCE_COMPONENT_UNAVAILABLE:'Choose the start state in this panel instead of following the source interaction.',
   MANUAL_TRACK_FALLBACK:'Play the animation once in Figma, then inspect it again. Compare the timing if this stays.',
   MISSING_GEOMETRY:'Check that the layer has a size, or flatten it, then inspect again.',
-  MIXED_EASING:'Compare the timing with Figma, or use the same easing on every keyframe of this property.',
   MIXED_PAINTS:'Split the text into layers with one color each.',
   MOTION_API_UNAVAILABLE:'Update the Figma desktop app. If this artwork is static, choose “Static artwork”.',
   MOTION_BINDING:'Change this property to a supported easing or keyframe type. Spring easings are not supported yet.',

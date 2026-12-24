@@ -101,9 +101,9 @@ function motionBindings(source,report,options) {
           return {time:k.timelinePosition,value:v,easing:easing(k.easing)};
         });
         if(!keyframes.length) throw new Error('Empty motion track');
-        // Identical easings evaluate the same whether Figma applies them to the
-        // segment entering or leaving a key. Only mixed ones depend on the answer.
-        if(keyframes.some(k=>!equal(k.easing,keyframes[0].easing))) report('warning','MIXED_EASING',source,`${field} uses different easings on its keyframes. Which segment each easing controls has not been verified against Figma playback.`);
+        // Figma eases INTO a keyframe; the scene format eases out of one. The first
+        // source easing never plays, and the last output easing is unused.
+        keyframes.forEach((k,i)=>{if(i+1<keyframes.length) k.easing=keyframes[i+1].easing;});
         return {operation:op,keyframes,...(timelineOffset!==0?{timelineOffset}:{})};
       });
       if (tracks.length>64) throw new Error('At most 64 tracks per field are supported');

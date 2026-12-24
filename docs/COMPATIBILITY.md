@@ -31,7 +31,7 @@ The October Community pass adds replayable source bundles, verified descendant p
 | Cubic, linear, hold | Preserved as explicit track data. |
 | Back easing | Exact source cubic, including overshoot. |
 | Spring/unsupported named easing | Error, not replaced with ease-in-out. |
-| Mixed easings on one track | Exported with a warning; which segment each easing controls is unverified against Figma playback. |
+| Mixed easings on one track | Each easing drives the segment arriving at its keyframe, matching the CSS Figma generates. |
 | Motion transform origin | Explicit center/top-left export choice and warning; source pivot parity unverified. |
 | Style-placed and additive (OFFSET) translation | Supported. See [September Motion update](MOTION_2026_09.md). |
 | Independent nested timelines | Error. |

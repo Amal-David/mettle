@@ -29,13 +29,6 @@ test('Display P3 documents warn that colors are rendered as sRGB',async()=>{
   assert.ok(codes(await capture(shape('a')),'warning').includes('COLOR_PROFILE'));
 });
 
-const animated=(...easings)=>shape('a',{animations:{OPACITY:{baseValue:{type:'FLOAT',value:1},timelineDuration:2,
-  tracks:[{id:'t',keyframeOperation:'SET',keyframes:easings.map((type,i)=>({timelinePosition:i,easing:{type},value:{type:'FLOAT',value:i/2}}))}]}}});
-test('tracks whose keyframes use different easings warn that segment timing is unverified',()=>{
-  assert.ok(codes(animated('LINEAR','HOLD','EASE_OUT'),'warning').includes('MIXED_EASING'));
-  assert.ok(!codes(animated('EASE_OUT','EASE_OUT','EASE_OUT'),'warning').includes('MIXED_EASING'));
-});
-
 test('issues name their layers, merge repeats, and put blocking problems first',()=>{
   const shadow={effects:[{type:'DROP_SHADOW',visible:true}]};
   const source=makeCapture([shape('root',{type:'FRAME',layoutMode:'VERTICAL',children:[shape('a',shadow),shape('b',shadow)]})],{mode:'static'});

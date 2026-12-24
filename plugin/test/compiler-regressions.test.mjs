@@ -151,3 +151,11 @@ test('a collapsed group is reported instead of aborting the export',()=>{
   const document=compileScene({...shape('frame'),type:'FRAME',children:[group('flat',[[0,0,5],[0,1,5]],[shape('leaf')])]});
   assert.ok(errors(document).some(d=>d.code==='GROUP_TRANSFORM'&&d.nodeID==='flat'));
 });
+
+test('each easing drives the segment that arrives at its keyframe',()=>{
+  // Live file "Mettle renderer scratch", layer 1:3: Figma's CSS for these keys is step-end, then ease-out.
+  const binding=resolved(manual('a',[0,150,300]));
+  binding.tracks[0].keyframes=binding.tracks[0].keyframes.map((k,i)=>({...k,easing:{type:['LINEAR','HOLD','EASE_OUT'][i]}}));
+  const [track]=compileScene({...shape(),animations:{TRANSLATION_X:binding}}).scenes[0].root.bindings[0].tracks;
+  assert.deepEqual(track.keyframes.slice(0,2).map(k=>k.easing.kind),['hold','cubic']);
+});
