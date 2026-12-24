@@ -123,7 +123,8 @@ public struct NodeState: Sendable {
 }
 public extension Node {
     var hasShadows: Bool { !(shadows ?? []).isEmpty || children.contains(where: \.hasShadows) }
-    var hasBlur: Bool { (blur ?? 0) > 0 || children.contains(where: \.hasBlur) }
+    var hasBlur: Bool { (blur ?? 0) > 0 || (backgroundBlur ?? 0) > 0 || children.contains(where: \.hasBlur) }
+    var hasBackgroundBlur: Bool { (backgroundBlur ?? 0) > 0 || children.contains(where: \.hasBackgroundBlur) }
     var hasMotion: Bool { !bindings.isEmpty || children.contains(where: \.hasMotion) }
     func evaluate(at time: Double) -> NodeState {
         var matrix = transform

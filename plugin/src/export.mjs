@@ -166,13 +166,15 @@ export function summarize(document) {
 
 const FIXES={
   AMBIGUOUS_LAYER_NAMES:'Give layers inside the same parent different names, using the same names in both states.',
+  BACKGROUND_BLUR_FADE:'Set the opacity of the layer around it to 100%, or move the blurred panel out of that layer.',
+  BACKGROUND_BLUR_TRANSPARENT:'Give the frame a fill, or keep opaque artwork behind the panel.',
   BLUR_PROGRESSIVE:'Switch the blur from Progressive to Uniform.',
   BLUR_SCALE_MOTION:'Compare the blur with Figma while the layer scales.',
   CLIP_GEOMETRY:'Turn off “Clip content” on this frame, or recreate the frame.',
   COLOR_PROFILE:'Check saturated colors on a device, or switch the file to sRGB in Figma’s color settings.',
   CONTENT_OUTSIDE_CANVAS:'Enlarge the frame or move the layers inside it. Static and two-state exports can use Figma reference bounds instead.',
   DUPLICATE_MOTION_FIELD:'Animate either the combined property or its separate X and Y, not both.',
-  EFFECTS:'Remove or hide this effect. Shadows and layer blur are supported; background blur, glass, noise and texture are not.',
+  EFFECTS:'Remove or hide this effect. Shadows, layer blur and background blur are supported; glass, noise and texture are not.',
   EXPLICIT_TRANSFORM_ORIGIN:'Compare the rotation or scaling with Figma. If it pivots from the wrong point, change the origin under the advanced options.',
   EXPLICIT_TRANSITION_TIMING:'Connect the two states with a Smart Animate interaction, or confirm that the duration in this panel is right.',
   GRADIENT_STOPS:'Use between 2 and 64 gradient stops.',

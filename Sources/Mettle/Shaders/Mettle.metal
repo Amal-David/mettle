@@ -96,12 +96,75 @@ fragment float4 fm_composite(VertexOut in [[stage_in]],
     return source.read(p) * (coverage * options.x);
 }
 
-// place: offset, scale and opacity. Target pixel times scale plus offset gives the layer pixel.
-fragment float4 fm_blurred(VertexOut in [[stage_in]],
-                          texture2d<float> layer [[texture(0)]],
-                          constant float4 &place [[buffer(0)]]) {
+struct Placement {
+    float4 place; // offset, scale, opacity: target pixel times scale plus offset gives the source pixel
+    float4 axes;  // directions of the rectangle's sides
+    float4 area;  // rectangle to read, in target pixels along those directions
+    float4 mode;  // masked, limited to the rectangle
+};
+// Draws a surface with its own origin and scale. The mask, if any, matches the source.
+fragment float4 fm_placed(VertexOut in [[stage_in]],
+                         texture2d<float> source [[texture(0)]],
+                         texture2d<float> mask [[texture(1)]],
+                         constant Placement &u [[buffer(0)]]) {
     constexpr sampler pixels(coord::pixel, address::clamp_to_zero, filter::linear);
-    return layer.sample(pixels, in.position.xy * place.z + place.xy) * place.w;
+    // One linear read averages 2 x 2 pixels, so a smaller copy needs this many per side.
+    int taps = max(1, int(u.place.z / 2));
+    float spacing = u.place.z / taps;
+    float2 first = in.position.xy * u.place.z + u.place.xy - spacing * (taps - 1) / 2;
+    float2x2 along = transpose(float2x2(u.axes.xy, u.axes.zw));
+    // Half a source pixel inside, so that reads never mix in what lies outside.
+    float2 low = u.area.xy + 0.5f / u.place.z, high = u.area.zw - 0.5f / u.place.z, middle = (u.area.xy + u.area.zw) / 2;
+    float4 color = float4(0);
+    for (int y = 0; y < taps; ++y) {
+        for (int x = 0; x < taps; ++x) {
+            float2 p = first + float2(x, y) * spacing;
+            if (u.mode.y > 0.5) {
+                float2 q = along * ((p - u.place.xy) / u.place.z);
+                p = (clamp(q, min(low, middle), max(high, middle)) * along) * u.place.z + u.place.xy;
+            }
+            float coverage = u.mode.x > 0.5 ? mask.sample(pixels, p).a : 1.0f;
+            color += source.sample(pixels, p) * coverage;
+        }
+    }
+    if (u.mode.y > 0.5) {
+        float2 q = along * in.position.xy;
+        float2 part = saturate(min(q + 0.5f, u.area.zw) - max(q - 0.5f, u.area.xy));
+        color *= part.x * part.y;
+    }
+    return color * (u.place.w / float(taps * taps));
+}
+
+struct Frost { float4 color [[color(0), index(0)]]; float4 coverage [[color(0), index(1)]]; };
+struct FrostPlacement {
+    float4 place;
+    float4 shape; // offset to the shape's pixels, sigma
+    float4 axes;  // as in Placement, in blurred pixels
+    float4 area;
+};
+// Abramowitz and Stegun 7.1.27, within 0.0005.
+static float2 erf_approx(float2 x) {
+    float2 a = abs(x);
+    float2 d = 1 + a * (0.278393f + a * (0.230389f + a * (0.000972f + a * 0.078108f)));
+    d *= d;
+    return sign(x) * (1 - 1 / (d * d));
+}
+// Replaces, rather than covers, what is behind the layer's shape: a blurred copy can be more transparent.
+fragment Frost fm_frost(VertexOut in [[stage_in]],
+                       texture2d<float> blurred [[texture(0)]],
+                       texture2d<float> shape [[texture(1)]],
+                       constant FrostPlacement &u [[buffer(0)]]) {
+    constexpr sampler pixels(coord::pixel, address::clamp_to_edge, filter::linear);
+    float coverage = shape.read(uint2(int2(in.position.xy) + int2(u.shape.xy))).a;
+    float2 p = in.position.xy * u.place.z + u.place.xy;
+    float2 q = transpose(float2x2(u.axes.xy, u.axes.zw)) * p;
+    // Nothing outside the rectangle counts, so divide by how much of the blur fell inside it.
+    float spread = u.shape.z * M_SQRT2_F;
+    float2 inside = 0.5f * (erf_approx((q - u.area.xy) / spread) + erf_approx((u.area.zw - q) / spread));
+    float4 color = blurred.sample(pixels, p) / max(inside.x * inside.y, 1e-4f);
+    // The estimate is slightly off, which must not make an opaque backdrop see-through.
+    color /= color.a > 0.98f ? color.a : 1.0f;
+    return { color * coverage, float4(coverage) };
 }
 
 struct Shadow { float4 color; float4 offsets; float4 mode; };
@@ -123,8 +186,9 @@ fragment float4 fm_shadow(VertexOut in [[stage_in]],
 // image-library resampling participate in native output.
 fragment float4 fm_downsample(VertexOut in [[stage_in]],
                              texture2d<float> source [[texture(0)]],
-                             constant uint &factor [[buffer(0)]]) {
-    uint2 origin = uint2(in.position.xy) * factor;
+                             constant uint3 &from [[buffer(0)]]) {
+    uint factor = from.x; // then the output's place in the source
+    uint2 origin = uint2(in.position.xy) * factor + from.yz;
     float4 color = float4(0);
     for (uint y = 0; y < factor; ++y) {
         for (uint x = 0; x < factor; ++x) {

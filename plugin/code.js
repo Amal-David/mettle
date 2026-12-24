@@ -286,7 +286,7 @@ function spreadContour(source,spread,inner,report) {
 }
 function shadows(source,report) {
   const result=[];
-  for(const effect of (source.effects??[]).filter(e=>e.visible!==false&&e.type!=='LAYER_BLUR')) {
+  for(const effect of (source.effects??[]).filter(e=>e.visible!==false&&!['LAYER_BLUR','BACKGROUND_BLUR'].includes(e.type))) {
     const inner=effect.type==='INNER_SHADOW';
     if(!inner&&effect.type!=='DROP_SHADOW') {report('error','EFFECTS',source,`${effect.type} needs a native render pass; the effect was not approximated.`);continue;}
     if((effect.blendMode??'NORMAL')!=='NORMAL') {report('error','SHADOW_BLEND',source,`Shadow blend ${effect.blendMode} is unsupported.`);continue;}
@@ -303,9 +303,9 @@ function shadows(source,report) {
   }
   return result;
 }
-/** Radius that blurs the finished layer. Its place in the effect list does not matter in Figma. */
-function layerBlur(source,report) {
-  const effect=(source.effects??[]).find(e=>e.visible!==false&&e.type==='LAYER_BLUR');
+/** Radius of one kind of blur. Its place in the effect list does not matter in Figma. */
+function blurRadius(source,type,report) {
+  const effect=(source.effects??[]).find(e=>e.visible!==false&&e.type===type);
   if(!effect) return 0;
   if((effect.blurType??'NORMAL')!=='NORMAL') {report('error','BLUR_PROGRESSIVE',source,'Progressive blur is not implemented; only an even blur is.');return 0;}
   if(!finite(effect.radius)||effect.radius<0) {report('error','EFFECTS',source,'The blur has a missing or invalid radius.');return 0;}
@@ -395,7 +395,8 @@ function compileScene(snapshot,options={}) {
     throw new Error('Viewport requires finite local x/y and positive width/height at most 16384');
   }
   const images=snapshot.images??{},used=new Set();
-  function visit(source,root=false,depth=0,groupInverse=null,scaled=false,casting=false) {
+  // `fade` is null, or for layers inside a see-through layer: whether that is animated, and whether it has painted anything yet.
+  function visit(source,root=false,depth=0,groupInverse=null,scaled=false,casting=false,fade=null) {
     if(++count>5000||depth>64) throw new Error('Export node/depth budget exceeded');
     if(!finite(source.width)||!finite(source.height)||source.width<0||source.height<0) throw new Error(`Invalid dimensions for ${source.id}`);
     for(const issue of source.captureDiagnostics??[]) report(issue.severity??'error',issue.code,source,issue.message);
@@ -443,10 +444,20 @@ function compileScene(snapshot,options={}) {
     }
     const cast=shadows(source,report);
     scaled=scaled||output.bindings.some(b=>b.field==='scaleX'||b.field==='scaleY');
-    const blur=layerBlur(source,report);
-    if(blur) {
-      output.blur=blur;hasBlur=true;
+    const blur=blurRadius(source,'LAYER_BLUR',report),backgroundBlur=blurRadius(source,'BACKGROUND_BLUR',report);
+    if(blur) output.blur=blur;
+    if(backgroundBlur) output.backgroundBlur=backgroundBlur;
+    if(blur||backgroundBlur) {
+      hasBlur=true;
       if(scaled) report('warning','BLUR_SCALE_MOTION',source,'This blur keeps its strength while the layer scales. That has not been verified against Figma playback.');
+    }
+    const fading=output.bindings.some(b=>b.field==='opacity'),seeThrough=fading||output.opacity<1;
+    if(backgroundBlur) {
+      if(fade?.painted) {
+        if(fade.animated) report('warning','BACKGROUND_BLUR_FADE',source,'While the layer around it fades, this background blur may differ from Figma.');
+        else report('error','BACKGROUND_BLUR_FADE',source,'This background blur lies over other content of a see-through layer. Figma’s own exports are inconsistent there.');
+      }
+      if((fade||seeThrough)&&!snapshot.fills?.some?.(p=>p.visible!==false)) report('warning','BACKGROUND_BLUR_TRANSPARENT',source,'This see-through background blur is only accurate over opaque artwork, and the exported frame has no fill.');
     }
     if(cast.length) {
       output.shadows=cast;hasShadows=true;
@@ -469,7 +480,8 @@ function compileScene(snapshot,options={}) {
       try {childInverse=inverse(ownTransform);}
       catch {report('error','GROUP_TRANSFORM',source,'This group is collapsed to zero width or height, so its layers cannot be placed.');children=[];}
     }
-    output.children=children.map(c=>visit(c,false,depth+1,childInverse,scaled,casting&&!filled));
+    const animated=fade?fade.animated&&(fading||!seeThrough):fading,painted=fade?.painted||output.draws.some(d=>d.role==='fills')||cast.length>0||backgroundBlur>0;
+    output.children=children.map((c,i)=>visit(c,false,depth+1,childInverse,scaled,casting&&!filled,fade||seeThrough?{animated,painted:painted||i>0}:null));
     return output;
   }
   const root=visit(snapshot,true);
@@ -527,7 +539,7 @@ function compileTransition(a,b,options={}) {
   function compare(x,y) {
     if(!equal(x.size,y.size)||!equal(x.clip,y.clip)) report('TRANSITION_GEOMETRY',x.id,'Animated size/clip geometry is not implemented.');
     if(!equal(x.shadows,y.shadows)) report('TRANSITION_SHADOW',x.id,'Animated shadows are not implemented.');
-    if(!equal(x.blur,y.blur)) report('TRANSITION_BLUR',x.id,'Animated blur is not implemented.');
+    if(!equal(x.blur,y.blur)||!equal(x.backgroundBlur,y.backgroundBlur)) report('TRANSITION_BLUR',x.id,'Animated blur is not implemented.');
     if(['a','b','c','d'].some(k=>Math.abs(x.transform[k]-y.transform[k])>1e-7)) report('TRANSITION_LINEAR_TRANSFORM',x.id,'A→B rotation, skew, or scale changes are not implemented.');
     track(x,'translationX',[x.transform.tx],[y.transform.tx]);track(x,'translationY',[x.transform.ty],[y.transform.ty]);
     track(x,'opacity',[x.opacity],[y.opacity]);
@@ -936,13 +948,15 @@ function summarize(document) {
 
 const FIXES={
   AMBIGUOUS_LAYER_NAMES:'Give layers inside the same parent different names, using the same names in both states.',
+  BACKGROUND_BLUR_FADE:'Set the opacity of the layer around it to 100%, or move the blurred panel out of that layer.',
+  BACKGROUND_BLUR_TRANSPARENT:'Give the frame a fill, or keep opaque artwork behind the panel.',
   BLUR_PROGRESSIVE:'Switch the blur from Progressive to Uniform.',
   BLUR_SCALE_MOTION:'Compare the blur with Figma while the layer scales.',
   CLIP_GEOMETRY:'Turn off “Clip content” on this frame, or recreate the frame.',
   COLOR_PROFILE:'Check saturated colors on a device, or switch the file to sRGB in Figma’s color settings.',
   CONTENT_OUTSIDE_CANVAS:'Enlarge the frame or move the layers inside it. Static and two-state exports can use Figma reference bounds instead.',
   DUPLICATE_MOTION_FIELD:'Animate either the combined property or its separate X and Y, not both.',
-  EFFECTS:'Remove or hide this effect. Shadows and layer blur are supported; background blur, glass, noise and texture are not.',
+  EFFECTS:'Remove or hide this effect. Shadows, layer blur and background blur are supported; glass, noise and texture are not.',
   EXPLICIT_TRANSFORM_ORIGIN:'Compare the rotation or scaling with Figma. If it pivots from the wrong point, change the origin under the advanced options.',
   EXPLICIT_TRANSITION_TIMING:'Connect the two states with a Smart Animate interaction, or confirm that the duration in this panel is right.',
   GRADIENT_STOPS:'Use between 2 and 64 gradient stops.',

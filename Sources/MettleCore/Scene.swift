@@ -89,12 +89,15 @@ public struct Node: Codable, Sendable {
     public var shadows: [Shadow]?
     /// Radius that blurs everything this layer paints, its shadows included. Requires format version 5.
     public var blur: Double?
+    /// Radius that blurs what is already painted behind this layer, wherever the layer paints
+    /// anything. Requires format version 5.
+    public var backgroundBlur: Double?
     public init(id: String, name: String = "", transform: Affine = .identity,
                 size: Point = Point(100,100), opacity: Double = 1, origin: Point = Point(),
                 draws: [Draw] = [], clip: [VectorPath] = [], bindings: [MettleBinding] = [], children: [Node] = [],
-                shadows: [Shadow]? = nil, blur: Double? = nil) {
+                shadows: [Shadow]? = nil, blur: Double? = nil, backgroundBlur: Double? = nil) {
         self.id = id; self.name = name; self.transform = transform; self.size = size; self.opacity = opacity
-        self.origin = origin; self.draws = draws; self.clip = clip; self.bindings = bindings; self.children = children; self.shadows = shadows; self.blur = blur
+        self.origin = origin; self.draws = draws; self.clip = clip; self.bindings = bindings; self.children = children; self.shadows = shadows; self.blur = blur; self.backgroundBlur = backgroundBlur
     }
 }
 public struct MettleScene: Codable, Sendable {
@@ -201,9 +204,9 @@ public struct SceneDocument: Codable, Sendable {
                 for path in shadow.contour ?? [] { try validatePath(path) }
             }
         }
-        if let blur = node.blur {
-            guard blur == 0 || version >= 5 else { throw SceneError.invalid("Layer blur requires scene format version 5") }
-            guard blur.isFinite, (0...4096).contains(blur) else { throw SceneError.invalid("Layer blur at \(node.id)") }
+        for blur in [node.blur,node.backgroundBlur].compactMap({ $0 }) {
+            guard blur == 0 || version >= 5 else { throw SceneError.invalid("Blur requires scene format version 5") }
+            guard blur.isFinite, (0...4096).contains(blur) else { throw SceneError.invalid("Blur at \(node.id)") }
         }
         for draw in node.draws {
             guard draw.transform.isFinite, draw.size.x.isFinite, draw.size.y.isFinite,
