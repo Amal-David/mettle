@@ -30,7 +30,7 @@ Background blur also follows `fixtures/blur`. A frosted layer reads the picture 
 
 - Nothing outside the rectangle contributes. The blur treats the outside as empty and is divided by the share of the Gaussian that fell inside, so edges neither darken nor pick up neighbours.
 - A panel never sees another panel's blur, only its fills. When a later panel overlaps an earlier one, the renderer keeps a second copy of the picture without any background blur and reads from that.
-- Past the canvas edge the panel sees artwork that continues there over the canvas's own background colour. The root texture grows to hold it, up to 16.7 million pixels. Beyond that, or when the canvas is filled with a gradient, a photo or a see-through colour, only the part inside the canvas counts; a gradient canvas matches Figma that way, the other two are unmeasured.
+- Past the canvas edge the panel sees artwork that continues there over the canvas's own background colour. The root texture grows to hold it, up to 16.7 million pixels. Beyond that, or when the canvas is filled with a gradient, a photo or a see-through colour, only the part inside the canvas counts; a gradient canvas stays within 4 of 255 levels of Figma that way at radius 20, the other two are unmeasured.
 
 A clipped or faded parent is drawn into its own texture, so the renderer first flattens the open parents' pictures to get what the panel sees. Pictures are blurred at 16 bits per channel, at a reduced size for wide blurs.
 

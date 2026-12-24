@@ -56,20 +56,27 @@ final class BlurTests: XCTestCase {
     /// Overlapping panels need a second copy of the picture, which used to hold on to every faded layer painted after them.
     func testFadedLayersAroundOverlappingPanelsFitAtPhoneSize() throws {
         let canvas = Point(390,844)
-        func faded(_ prefix: String) -> [Node] { (0..<20).map { i in
-            var node = box(Point(40,40), at: Point(Double(i%8)*45,Double(i/8)*45), blur: 0); node.id = "\(prefix)\(i)"; node.opacity = 0.5; return node
+        func faded(_ prefix: String, y: Double = 0) -> [Node] { (0..<20).map { i in
+            var node = box(Point(40,40), at: Point(Double(i%8)*45,y+Double(i/8)*45), blur: 0); node.id = "\(prefix)\(i)"; node.opacity = 0.5; return node
         } }
         func panel(_ id: String, _ y: Double) -> Node {
             var node = frosted(panel: Point(300,200), at: Point(40,y), radius: 20, canvas: canvas).root.children[1]; node.id = id; return node
         }
-        for children in [[panel("a",300),panel("b",400)]+faded("after"), [panel("a",300)]+faded("between")+[panel("b",400)]] {
+        for children in [[panel("a",300),panel("b",400)]+faded("after"), [panel("a",300)]+faded("between")+faded("under",y:430)+[panel("b",400)]] {
+            let scene = MettleScene(width: 390, height: 844, root: Node(id: "root", children: children))
+            // Small enough to never split a pass to free memory.
+            let small = try MetalRenderer(scene: scene).pixels(width: 402, height: 874, time: 0)
             for samples in [4,1] {
-                let renderer = try MetalRenderer(scene: MettleScene(width: 390, height: 844, root: Node(id: "root", children: children)), sampleCount: samples, rasterScale: 2)
+                let renderer = try MetalRenderer(scene: scene, sampleCount: samples, rasterScale: 2)
                 let frame = try renderer.pixels(width: 1206, height: 2622, time: 0)
                 for i in 0..<20 { // Every faded box shows once, at half strength.
                     let x = Int((Double(i%8)*45+20)*1206/390), y = Int((Double(i/8)*45+20)*1206/390)+6
                     XCTAssertEqual(Int(frame[(y*1206+x)*4+3]), 128, accuracy: 1, "box \(i), samples \(samples)")
                 }
+                for x in stride(from: 50, to: 340, by: 15) { for y in [410,450,475,520,590] { // Inside the later panel.
+                    let sx = Int(Double(x)*402/390), sy = Int(Double(y)*402/390)
+                    XCTAssertEqual(Int(frame[((sy*3+1)*1206+sx*3+1)*4+3]), Int(small[(sy*402+sx)*4+3]), accuracy: 3, "\(x),\(y), samples \(samples)")
+                } }
             }
         }
     }
