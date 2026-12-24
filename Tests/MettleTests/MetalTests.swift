@@ -123,9 +123,36 @@ final class MetalTests: XCTestCase {
         let scene = Scene(width: 64, height: 64, root: Node(id: "root"))
         let renderer = try MetalRenderer(scene: scene, rasterScale: 2)
         XCTAssertThrowsError(try renderer.makeTarget(width: 4097, height: 1))
-        XCTAssertThrowsError(try renderer.makeTarget(width: 2048, height: 1025))
+        XCTAssertThrowsError(try renderer.makeTarget(width: 2048, height: 2049))
         for scale in [0, 3, Int.max] { XCTAssertThrowsError(try MetalRenderer(scene: scene, rasterScale: scale)) }
         XCTAssertNoThrow(try renderer.pixels(width: 64, height: 64, time: 0))
+    }
+    /// Reloading multisampled contents for every draw dominated GPU time.
+    func testLayersThatNeedNoIsolationShareOneRenderPass() throws {
+        let rows=(0..<50).map { rectangle("\($0)",0,Double($0),64,1,RGBA(1,0,0)) }
+        let renderer=try MetalRenderer(scene:Scene(width:64,height:64,root:Node(id:"root",children:rows)))
+        _=try renderer.pixels(width:64,height:64,time:0)
+        XCTAssertEqual(renderer.lastStatistics.drawCalls,50);XCTAssertEqual(renderer.lastStatistics.renderPasses,1)
+    }
+    /// More translucent siblings than fit in memory at once must still composite in order.
+    func testManyTranslucentSiblingsRenderAtTabletSize() throws {
+        let rows=(0..<16).map { index -> Node in
+            var row=rectangle("\(index)",0,Double(index)*4,64,8,index%2==0 ? RGBA(1,0,0) : RGBA(0,0,1));row.opacity=0.5;return row
+        }
+        let scene=Scene(width:64,height:64,root:Node(id:"root",children:rows))
+        let large=Array(try MetalRenderer(scene:scene).pixels(width:2752,height:2752,time:0))
+        let small=Array(try MetalRenderer(scene:scene).pixels(width:64,height:64,time:0))
+        for row in stride(from:2,to:64,by:4) {
+            let i=(row*43+21)*2752*4+1376*4
+            XCTAssertEqual(Array(large[i..<i+4]),pixel(small,32,row),"row \(row)")
+        }
+    }
+    func testClippedTranslucentContentRendersAtFullScreenPhoneSizeInHighQuality() throws {
+        var card=rectangle("card",0,0,64,64,RGBA(1,0,0));card.clip=[VectorPath("M0 0H32V64H0Z")]
+        card.children=[rectangle("child",0,0,64,64,RGBA(0,1,0))];card.opacity=0.5
+        let renderer=try MetalRenderer(scene:Scene(width:64,height:139,root:Node(id:"root",children:[card])),rasterScale:2)
+        let bytes=Array(try renderer.pixels(width:1206,height:2622,time:0)), row=300*1206*4
+        XCTAssertEqual(Array(bytes[row+300*4..<row+301*4]),[0,128,0,128]);XCTAssertEqual(Array(bytes[row+900*4..<row+901*4]),[0,0,128,128])
     }
     func testColorMotionUsesTheOriginalPaintIndexAndEffectiveAlpha() {
         var node = rectangle("multi-fill", 0, 0, 16, 16, RGBA(1, 0, 0))

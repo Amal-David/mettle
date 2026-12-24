@@ -103,11 +103,16 @@ public struct SceneDocument: Codable, Sendable {
         if data.starts(with: [0x50, 0x4b, 0x03, 0x04]) {
             throw SceneError.unsupported("Compressed archives, including dotLottie, are not Mettle scenes. Use the Mettle Figma exporter and open its .figmetal.json file.")
         }
-        if let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-           object["format"] == nil, object["layers"] is [Any], object["fr"] != nil {
-            throw SceneError.unsupported("This is a Lottie export, not a Mettle scene. Use Mettle — Experimental Metal Export in Figma. Lottie is not used as an intermediate format.")
+        let document: SceneDocument
+        do { document = try JSONDecoder().decode(Self.self, from: data) }
+        catch {
+            // Parsed a second time only to explain a failure.
+            if let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+               object["format"] == nil, object["layers"] is [Any], object["fr"] != nil {
+                throw SceneError.unsupported("This is a Lottie export, not a Mettle scene. Use Mettle — Experimental Metal Export in Figma. Lottie is not used as an intermediate format.")
+            }
+            throw error
         }
-        let document = try JSONDecoder().decode(Self.self, from: data)
         try document.validate(allowPartial: allowPartial)
         return document
     }

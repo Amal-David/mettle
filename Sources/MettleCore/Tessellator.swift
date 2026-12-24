@@ -30,10 +30,14 @@ public struct Tessellator {
         }
         guard edges.count <= maxEdges else { throw SceneError.invalid("Path exceeds tessellation edge budget \(maxEdges)") }
         if edges.isEmpty { return [] }
-        for i in edges.indices {
-            for j in (i+1)..<edges.count {
-                let e = edges[i], f = edges[j]
-                if e.maxY <= f.minY || f.maxY <= e.minY { continue }
+        // Visit edges by ascending minY so only vertically overlapping pairs are tested.
+        let byMinY = edges.indices.sorted { edges[$0].minY < edges[$1].minY }
+        for p in byMinY.indices {
+            let bottom = edges[byMinY[p]].maxY
+            for q in (p+1)..<edges.count {
+                // Source order decides which edge the crossing is computed along.
+                let e = edges[min(byMinY[p],byMinY[q])], f = edges[max(byMinY[p],byMinY[q])]
+                if edges[byMinY[q]].minY >= bottom { break }
                 let u = e.b-e.a, v = f.b-f.a, den = u.cross(v)
                 if abs(den) < 1e-12 { continue }
                 let t = (f.a-e.a).cross(v)/den, s = (f.a-e.a).cross(u)/den
@@ -47,20 +51,27 @@ public struct Tessellator {
         for y in levels { if ys.last.map({abs(y-$0)>1e-9}) ?? true { ys.append(y) } }
         if ys.count < 2 { return [] }
         var vertices: [Point] = []
+        // Indices of edges that may cross the current band, in source order.
+        var open: [Int] = [], nextEdge = 0
         for k in 0..<(ys.count-1) {
             let y0 = ys[k], y1 = ys[k+1], ym = (y0+y1)/2
-            let active = edges.filter {$0.minY < ym && $0.maxY > ym}.sorted {
-                let a = $0.x(ym), b = $1.x(ym)
-                return abs(a-b) < 1e-12 ? $0.direction < $1.direction : a < b
+            open.removeAll { edges[$0].maxY <= ym }
+            while nextEdge < byMinY.count, edges[byMinY[nextEdge]].minY < ym {
+                let index = byMinY[nextEdge]; nextEdge += 1
+                if edges[index].maxY > ym { open.insert(index, at: open.firstIndex { $0 > index } ?? open.count) }
+            }
+            let active = open.map { (edge: edges[$0], x: edges[$0].x(ym)) }.sorted {
+                abs($0.x-$1.x) < 1e-12 ? $0.edge.direction < $1.edge.direction : $0.x < $1.x
             }
             if active.count < 2 { continue }
             var winding = 0
             for n in 0..<(active.count-1) {
-                winding += active[n].direction
+                let left = active[n].edge, right = active[n+1].edge
+                winding += left.direction
                 let inside = windingRule == "EVENODD" ? abs(winding)%2 == 1 : winding != 0
-                if !inside || active[n+1].x(ym)-active[n].x(ym) <= 1e-10 { continue }
-                let a = Point(active[n].x(y0),y0), b = Point(active[n+1].x(y0),y0)
-                let c = Point(active[n+1].x(y1),y1), d = Point(active[n].x(y1),y1)
+                if !inside || active[n+1].x-active[n].x <= 1e-10 { continue }
+                let a = Point(left.x(y0),y0), b = Point(right.x(y0),y0)
+                let c = Point(right.x(y1),y1), d = Point(left.x(y1),y1)
                 if abs((b-a).cross(c-a)) > 1e-12 { vertices += [a,b,c] }
                 if abs((c-a).cross(d-a)) > 1e-12 { vertices += [a,c,d] }
                 guard vertices.count <= maxVertices else { throw SceneError.invalid("Tessellation vertex budget exceeded") }

@@ -152,8 +152,8 @@ func run() throws {
         var nodes = 0, bindings = 0, vertices = 0
         func check(_ node:Node) throws {
             nodes += 1; bindings += node.bindings.count
-            for d in node.draws { vertices += try Tessellator().tessellate(paths:d.paths).count }
-            vertices += try Tessellator().tessellate(paths:node.clip).count
+            for d in node.draws { vertices += try Tessellator().tessellate(paths:d.paths,tolerance:0.05).count }
+            vertices += try Tessellator().tessellate(paths:node.clip,tolerance:0.05).count
             for child in node.children { try check(child) }
         }
         try check(scene.root)

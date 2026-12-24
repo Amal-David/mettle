@@ -7,6 +7,8 @@ import simd
 public struct RenderStatistics: Sendable {
     public var vertices: Int = 0
     public var drawCalls: Int = 0
+    /// Render passes encoded, including the supersample resolve.
+    public var renderPasses: Int = 0
     public var surfaceCount: Int = 0
     /// New offscreen surfaces allocated for this frame (reused surfaces do not count).
     public var surfaceAllocations: Int = 0
@@ -51,11 +53,49 @@ private final class PreparedNode {
     }
 }
 private final class Surface {
-    var color: MTLTexture
-    let multisample: MTLTexture?
-    var initialized = false
+    let color: MTLTexture
     var inUse = false
-    init(color: MTLTexture, multisample: MTLTexture?) { self.color = color; self.multisample = multisample }
+    /// Recorded in paint order, then encoded as one pass once every sampled surface is finished.
+    var operations: [Operation] = []
+    /// Samples kept in memory only when a pass had to be split to free the surfaces it samples.
+    var savedSamples: MTLTexture?
+    var started = false
+    init(color: MTLTexture) { self.color = color }
+}
+private enum Operation {
+    case paint(Mesh, Uniforms, [GPUStop])
+    case composite(Surface, mask: Surface?, alpha: Float)
+}
+/// Shader source compiles once per device, not once per renderer. Pipelines are immutable
+/// and thread-safe; the lock lets renderers be created on background threads.
+private final class PipelineCache: @unchecked Sendable {
+    struct Key: Hashable { let device: UInt64; let vertex, fragment: String; let samples: Int; let blend: Bool }
+    static let shared = PipelineCache()
+    private let lock = NSLock()
+    private var libraries: [UInt64: MTLLibrary] = [:]
+    private var pipelines: [Key: MTLRenderPipelineState] = [:]
+    func pipeline(_ key: Key, on device: MTLDevice) throws -> MTLRenderPipelineState {
+        lock.lock(); defer { lock.unlock() }
+        if let cached = pipelines[key] { return cached }
+        let library: MTLLibrary
+        if let cached = libraries[key.device] { library = cached } else {
+            guard let url = Bundle.module.url(forResource:"Mettle",withExtension:"metal",subdirectory:"Shaders") else {
+                throw SceneError.gpu("Packaged Metal shader source is missing")
+            }
+            library = try device.makeLibrary(source:String(contentsOf:url,encoding:.utf8),options:nil)
+            libraries[key.device] = library
+        }
+        let d = MTLRenderPipelineDescriptor()
+        d.vertexFunction = library.makeFunction(name:key.vertex); d.fragmentFunction = library.makeFunction(name:key.fragment)
+        d.rasterSampleCount = key.samples
+        let c = d.colorAttachments[0]!
+        c.pixelFormat = .bgra8Unorm; c.isBlendingEnabled = key.blend
+        c.sourceRGBBlendFactor = .one; c.destinationRGBBlendFactor = .oneMinusSourceAlpha
+        c.sourceAlphaBlendFactor = .one; c.destinationAlphaBlendFactor = .oneMinusSourceAlpha
+        let pipeline = try device.makeRenderPipelineState(descriptor:d)
+        pipelines[key] = pipeline
+        return pipeline
+    }
 }
 private final class FrameResources {
     var surfaces: [Surface] = []
@@ -89,6 +129,7 @@ public final class MetalRenderer {
     private let slots = [FrameResources(),FrameResources()]
     private var nextSlot = 0
     private let surfaceBudget = 256*1024*1024
+    private let splitBudget = 96*1024*1024
 
     public init(scene: Scene, device: MTLDevice? = MTLCreateSystemDefaultDevice(),
                 sampleCount requestedSamples: Int = 4, rasterScale: Int = 1, curveTolerance: Double = 0.05) throws {
@@ -101,19 +142,8 @@ public final class MetalRenderer {
         self.device = device; self.queue = queue; self.scene = scene; self.rasterScale = rasterScale
         let samples = device.supportsTextureSampleCount(requestedSamples) ? requestedSamples : 1
         self.sampleCount = samples
-        guard let url = Bundle.module.url(forResource:"Mettle",withExtension:"metal",subdirectory:"Shaders") else {
-            throw SceneError.gpu("Packaged Metal shader source is missing")
-        }
-        let library = try device.makeLibrary(source:String(contentsOf:url,encoding:.utf8),options:nil)
         func pipeline(_ vertex: String,_ fragment: String, samples: Int, blend: Bool = true) throws -> MTLRenderPipelineState {
-            let d = MTLRenderPipelineDescriptor()
-            d.vertexFunction = library.makeFunction(name:vertex); d.fragmentFunction = library.makeFunction(name:fragment)
-            d.rasterSampleCount = samples
-            let c = d.colorAttachments[0]!
-            c.pixelFormat = .bgra8Unorm; c.isBlendingEnabled = blend
-            c.sourceRGBBlendFactor = .one; c.destinationRGBBlendFactor = .oneMinusSourceAlpha
-            c.sourceAlphaBlendFactor = .one; c.destinationAlphaBlendFactor = .oneMinusSourceAlpha
-            return try device.makeRenderPipelineState(descriptor:d)
+            try PipelineCache.shared.pipeline(.init(device:device.registryID,vertex:vertex,fragment:fragment,samples:samples,blend:blend),on:device)
         }
         self.paintPipeline = try pipeline("fm_vertex","fm_fragment",samples:samples)
         self.compositePipeline = try pipeline("fm_fullscreen","fm_composite",samples:samples)
@@ -127,10 +157,19 @@ public final class MetalRenderer {
         _ = try rasterSize(width:width,height:height)
         return try makeColorTarget(width:width,height:height)
     }
+    /// Transient samples stay in tile memory. Metal fails a frame whose geometry overflows it,
+    /// so very dense scenes, the Simulator and non-Apple GPUs keep samples in ordinary memory.
+    private var transientSamples: Bool {
+        #if targetEnvironment(simulator)
+        return false
+        #else
+        return device.supportsFamily(.apple2) && vertexCount <= 1_000_000
+        #endif
+    }
     private func rasterSize(width: Int, height: Int) throws -> (width: Int, height: Int) {
         guard width > 0, height > 0, width <= 8192/rasterScale, height <= 8192/rasterScale,
-              width*height*rasterScale*rasterScale <= 8_388_608 else {
-            throw SceneError.invalid("Render target at raster scale \(rasterScale) exceeds 8 megapixels or 8192 on one internal axis")
+              width*height*rasterScale*rasterScale <= 16_777_216 else {
+            throw SceneError.invalid("Render target at raster scale \(rasterScale) exceeds 16 megapixels or 8192 on one internal axis")
         }
         return (width*rasterScale, height*rasterScale)
     }
@@ -140,69 +179,81 @@ public final class MetalRenderer {
         guard let t = device.makeTexture(descriptor:d) else { throw SceneError.gpu("Target allocation failed") }
         return t
     }
-    private func makeMSAA(width:Int,height:Int) throws -> MTLTexture? {
+    private func makeMSAA(width:Int,height:Int,storage:MTLStorageMode) throws -> MTLTexture? {
         if sampleCount == 1 { return nil }
         let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat:.bgra8Unorm,width:width,height:height,mipmapped:false)
         d.textureType = .type2DMultisample; d.sampleCount = sampleCount
-        d.usage = [.renderTarget]; d.storageMode = .private
+        d.usage = [.renderTarget]; d.storageMode = storage
         guard let t = device.makeTexture(descriptor:d) else { throw SceneError.gpu("MSAA allocation failed") }
         return t
     }
-    private func acquire(_ frame: FrameResources, width:Int,height:Int) throws -> Surface {
-        if let s = frame.surfaces.first(where:{ !$0.inUse && $0.color.width == width && $0.color.height == height }) {
-            s.inUse = true; s.initialized = false; return s
+    /// A surface to be composited into `parent`. Finished siblings stay alive until the parent's
+    /// pass samples them, so past a limit that pass is split to make them reusable.
+    private func acquire(_ frame: FrameResources, parent: Surface, command: MTLCommandBuffer, stats: inout RenderStatistics) throws -> Surface {
+        func free() -> Surface? { frame.surfaces.first { !$0.inUse } }
+        let width = parent.color.width, height = parent.color.height, bytes = width*height*4
+        if free() == nil, (frame.surfaces.count+1)*bytes > splitBudget,
+           parent.operations.contains(where: { if case .composite = $0 { return true }; return false }) {
+            if sampleCount > 1, parent.savedSamples == nil { parent.savedSamples = try makeMSAA(width:width,height:height,storage:.private) }
+            try encode(parent,multisample:parent.savedSamples,last:false,command:command,stats:&stats)
         }
-        let bytes = width*height*4*(sampleCount == 1 ? 1 : sampleCount+1)
+        if let s = free() { s.inUse = true; s.started = false; return s }
         let outputBytes = rasterScale == 1 ? 0 : frame.width*frame.height*4
         guard (frame.surfaces.count+2)*bytes+outputBytes <= surfaceBudget else {
             throw SceneError.gpu("Offscreen surface budget exceeded. Reduce render size or nested isolation/clips.")
         }
-        let s = Surface(color:try makeColorTarget(width:width,height:height),multisample:try makeMSAA(width:width,height:height))
+        let s = Surface(color:try makeColorTarget(width:width,height:height))
         s.inUse = true; frame.surfaces.append(s); frame.surfaceAllocations += 1; return s
     }
-    private func encoder(_ surface: Surface, _ command: MTLCommandBuffer) throws -> MTLRenderCommandEncoder {
+    private func finish(_ surface: Surface, frame: FrameResources, command: MTLCommandBuffer, stats: inout RenderStatistics) throws {
+        try encode(surface,multisample:surface.savedSamples ?? frame.rootMSAA,last:true,command:command,stats:&stats)
+        surface.savedSamples = nil
+    }
+    /// Encodes everything recorded for `surface` as one pass. Unless that pass was split,
+    /// samples never leave the tile and all surfaces share one transient attachment.
+    private func encode(_ surface: Surface, multisample: MTLTexture?, last: Bool, command: MTLCommandBuffer, stats: inout RenderStatistics) throws {
         let d = MTLRenderPassDescriptor()
         let c = d.colorAttachments[0]!
-        // Keep multisample contents across incremental passes.
-        c.texture = surface.multisample ?? surface.color
-        c.loadAction = surface.initialized ? .load : .clear
-        c.clearColor = MTLClearColorMake(0,0,0,0)
-        if surface.multisample != nil { c.resolveTexture = surface.color; c.storeAction = .storeAndMultisampleResolve }
+        c.texture = multisample ?? surface.color
+        c.loadAction = surface.started ? .load : .clear; surface.started = true; c.clearColor = MTLClearColorMake(0,0,0,0)
+        if multisample != nil && last { c.resolveTexture = surface.color; c.storeAction = .multisampleResolve }
         else { c.storeAction = .store }
         guard let e = command.makeRenderCommandEncoder(descriptor:d) else { throw SceneError.gpu("Render encoder creation failed") }
-        surface.initialized = true; e.setCullMode(.none)
-        return e
+        e.setCullMode(.none)
+        for operation in surface.operations {
+            switch operation {
+            case .paint(let mesh, var u, let stops):
+                e.setRenderPipelineState(paintPipeline)
+                e.setVertexBuffer(mesh.buffer,offset:0,index:0)
+                e.setVertexBytes(&u,length:MemoryLayout<Uniforms>.stride,index:1)
+                e.setFragmentBytes(&u,length:MemoryLayout<Uniforms>.stride,index:0)
+                e.setFragmentBytes(stops,length:stops.count*MemoryLayout<GPUStop>.stride,index:1)
+                e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:mesh.count)
+            case .composite(let source, let mask, let alpha):
+                e.setRenderPipelineState(compositePipeline)
+                e.setFragmentTexture(source.color,index:0); e.setFragmentTexture(mask?.color ?? source.color,index:1)
+                var options = SIMD4<Float>(alpha,mask == nil ? 0 : 1,0,0)
+                e.setFragmentBytes(&options,length:MemoryLayout<SIMD4<Float>>.stride,index:0)
+                e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:3)
+                // Sampled for the last time: later passes may overwrite it.
+                source.inUse = false; mask?.inUse = false
+            }
+        }
+        e.endEncoding(); stats.renderPasses += 1; stats.drawCalls += surface.operations.count
+        surface.operations.removeAll(keepingCapacity:true)
     }
-    private func draw(_ mesh: Mesh, paint: Paint, size: Point, world: Affine,
-                      into surface:Surface, command:MTLCommandBuffer, stats:inout RenderStatistics) throws {
-        let e = try encoder(surface,command)
-        e.setRenderPipelineState(paintPipeline)
+    private func draw(_ mesh: Mesh, paint: Paint, size: Point, world: Affine, into surface: Surface) {
         let m = simd_float4x4(columns:(SIMD4(Float(world.a),Float(world.b),0,0),
                                       SIMD4(Float(world.c),Float(world.d),0,0), SIMD4(0,0,1,0),
                                       SIMD4(Float(world.tx),Float(world.ty),0,1)))
         let p = paint.transform
-        var u = Uniforms(transform:m,viewportAndSize:SIMD4(Float(surface.color.width),Float(surface.color.height),Float(size.x),Float(size.y)),
+        let u = Uniforms(transform:m,viewportAndSize:SIMD4(Float(surface.color.width),Float(surface.color.height),Float(size.x),Float(size.y)),
                          color:SIMD4(Float(paint.color.r),Float(paint.color.g),Float(paint.color.b),Float(paint.color.a)),
                          gradientRow0:SIMD4(Float(p.a),Float(p.c),Float(p.tx),0),gradientRow1:SIMD4(Float(p.b),Float(p.d),Float(p.ty),0),
                          paintInfo:SIMD4(paint.kind == "linear" ? 1 : paint.kind == "radial" ? 2 : 0,Float(paint.stops.count),Float(paint.opacity),0))
         var stops = paint.stops.map { GPUStop(color:SIMD4(Float($0.color.r),Float($0.color.g),Float($0.color.b),Float($0.color.a)),info:SIMD4(Float($0.position),0,0,0)) }
         if stops.isEmpty { stops = [GPUStop(color:SIMD4(1,1,1,1),info:.zero)] }
-        e.setVertexBuffer(mesh.buffer,offset:0,index:0)
-        e.setVertexBytes(&u,length:MemoryLayout<Uniforms>.stride,index:1)
-        e.setFragmentBytes(&u,length:MemoryLayout<Uniforms>.stride,index:0)
-        e.setFragmentBytes(stops,length:stops.count*MemoryLayout<GPUStop>.stride,index:1)
-        e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:mesh.count)
-        e.endEncoding(); stats.drawCalls += 1
-    }
-    private func composite(_ source:Surface, mask:Surface? = nil, alpha:Double = 1,
-                           into target:Surface, command:MTLCommandBuffer, stats:inout RenderStatistics) throws {
-        if !source.initialized { let e = try encoder(source,command); e.endEncoding() }
-        let e = try encoder(target,command)
-        e.setRenderPipelineState(compositePipeline)
-        e.setFragmentTexture(source.color,index:0); e.setFragmentTexture(mask?.color ?? source.color,index:1)
-        var options = SIMD4<Float>(Float(alpha),mask == nil ? 0 : 1,0,0)
-        e.setFragmentBytes(&options,length:MemoryLayout<SIMD4<Float>>.stride,index:0)
-        e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:3); e.endEncoding(); stats.drawCalls += 1
+        surface.operations.append(.paint(mesh,u,stops))
     }
     private func resolve(_ source: MTLTexture, into target: MTLTexture,
                          command: MTLCommandBuffer, stats: inout RenderStatistics) throws {
@@ -218,7 +269,7 @@ public final class MetalRenderer {
         var factor = UInt32(rasterScale)
         encoder.setFragmentBytes(&factor,length:MemoryLayout<UInt32>.stride,index:0)
         encoder.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:3)
-        encoder.endEncoding(); stats.drawCalls += 1
+        encoder.endEncoding(); stats.drawCalls += 1; stats.renderPasses += 1
     }
     private func renderNode(_ node:PreparedNode, parent:Affine, time:Double, target:Surface,
                             frame:FrameResources, command:MTLCommandBuffer, stats:inout RenderStatistics) throws {
@@ -226,31 +277,34 @@ public final class MetalRenderer {
         if state.opacity <= 0 { return }
         let world = parent * state.transform
         let isolated = state.opacity < 1
-        let surface = isolated ? try acquire(frame,width:target.color.width,height:target.color.height) : target
-        func drawRole(_ role:String) throws {
+        let surface = isolated ? try acquire(frame,parent:target,command:command,stats:&stats) : target
+        func drawRole(_ role:String) {
             for item in node.draws where item.source.role == role {
                 var paint = item.source.paint
                 if let color = state.colors["\(role):\(item.source.paintIndex)"] { paint.color = color; paint.opacity = 1 }
-                try draw(item.mesh,paint:paint,size:item.source.size,world:world*item.source.transform,
-                         into:surface,command:command,stats:&stats)
+                draw(item.mesh,paint:paint,size:item.source.size,world:world*item.source.transform,into:surface)
             }
         }
-        try drawRole("fills")
+        drawRole("fills")
         if let clip = node.clip, !node.children.isEmpty {
-            let children = try acquire(frame,width:target.color.width,height:target.color.height)
+            let children = try acquire(frame,parent:surface,command:command,stats:&stats)
             for child in node.children { try renderNode(child,parent:world,time:time,target:children,frame:frame,command:command,stats:&stats) }
-            let mask = try acquire(frame,width:target.color.width,height:target.color.height)
-            try draw(clip,paint:Paint(),size:node.source.size,world:world,into:mask,command:command,stats:&stats)
-            try composite(children,mask:mask,into:surface,command:command,stats:&stats)
-            children.inUse = false; mask.inUse = false
+            try finish(children,frame:frame,command:command,stats:&stats)
+            let mask = try acquire(frame,parent:surface,command:command,stats:&stats)
+            draw(clip,paint:Paint(),size:node.source.size,world:world,into:mask)
+            try finish(mask,frame:frame,command:command,stats:&stats)
+            surface.operations.append(.composite(children,mask:mask,alpha:1))
         } else if node.source.clip.isEmpty {
             // An explicitly supplied clip that tessellates to zero area clips
             // every child. It is different from a node with no clip at all.
             for child in node.children { try renderNode(child,parent:world,time:time,target:surface,frame:frame,command:command,stats:&stats) }
         }
         // Frame strokes remain above children and are not clipped away by clipsContent.
-        try drawRole("strokes")
-        if isolated { try composite(surface,alpha:state.opacity,into:target,command:command,stats:&stats); surface.inUse = false }
+        drawRole("strokes")
+        if isolated {
+            try finish(surface,frame:frame,command:command,stats:&stats)
+            target.operations.append(.composite(surface,mask:nil,alpha:Float(state.opacity)))
+        }
     }
 
     /// Aspect-fit rendering into a BGRA8 target. Explicit time makes seeking and tests deterministic.
@@ -262,10 +316,10 @@ public final class MetalRenderer {
               texture.textureType == .type2D, texture.pixelFormat == .bgra8Unorm, texture.sampleCount == 1,
               texture.usage.isEmpty || texture.usage.contains(.renderTarget),
               texture.width > 0, texture.height > 0 else {
-            throw SceneError.invalid("Expected a BGRA8 single-sample 2D render target on this Metal device, up to 8 megapixels and 8192 on one axis")
+            throw SceneError.invalid("Expected a BGRA8 single-sample 2D render target on this Metal device, up to 16 megapixels and 8192 on one axis")
         }
         let raster = try rasterSize(width:texture.width,height:texture.height)
-        let rootBytes = raster.width*raster.height*4*(sampleCount == 1 ? 1 : sampleCount+1)
+        let rootBytes = raster.width*raster.height*4*(sampleCount == 1 || transientSamples ? 1 : sampleCount+1)
         let outputBytes = rasterScale == 1 ? 0 : texture.width*texture.height*4
         guard rootBytes+outputBytes <= surfaceBudget else { throw SceneError.gpu("Offscreen surface budget exceeded") }
         let frame = slots[nextSlot]
@@ -273,23 +327,23 @@ public final class MetalRenderer {
         var submitted = false
         defer { if !submitted { frame.semaphore.signal() } }
         if frame.width != texture.width || frame.height != texture.height {
-            let multisample = try makeMSAA(width:raster.width,height:raster.height)
+            let multisample = try makeMSAA(width:raster.width,height:raster.height,storage:transientSamples ? .memoryless : .private)
             let color = rasterScale == 1 ? nil : try makeColorTarget(width:raster.width,height:raster.height)
             frame.rootMSAA = multisample; frame.rootColor = color
             frame.width = texture.width; frame.height = texture.height
             frame.surfaces.removeAll()
         }
         frame.surfaceAllocations = 0
-        for surface in frame.surfaces { surface.inUse = false }
-        let surface = Surface(color:frame.rootColor ?? texture,multisample:frame.rootMSAA)
+        for surface in frame.surfaces { surface.inUse = false; surface.savedSamples = nil; surface.operations.removeAll(keepingCapacity:true) }
+        let surface = Surface(color:frame.rootColor ?? texture)
         guard let command = queue.makeCommandBuffer() else { throw SceneError.gpu("Command buffer creation failed") }
         command.label = "Mettle frame \(time)"
         var stats = RenderStatistics(); stats.vertices = vertexCount
         let scale = min(Double(raster.width)/scene.width,Double(raster.height)/scene.height)
         let base = Affine.translation((Double(raster.width)-scene.width*scale)/2,(Double(raster.height)-scene.height*scale)/2) * .scale(scale,scale)
-        // Always clear even for an empty or fully transparent scene.
-        let clear = try encoder(surface,command); clear.endEncoding()
         try renderNode(root,parent:base,time:scene.localTime(time),target:surface,frame:frame,command:command,stats:&stats)
+        // One pass that always clears, even for an empty or fully transparent scene.
+        try finish(surface,frame:frame,command:command,stats:&stats)
         if rasterScale > 1 { try resolve(surface.color,into:texture,command:command,stats:&stats) }
         stats.surfaceCount = frame.surfaces.count+(rasterScale == 1 ? 1 : 2)
         stats.surfaceAllocations = frame.surfaceAllocations

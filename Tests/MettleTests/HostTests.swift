@@ -107,6 +107,14 @@ final class HostTests: XCTestCase {
         play(coordinator, active: true); play(coordinator, active: false)
         XCTAssertFalse(coordinator.running)
     }
+    func testPlaybackResumesWhenAResizeClearsARenderError() throws {
+        let coordinator = MettleView.Coordinator(try animated(loop: "loop"), onError: { _ in })
+        play(coordinator)
+        let view = MTKView(frame: .zero, device: coordinator.renderer.device)
+        view.isPaused = true
+        coordinator.mtkView(view, drawableSizeWillChange: CGSize(width: 32, height: 32))
+        XCTAssertFalse(view.isPaused)
+    }
     func testNamedAnimationReportsAMissingFileByName() {
         XCTAssertThrowsError(try MettleAnimation.url(named: "missing", in: .main)) {
             XCTAssertTrue($0.localizedDescription.contains("missing.figmetal.json"), $0.localizedDescription)

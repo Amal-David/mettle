@@ -71,6 +71,8 @@ public struct MettleView {
         public func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {
             // A controlled/paused view can be configured before it has a drawable.
             // Redraw after layout instead of leaving the first paused frame blank.
+            // A resize can also clear a size-related render error, so resume playback.
+            if running { view.isPaused = false; view.enableSetNeedsDisplay = false }
             if view.isPaused {
                 DispatchQueue.main.async { [weak view] in view?.draw() }
             }
