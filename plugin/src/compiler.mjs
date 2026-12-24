@@ -190,7 +190,7 @@ export function compileScene(snapshot,options={}) {
     if(options.includeMotion!==false && source.visible!==false) {
       output.bindings=motionBindings(source,report,options);
       if(groupInverse&&['a','b','c','d'].some(k=>Math.abs(groupInverse[k]-IDENTITY[k])>1e-7)&&output.bindings.some(b=>b.field.startsWith('translation'))) {
-        report('warning','GROUP_MOTION_AXES',source,'This layer moves inside a rotated group. Whether Figma moves it along the group’s axes or the frame’s has not been verified.');
+        report('warning','GROUP_MOTION_AXES',source,'This layer moves inside a rotated, scaled or flipped group. Whether Figma moves it along the group’s axes or the frame’s has not been verified.');
       }
       for(const b of output.bindings) for(const t of b.tracks) for(const k of t.keyframes) duration=Math.max(duration,k.time+(t.timelineOffset??0));
       for(const binding of Object.values(source.animations??{})) if(finite(binding?.timelineDuration)) duration=Math.max(duration,binding.timelineDuration);

@@ -128,6 +128,7 @@ public final class MetalRenderer {
     private var root: PreparedNode
     private let curveTolerance: Double
     private var refinement = 0
+    private var pendingRefinement = 0
     private let queue: MTLCommandQueue
     private let paintPipeline: MTLRenderPipelineState
     private let compositePipeline: MTLRenderPipelineState
@@ -162,15 +163,33 @@ public final class MetalRenderer {
 
     /// Curves are flattened in scene units, so an enlarged scene would show straight segments.
     /// Halve the tolerance until the error is within a quarter of an internal pixel. Never coarsens.
-    private func refineCurves(forScale scale: Double) {
-        let needed = min(6, max(0, Int(ceil(log2(curveTolerance*scale/0.25)))))
-        guard needed > refinement else { return }
-        refinement = needed
-        // A path too complex to refine keeps its current, valid mesh.
+    private func refinement(for texture: MTLTexture) -> Int {
+        let scale = min(Double(texture.width)/scene.width,Double(texture.height)/scene.height)*Double(rasterScale)
+        return min(6, max(0, Int(ceil(log2(curveTolerance*scale/0.25)))))
+    }
+    /// A path too complex to refine returns nil and keeps its current, valid mesh.
+    private static func refine(_ scene: Scene, device: MTLDevice, tolerance: Double) -> (root: PreparedNode, vertices: Int)? {
         var vertices = 0
-        if let finer = try? PreparedNode(scene.root,device:device,vertices:&vertices,tolerance:curveTolerance/pow(2,Double(needed))) {
-            root = finer; vertexCount = vertices
+        return (try? PreparedNode(scene.root,device:device,vertices:&vertices,tolerance:tolerance)).map { ($0,vertices) }
+    }
+    private func install(_ finer: (root: PreparedNode, vertices: Int)?, level: Int) {
+        guard level > refinement else { return }
+        refinement = level
+        if let finer { root = finer.root; vertexCount = finer.vertices }
+    }
+    /// On-screen drawing, on the main thread. Dense scenes take longer than a frame to refine, so
+    /// this draws the current mesh meanwhile and calls `onRefined` when a sharper one is ready.
+    func renderLive(to texture: MTLTexture, time: Double, present: MTLDrawable, onRefined: @escaping () -> Void) throws {
+        let level = refinement(for:texture)
+        if level > max(refinement,pendingRefinement) {
+            pendingRefinement = level
+            let scene = scene, device = device, tolerance = curveTolerance/pow(2,Double(level))
+            DispatchQueue.global(qos:.userInitiated).async { [weak self] in
+                let finer = Self.refine(scene,device:device,tolerance:tolerance)
+                DispatchQueue.main.async { self?.install(finer,level:level); onRefined() }
+            }
         }
+        try renderFrame(to:texture,time:time,present:present)
     }
     public func makeTarget(width: Int, height: Int) throws -> MTLTexture {
         _ = try rasterSize(width:width,height:height)
@@ -334,6 +353,13 @@ public final class MetalRenderer {
     @discardableResult
     public func render(to texture: MTLTexture, time: Double, present: MTLDrawable? = nil,
                        waitUntilCompleted: Bool = false) throws -> MTLCommandBuffer {
+        let level = refinement(for:texture)
+        if level > refinement { install(Self.refine(scene,device:device,tolerance:curveTolerance/pow(2,Double(level))),level:level) }
+        return try renderFrame(to:texture,time:time,present:present,waitUntilCompleted:waitUntilCompleted)
+    }
+    @discardableResult
+    private func renderFrame(to texture: MTLTexture, time: Double, present: MTLDrawable? = nil,
+                             waitUntilCompleted: Bool = false) throws -> MTLCommandBuffer {
         guard texture.device.registryID == device.registryID,
               texture.textureType == .type2D, texture.pixelFormat == .bgra8Unorm, texture.sampleCount == 1,
               texture.usage.isEmpty || texture.usage.contains(.renderTarget),
@@ -341,17 +367,18 @@ public final class MetalRenderer {
             throw SceneError.invalid("Expected a BGRA8 single-sample 2D render target on this Metal device, up to 16 megapixels and 8192 on one axis")
         }
         let raster = try rasterSize(width:texture.width,height:texture.height)
-        let rootBytes = raster.width*raster.height*4*(sampleCount == 1 || transientSamples ? 1 : sampleCount+1)
+        let scale = min(Double(raster.width)/scene.width,Double(raster.height)/scene.height)
+        let sampleStorage: MTLStorageMode = transientSamples ? .memoryless : .private
+        let rootBytes = raster.width*raster.height*4*(sampleCount == 1 || sampleStorage == .memoryless ? 1 : sampleCount+1)
         let outputBytes = rasterScale == 1 ? 0 : texture.width*texture.height*4
         guard rootBytes+outputBytes <= surfaceBudget else { throw SceneError.gpu("Offscreen surface budget exceeded") }
-        let scale = min(Double(raster.width)/scene.width,Double(raster.height)/scene.height)
-        refineCurves(forScale:scale)
         let frame = slots[nextSlot]
         frame.semaphore.wait()
         var submitted = false
         defer { if !submitted { frame.semaphore.signal() } }
-        if frame.width != texture.width || frame.height != texture.height {
-            let multisample = try makeMSAA(width:raster.width,height:raster.height,storage:transientSamples ? .memoryless : .private)
+        if frame.width != texture.width || frame.height != texture.height
+            || (frame.sharedSamples.map { $0.storageMode != sampleStorage } ?? false) {
+            let multisample = try makeMSAA(width:raster.width,height:raster.height,storage:sampleStorage)
             let color = rasterScale == 1 ? nil : try makeColorTarget(width:raster.width,height:raster.height)
             frame.sharedSamples = multisample; frame.rootColor = color
             frame.width = texture.width; frame.height = texture.height
