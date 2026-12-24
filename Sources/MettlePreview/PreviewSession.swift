@@ -124,11 +124,12 @@ public final class PreviewSession: ObservableObject {
         self.document = document; self.renderer = renderer; self.sourceURL = url
         self.rasterScale = renderer.rasterScale; lastRenderFailure = nil
         self.selectedScene = sceneIndex; self.exampleID = exampleID
+        let chosenRepetition = isReload && playback.repetition != inheritedRepetition ? playback.repetition : nil
         inheritedRepetition = PlaybackClock.Repetition(rawValue: document.scenes[sceneIndex].loop) ?? .once
-        playback = PlaybackClock(duration: document.scenes[sceneIndex].duration, repetition: inheritedRepetition)
+        playback = PlaybackClock(duration: document.scenes[sceneIndex].duration, repetition: chosenRepetition ?? inheritedRepetition)
         playback.seek(to: initialTime)
-        if isReload { playback.setSpeed(speed, at: ProcessInfo.processInfo.systemUptime) } else { zoom = "Fit" }
-        status = isReload ? "Reloaded" : ""; issue = nil; referencesVisible = false
+        if isReload { playback.setSpeed(speed, at: ProcessInfo.processInfo.systemUptime) } else { zoom = "Fit"; referencesVisible = false }
+        status = isReload ? "Reloaded" : ""; issue = nil
     }
     public func open(_ url: URL, sceneIndex: Int = 0, exampleID: String? = nil, initialTime: Double = 0, resume: Bool = false) {
         pause(); let stamp = Self.stamp(of: url), token = UUID(); request = token
@@ -179,7 +180,8 @@ public final class PreviewSession: ObservableObject {
         }
     }
     public func openExample(_ example: PreviewExample) { open(example.url, exampleID: example.id) }
-    public func reload(resume: Bool = false) {
+    public func reload() { reload(resume: false) }
+    private func reload(resume: Bool) {
         guard let url = sourceURL, !isLoading else { return }
         open(url, sceneIndex: selectedScene, exampleID: exampleID, initialTime: playback.position, resume: resume)
     }

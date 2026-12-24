@@ -4,6 +4,8 @@ import Foundation
 /// Crossing y-values subdivide bands so edge order cannot swap inside a trapezoid.
 /// Geometry is prepared once per scene, not every animation frame.
 public struct Tessellator {
+    /// Curve flattening error the renderer allows, in scene units.
+    public static let renderTolerance = 0.05
     public var maxEdges: Int
     public var maxVertices: Int
     public init(maxEdges: Int = 4096, maxVertices: Int = 1_000_000) {

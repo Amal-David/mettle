@@ -1,5 +1,5 @@
 import XCTest
-import Mettle
+@testable import Mettle
 #if canImport(Metal)
 import Metal
 
@@ -165,10 +165,27 @@ final class MetalTests: XCTestCase {
             let bytes=Array(try MetalRenderer(scene:scene,curveTolerance:tolerance).pixels(width:size,height:size,time:0))
             return stride(from:3,to:bytes.count,by:4).map { Int(bytes[$0]) }
         }
-        let wrong=zip(try alpha(1024,MetalRenderer.defaultCurveTolerance),try alpha(1024,0.001)).filter { abs($0-$1)>64 }.count
+        let wrong=zip(try alpha(1024,Tessellator.renderTolerance),try alpha(1024,0.001)).filter { abs($0-$1)>64 }.count
         XCTAssertLessThan(wrong,20,"Visible facets on an enlarged circle")
         let renderer=try MetalRenderer(scene:scene),before=renderer.vertexCount
         _=try renderer.pixels(width:96,height:96,time:0);XCTAssertEqual(renderer.vertexCount,before)
+    }
+    /// Denser meshes need sample storage that can exceed the budget and blank a working scene.
+    func testRefinementNeverMakesARenderableSceneTooDense() throws {
+        let circle="M24 12C24 18.627 18.627 24 12 24C5.373 24 0 18.627 0 12C0 5.373 5.373 0 12 0C18.627 0 24 5.373 24 12Z"
+        let paths=Array(repeating:Draw(paths:[VectorPath(circle)],paint:Paint(),size:Point(24,24)),count:1400)
+        let renderer=try MetalRenderer(scene:Scene(width:24,height:24,root:Node(id:"dense",draws:paths))),before=renderer.vertexCount
+        _=try renderer.pixels(width:1206,height:1206,time:0)
+        XCTAssertEqual(renderer.vertexCount,before)
+    }
+    func testEveryWaitingViewIsToldWhenTheMeshIsRefined() throws {
+        let circle="M24 12C24 18.627 18.627 24 12 24C5.373 24 0 18.627 0 12C0 5.373 5.373 0 12 0C18.627 0 24 5.373 24 12Z"
+        let renderer=try MetalRenderer(scene:Scene(width:24,height:24,root:Node(id:"icon",draws:[Draw(paths:[VectorPath(circle)],paint:Paint(),size:Point(24,24))])))
+        let target=try renderer.makeTarget(width:1024,height:1024),before=renderer.vertexCount
+        let views=[expectation(description:"first view"),expectation(description:"second view")]
+        for view in views { renderer.refineInBackground(for:target) { view.fulfill() } }
+        XCTAssertEqual(renderer.vertexCount,before,"Drawing must not wait for the finer mesh")
+        wait(for:views,timeout:10);XCTAssertGreaterThan(renderer.vertexCount,before)
     }
     func testColorMotionUsesTheOriginalPaintIndexAndEffectiveAlpha() {
         var node = rectangle("multi-fill", 0, 0, 16, 16, RGBA(1, 0, 0))

@@ -118,7 +118,7 @@ public struct PreviewRootView: View {
                 .menuStyle(.borderlessButton).fixedSize().help("Appearance").accessibilityLabel("Appearance")
             Button(action: session.openPanel) { Label("Open…", systemImage: "folder") }.help("Open a Mettle export (⌘O)")
             if session.renderer != nil && !session.referencesVisible {
-                Button(action: { session.reload() }) { Image(systemName: "arrow.clockwise") }
+                Button(action: session.reload) { Image(systemName: "arrow.clockwise") }
                     .disabled(session.isLoading).help("Reload the updated export and keep this playhead position")
                     .accessibilityLabel("Reload export")
                 Button(action: session.exportPanel) { Label("Export frame…", systemImage: "square.and.arrow.up") }

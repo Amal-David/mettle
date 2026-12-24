@@ -116,7 +116,6 @@ private final class FrameResources {
 /// Core Animation playback, browser, Skia, Rive, Lottie, or frame-video intermediary.
 /// Call from ONE thread. SwiftUI integration uses the main thread.
 public final class MetalRenderer {
-    public static let defaultCurveTolerance = 0.05
     public let device: MTLDevice
     public let scene: Scene
     public let sampleCount: Int
@@ -129,6 +128,9 @@ public final class MetalRenderer {
     private let curveTolerance: Double
     private var refinement = 0
     private var pendingRefinement = 0
+    private var refinementObservers: [() -> Void] = []
+    /// Above this, geometry could overflow tile memory.
+    private static let denseVertexCount = 1_000_000
     private let queue: MTLCommandQueue
     private let paintPipeline: MTLRenderPipelineState
     private let compositePipeline: MTLRenderPipelineState
@@ -139,7 +141,7 @@ public final class MetalRenderer {
     private let splitBudget = 96*1024*1024
 
     public init(scene: Scene, device: MTLDevice? = MTLCreateSystemDefaultDevice(),
-                sampleCount requestedSamples: Int = 4, rasterScale: Int = 1, curveTolerance: Double = MetalRenderer.defaultCurveTolerance) throws {
+                sampleCount requestedSamples: Int = 4, rasterScale: Int = 1, curveTolerance: Double = Tessellator.renderTolerance) throws {
         try SceneDocument(scenes:[scene]).validate()
         guard curveTolerance.isFinite, curveTolerance > 0, requestedSamples > 0,
               [1, 2].contains(rasterScale) else {
@@ -155,42 +157,47 @@ public final class MetalRenderer {
         self.paintPipeline = try pipeline("fm_vertex","fm_fragment",samples:samples)
         self.compositePipeline = try pipeline("fm_fullscreen","fm_composite",samples:samples)
         self.resolvePipeline = rasterScale == 1 ? nil : try pipeline("fm_fullscreen","fm_downsample",samples:1,blend:false)
-        var vertices = 0
         self.curveTolerance = curveTolerance
-        self.root = try PreparedNode(scene.root,device:device,vertices:&vertices,tolerance:curveTolerance)
-        self.vertexCount = vertices
+        (self.root,self.vertexCount) = try Self.prepare(scene,device:device,tolerance:curveTolerance)
     }
 
     /// Curves are flattened in scene units, so an enlarged scene would show straight segments.
     /// Halve the tolerance until the error is within a quarter of an internal pixel. Never coarsens.
-    private func refinement(for texture: MTLTexture) -> Int {
+    private func requiredRefinement(for texture: MTLTexture) -> Int {
         let scale = min(Double(texture.width)/scene.width,Double(texture.height)/scene.height)*Double(rasterScale)
         return min(6, max(0, Int(ceil(log2(curveTolerance*scale/0.25)))))
     }
-    /// A path too complex to refine returns nil and keeps its current, valid mesh.
-    private static func refine(_ scene: Scene, device: MTLDevice, tolerance: Double) -> (root: PreparedNode, vertices: Int)? {
-        var vertices = 0
-        return (try? PreparedNode(scene.root,device:device,vertices:&vertices,tolerance:tolerance)).map { ($0,vertices) }
-    }
+    /// Keeps the current, valid mesh when a finer one fails or would be dense enough to need
+    /// ordinary sample storage, whose extra memory could stop a scene that renders now.
     private func install(_ finer: (root: PreparedNode, vertices: Int)?, level: Int) {
         guard level > refinement else { return }
         refinement = level
-        if let finer { root = finer.root; vertexCount = finer.vertices }
+        if let finer, finer.vertices <= max(vertexCount,Self.denseVertexCount) { root = finer.root; vertexCount = finer.vertices }
     }
-    /// On-screen drawing, on the main thread. Dense scenes take longer than a frame to refine, so
-    /// this draws the current mesh meanwhile and calls `onRefined` when a sharper one is ready.
-    func renderLive(to texture: MTLTexture, time: Double, present: MTLDrawable, onRefined: @escaping () -> Void) throws {
-        let level = refinement(for:texture)
-        if level > max(refinement,pendingRefinement) {
-            pendingRefinement = level
-            let scene = scene, device = device, tolerance = curveTolerance/pow(2,Double(level))
-            DispatchQueue.global(qos:.userInitiated).async { [weak self] in
-                let finer = Self.refine(scene,device:device,tolerance:tolerance)
-                DispatchQueue.main.async { self?.install(finer,level:level); onRefined() }
+    private static func prepare(_ scene: Scene, device: MTLDevice, tolerance: Double) throws -> (root: PreparedNode, vertices: Int) {
+        var vertices = 0
+        return (try PreparedNode(scene.root,device:device,vertices:&vertices,tolerance:tolerance),vertices)
+    }
+    /// Main thread only. Dense scenes take longer than a frame to refine, so views draw the current
+    /// mesh meanwhile; every view still waiting is told when a sharper one is ready.
+    func refineInBackground(for texture: MTLTexture, onRefined: @escaping () -> Void) {
+        let level = requiredRefinement(for:texture)
+        guard level > refinement else { return }
+        refinementObservers.append(onRefined)
+        guard level > pendingRefinement else { return }
+        pendingRefinement = level
+        let scene = scene, device = device, tolerance = tolerance(at:level)
+        DispatchQueue.global(qos:.userInitiated).async { [weak self] in
+            let finer = try? Self.prepare(scene,device:device,tolerance:tolerance)
+            DispatchQueue.main.async {
+                guard let self else { return }
+                self.install(finer,level:level)
+                let observers = self.refinementObservers; self.refinementObservers = []
+                observers.forEach { $0() }
             }
         }
-        try renderFrame(to:texture,time:time,present:present)
     }
+    private func tolerance(at level: Int) -> Double { curveTolerance/pow(2,Double(level)) }
     public func makeTarget(width: Int, height: Int) throws -> MTLTexture {
         _ = try rasterSize(width:width,height:height)
         return try makeColorTarget(width:width,height:height)
@@ -201,7 +208,7 @@ public final class MetalRenderer {
         #if targetEnvironment(simulator)
         return false
         #else
-        return device.supportsFamily(.apple2) && vertexCount <= 1_000_000
+        return device.supportsFamily(.apple2) && vertexCount <= Self.denseVertexCount
         #endif
     }
     private func rasterSize(width: Int, height: Int) throws -> (width: Int, height: Int) {
@@ -353,12 +360,12 @@ public final class MetalRenderer {
     @discardableResult
     public func render(to texture: MTLTexture, time: Double, present: MTLDrawable? = nil,
                        waitUntilCompleted: Bool = false) throws -> MTLCommandBuffer {
-        let level = refinement(for:texture)
-        if level > refinement { install(Self.refine(scene,device:device,tolerance:curveTolerance/pow(2,Double(level))),level:level) }
+        let level = requiredRefinement(for:texture)
+        if level > refinement { install(try? Self.prepare(scene,device:device,tolerance:tolerance(at:level)),level:level) }
         return try renderFrame(to:texture,time:time,present:present,waitUntilCompleted:waitUntilCompleted)
     }
     @discardableResult
-    private func renderFrame(to texture: MTLTexture, time: Double, present: MTLDrawable? = nil,
+    func renderFrame(to texture: MTLTexture, time: Double, present: MTLDrawable? = nil,
                              waitUntilCompleted: Bool = false) throws -> MTLCommandBuffer {
         guard texture.device.registryID == device.registryID,
               texture.textureType == .type2D, texture.pixelFormat == .bgra8Unorm, texture.sampleCount == 1,
@@ -368,17 +375,15 @@ public final class MetalRenderer {
         }
         let raster = try rasterSize(width:texture.width,height:texture.height)
         let scale = min(Double(raster.width)/scene.width,Double(raster.height)/scene.height)
-        let sampleStorage: MTLStorageMode = transientSamples ? .memoryless : .private
-        let rootBytes = raster.width*raster.height*4*(sampleCount == 1 || sampleStorage == .memoryless ? 1 : sampleCount+1)
+        let rootBytes = raster.width*raster.height*4*(sampleCount == 1 || transientSamples ? 1 : sampleCount+1)
         let outputBytes = rasterScale == 1 ? 0 : texture.width*texture.height*4
         guard rootBytes+outputBytes <= surfaceBudget else { throw SceneError.gpu("Offscreen surface budget exceeded") }
         let frame = slots[nextSlot]
         frame.semaphore.wait()
         var submitted = false
         defer { if !submitted { frame.semaphore.signal() } }
-        if frame.width != texture.width || frame.height != texture.height
-            || (frame.sharedSamples.map { $0.storageMode != sampleStorage } ?? false) {
-            let multisample = try makeMSAA(width:raster.width,height:raster.height,storage:sampleStorage)
+        if frame.width != texture.width || frame.height != texture.height {
+            let multisample = try makeMSAA(width:raster.width,height:raster.height,storage:transientSamples ? .memoryless : .private)
             let color = rasterScale == 1 ? nil : try makeColorTarget(width:raster.width,height:raster.height)
             frame.sharedSamples = multisample; frame.rootColor = color
             frame.width = texture.width; frame.height = texture.height

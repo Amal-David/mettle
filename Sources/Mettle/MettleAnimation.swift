@@ -11,7 +11,7 @@ public struct MettleAnimation: View {
     private let onComplete: () -> Void
     private let onError: (Error) -> Void
     @State private var renderer: MetalRenderer?
-    @State private var loaded: Request?
+    @State private var loadedRequest: Request?
     private struct Request: Equatable { let url: URL?; let rasterScale: Int }
     private var request: Request { Request(url: try? source.get(), rasterScale: rasterScale) }
 
@@ -51,13 +51,13 @@ public struct MettleAnimation: View {
         }
         .task(id: request) {
             // SwiftUI also runs this when the view reappears, which must not restart playback.
-            if renderer != nil, loaded == request { return }
+            if loadedRequest == request { return }
             do {
                 let url = try source.get(), scale = rasterScale
                 let result = try await Task.detached(priority: .userInitiated) {
                     Loaded(renderer: try MetalRenderer(scene: SceneDocument.load(url: url).scenes[0], rasterScale: scale))
                 }.value
-                if !Task.isCancelled { renderer = result.renderer; loaded = request }
+                if !Task.isCancelled { renderer = result.renderer; loadedRequest = request }
             } catch { if !Task.isCancelled { onError(error) } }
         }
     }

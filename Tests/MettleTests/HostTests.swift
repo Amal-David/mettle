@@ -137,6 +137,8 @@ final class HostTests: XCTestCase {
         let coordinator = MettleView.Coordinator(renderer, onError: { XCTFail("\($0)") })
         let view = RedrawProbeView(frame: .zero, device: renderer.device)
         view.isPaused = true
+        // A new MTKView starts unpaused, so a slow machine can already have queued one draw.
+        RunLoop.main.run(until: Date().addingTimeInterval(0.05))
         let redraw = expectation(description: "First controlled frame is drawn after layout")
         view.onDraw = { redraw.fulfill() }
         coordinator.mtkView(view, drawableSizeWillChange: CGSize(width: 32, height: 32))

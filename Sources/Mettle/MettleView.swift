@@ -92,9 +92,10 @@ public struct MettleView {
             advance(to: CACurrentMediaTime())
             if wasRunning && !running { view.isPaused = true; view.enableSetNeedsDisplay = true }
             do {
-                try renderer.renderLive(to:drawable.texture,time:controlledTime ?? elapsed,present:drawable) { [weak view] in
+                renderer.refineInBackground(for:drawable.texture) { [weak view] in
                     if let view, view.isPaused { view.draw() } // A playing view redraws by itself.
                 }
+                try renderer.renderFrame(to:drawable.texture,time:controlledTime ?? elapsed,present:drawable)
             }
             catch { view.isPaused = true; onError(error) }
         }
