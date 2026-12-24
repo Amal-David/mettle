@@ -100,7 +100,10 @@ private final class PipelineCache: @unchecked Sendable {
 private final class FrameResources {
     var surfaces: [Surface] = []
     var rootColor: MTLTexture?
-    var rootMSAA: MTLTexture?
+    /// Attachment every unsplit pass resolves from, one pass at a time.
+    var sharedSamples: MTLTexture?
+    /// Reusable sample storage for split passes. Not counted in the surface budget.
+    var splitSamples: [MTLTexture] = []
     var width = 0
     var height = 0
     var surfaceAllocations = 0
@@ -113,6 +116,7 @@ private final class FrameResources {
 /// Core Animation playback, browser, Skia, Rive, Lottie, or frame-video intermediary.
 /// Call from ONE thread. SwiftUI integration uses the main thread.
 public final class MetalRenderer {
+    public static let defaultCurveTolerance = 0.05
     public let device: MTLDevice
     public let scene: Scene
     public let sampleCount: Int
@@ -132,7 +136,7 @@ public final class MetalRenderer {
     private let splitBudget = 96*1024*1024
 
     public init(scene: Scene, device: MTLDevice? = MTLCreateSystemDefaultDevice(),
-                sampleCount requestedSamples: Int = 4, rasterScale: Int = 1, curveTolerance: Double = 0.05) throws {
+                sampleCount requestedSamples: Int = 4, rasterScale: Int = 1, curveTolerance: Double = MetalRenderer.defaultCurveTolerance) throws {
         try SceneDocument(scenes:[scene]).validate()
         guard curveTolerance.isFinite, curveTolerance > 0, requestedSamples > 0,
               [1, 2].contains(rasterScale) else {
@@ -194,7 +198,10 @@ public final class MetalRenderer {
         let width = parent.color.width, height = parent.color.height, bytes = width*height*4
         if free() == nil, (frame.surfaces.count+1)*bytes > splitBudget,
            parent.operations.contains(where: { if case .composite = $0 { return true }; return false }) {
-            if sampleCount > 1, parent.savedSamples == nil { parent.savedSamples = try makeMSAA(width:width,height:height,storage:.private) }
+            if sampleCount > 1, parent.savedSamples == nil {
+                if let pooled = frame.splitSamples.popLast() { parent.savedSamples = pooled }
+                else { parent.savedSamples = try makeMSAA(width:width,height:height,storage:.private); frame.surfaceAllocations += 1 }
+            }
             try encode(parent,multisample:parent.savedSamples,last:false,command:command,stats:&stats)
         }
         if let s = free() { s.inUse = true; s.started = false; return s }
@@ -206,8 +213,8 @@ public final class MetalRenderer {
         s.inUse = true; frame.surfaces.append(s); frame.surfaceAllocations += 1; return s
     }
     private func finish(_ surface: Surface, frame: FrameResources, command: MTLCommandBuffer, stats: inout RenderStatistics) throws {
-        try encode(surface,multisample:surface.savedSamples ?? frame.rootMSAA,last:true,command:command,stats:&stats)
-        surface.savedSamples = nil
+        try encode(surface,multisample:surface.savedSamples ?? frame.sharedSamples,last:true,command:command,stats:&stats)
+        if let samples = surface.savedSamples { frame.splitSamples.append(samples); surface.savedSamples = nil }
     }
     /// Encodes everything recorded for `surface` as one pass. Unless that pass was split,
     /// samples never leave the tile and all surfaces share one transient attachment.
@@ -329,9 +336,9 @@ public final class MetalRenderer {
         if frame.width != texture.width || frame.height != texture.height {
             let multisample = try makeMSAA(width:raster.width,height:raster.height,storage:transientSamples ? .memoryless : .private)
             let color = rasterScale == 1 ? nil : try makeColorTarget(width:raster.width,height:raster.height)
-            frame.rootMSAA = multisample; frame.rootColor = color
+            frame.sharedSamples = multisample; frame.rootColor = color
             frame.width = texture.width; frame.height = texture.height
-            frame.surfaces.removeAll()
+            frame.surfaces.removeAll(); frame.splitSamples.removeAll()
         }
         frame.surfaceAllocations = 0
         for surface in frame.surfaces { surface.inUse = false; surface.savedSamples = nil; surface.operations.removeAll(keepingCapacity:true) }

@@ -4,9 +4,9 @@ let busy=false;
 let selectionToRestore=null;
 const capture=FMC.createCapture(figma,{onProgress:progress=>figma.ui.postMessage({type:'progress',...progress})});
 const captureNode=capture.captureNode;
-function notifySelection(reason='selection') {
+function notifySelection() {
   if(busy) return;
-  figma.ui.postMessage({type:'selection',reason,nodes:Array.from(figma.currentPage.selection).map(node=>({id:node.id,name:node.name,type:node.type}))});
+  figma.ui.postMessage({type:'selection',nodes:Array.from(figma.currentPage.selection).map(node=>({id:node.id,name:node.name,type:node.type}))});
 }
 if(typeof figma.on==='function') figma.on('selectionchange',()=>{
   if(busy) {
@@ -34,12 +34,11 @@ figma.ui.onmessage=async message=>{
   if(busy) return;
   busy=true;
   if(message.type==='export') selectionToRestore={page:figma.currentPage,nodes:Array.from(figma.currentPage.selection)};
-  let selectionReason='selection';
   try {
     if(message.type==='selection') {busy=false;notifySelection();return;}
     if(message.type==='reveal-node') {
       const node=await figma.getNodeByIdAsync(message.nodeID);
-      if(node&&'visible' in node) {figma.currentPage.selection=[node];figma.viewport.scrollAndZoomIntoView([node]);selectionReason='reveal';}
+      if(node&&'visible' in node) {figma.currentPage.selection=[node];figma.viewport.scrollAndZoomIntoView([node]);}
       return;
     }
     if(message.type==='create-test') {await createTestFrames();return;}
@@ -94,6 +93,6 @@ figma.ui.onmessage=async message=>{
       figma.currentPage.selection=real.length?real:selectionToRestore.page===figma.currentPage?selectionToRestore.nodes.filter(node=>!node.removed&&!capture.ownsTemporaryNode(node.id)):[];
     }
     selectionToRestore=null;
-    busy=false;notifySelection(selectionReason);figma.ui.postMessage({type:'ready'});
+    busy=false;notifySelection();figma.ui.postMessage({type:'ready'});
   }
 };

@@ -90,6 +90,18 @@ final class HostTests: XCTestCase {
         play(coordinator)
         XCTAssertFalse(coordinator.running)
     }
+    /// An app waiting for the end, such as a splash screen, must not get stuck.
+    func testReducedMotionStillReportsCompletionExactlyOnce() throws {
+        let coordinator = MettleView.Coordinator(try animated(loop: "once"), onError: { XCTFail("\($0)") })
+        var completions = 0; coordinator.onComplete = { completions += 1 }
+        play(coordinator, reduceMotion: true); play(coordinator, reduceMotion: true)
+        XCTAssertEqual(completions, 0, "Must not call back during a SwiftUI update")
+        RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+        XCTAssertEqual(completions, 1)
+        play(coordinator)
+        for tick in 0...30 { coordinator.advance(to: Double(tick) * 0.1) }
+        XCTAssertEqual(completions, 1)
+    }
     func testReducedMotionPoseIsVisibleAndNeverOverridesAnExplicitTime() throws {
         let once = MettleView.Coordinator(try animated(loop: "once"), onError: { XCTFail("\($0)") })
         play(once, reduceMotion: true)

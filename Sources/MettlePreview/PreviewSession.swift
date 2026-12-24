@@ -62,8 +62,7 @@ public final class PreviewSession: ObservableObject {
         return sourceURL?.lastPathComponent ?? "Open a Mettle export to get started."
     }
     public var hasMotion: Bool {
-        func containsTracks(_ n: Node) -> Bool { !n.bindings.isEmpty || n.children.contains(where: containsTracks) }
-        return scene.map { $0.duration > 0 && containsTracks($0.root) } ?? false
+        scene.map { $0.duration > 0 && $0.root.hasMotion } ?? false
     }
     public var duration: Double { playback.duration }
     public var repeatEnabled: Bool { playback.repetition != .once }

@@ -39,6 +39,7 @@ public struct MettleView {
         var onComplete: () -> Void = {}
         private var hasBeenActive = false
         private var completed = false
+        private var notified = false
         var onError: (Error)->Void
         init(_ renderer:MetalRenderer,onError:@escaping(Error)->Void) { self.renderer = renderer; self.onError = onError }
         /// Keep the user's seek position separate from Reduced Motion's display
@@ -46,17 +47,24 @@ public struct MettleView {
         func updatePlayback(renderer nextRenderer: MetalRenderer, time: Double?, isPlaying: Bool,
                             reduceMotion: Bool, sceneIsActive: Bool) {
             if renderer !== nextRenderer {
-                renderer = nextRenderer; elapsed = 0; lastHostTime = nil; completed = false
+                renderer = nextRenderer; elapsed = 0; lastHostTime = nil; completed = false; notified = false
             } else if let previous = requestedTime, time == nil {
-                elapsed = previous.isFinite ? max(0, previous) : 0; lastHostTime = nil; completed = false
+                elapsed = previous.isFinite ? max(0, previous) : 0; lastHostTime = nil; completed = false; notified = false
             }
             requestedTime = time
-            let scene = renderer.scene, playsOnce = scene.loop == "once"
-            controlledTime = time ?? (reduceMotion ? reducedMotionTime ?? (playsOnce ? scene.duration : 0) : nil)
+            let scene = renderer.scene
+            let stillTime = reducedMotionTime ?? (scene.playsOnce ? scene.duration : 0)
+            controlledTime = time ?? (reduceMotion ? stillTime : nil)
+            // The still frame stands in for the whole run. An app may be waiting for the end,
+            // and this can run inside a SwiftUI update, so report it afterwards.
+            if reduceMotion, time == nil, isPlaying, scene.playsOnce, !notified {
+                notified = true
+                DispatchQueue.main.async { [onComplete] in onComplete() }
+            }
             // UIKit and AppKit hosts can report an inactive phase forever.
             hasBeenActive = hasBeenActive || sceneIsActive
             running = isPlaying && controlledTime == nil && (sceneIsActive || !hasBeenActive)
-                && (playsOnce ? !completed : scene.root.hasMotion)
+                && (scene.playsOnce ? !completed : scene.root.hasMotion)
             if !running { lastHostTime = nil }
         }
         func advance(to now: Double) {
@@ -64,8 +72,9 @@ public struct MettleView {
             // A suspended app or debugger pause must not skip the animation ahead.
             if let previous = lastHostTime { elapsed += min(0.25, max(0, now-previous)) * max(0, speed) }
             lastHostTime = now
-            if renderer.scene.loop == "once", elapsed >= renderer.scene.duration {
-                running = false; completed = true; lastHostTime = nil; onComplete()
+            if renderer.scene.playsOnce, elapsed >= renderer.scene.duration {
+                running = false; completed = true; lastHostTime = nil
+                if !notified { notified = true; onComplete() }
             }
         }
         public func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {

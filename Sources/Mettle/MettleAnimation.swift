@@ -11,6 +11,9 @@ public struct MettleAnimation: View {
     private let onComplete: () -> Void
     private let onError: (Error) -> Void
     @State private var renderer: MetalRenderer?
+    @State private var loaded: Request?
+    private struct Request: Equatable { let url: URL?; let rasterScale: Int }
+    private var request: Request { Request(url: try? source.get(), rasterScale: rasterScale) }
 
     /// `name` omits the extension: "hero" loads `hero.figmetal.json`.
     public init(_ name: String, bundle: Bundle = .main, isPlaying: Bool = true, speed: Double = 1, rasterScale: Int = 1,
@@ -46,13 +49,15 @@ public struct MettleAnimation: View {
                 Color.clear
             }
         }
-        .task(id: try? source.get()) {
+        .task(id: request) {
+            // SwiftUI also runs this when the view reappears, which must not restart playback.
+            if renderer != nil, loaded == request { return }
             do {
                 let url = try source.get(), scale = rasterScale
-                let loaded = try await Task.detached(priority: .userInitiated) {
+                let result = try await Task.detached(priority: .userInitiated) {
                     Loaded(renderer: try MetalRenderer(scene: SceneDocument.load(url: url).scenes[0], rasterScale: scale))
                 }.value
-                if !Task.isCancelled { renderer = loaded.renderer }
+                if !Task.isCancelled { renderer = result.renderer; loaded = request }
             } catch { if !Task.isCancelled { onError(error) } }
         }
     }

@@ -149,11 +149,16 @@ func run() throws {
         throw SceneError.unsupported("\(blocking) export error\(blocking == 1 ? "" : "s") listed above. Fix them in Figma and export again, or pass --allow-partial to debug.")
     }
     if args.verb == "validate" {
+        #if canImport(Metal)
+        let tolerance = MetalRenderer.defaultCurveTolerance
+        #else
+        let tolerance = 0.05
+        #endif
         var nodes = 0, bindings = 0, vertices = 0
         func check(_ node:Node) throws {
             nodes += 1; bindings += node.bindings.count
-            for d in node.draws { vertices += try Tessellator().tessellate(paths:d.paths,tolerance:0.05).count }
-            vertices += try Tessellator().tessellate(paths:node.clip,tolerance:0.05).count
+            for d in node.draws { vertices += try Tessellator().tessellate(paths:d.paths,tolerance:tolerance).count }
+            vertices += try Tessellator().tessellate(paths:node.clip,tolerance:tolerance).count
             for child in node.children { try check(child) }
         }
         try check(scene.root)
@@ -196,7 +201,7 @@ func run() throws {
             "sourceSHA256":SHA256.hash(data: sourceData).map { String(format:"%02x", $0) }.joined(),
             "sceneIndex":index,"sceneDuration":scene.duration,"loop":scene.loop,
             "width":width,"height":height,"frames":entries,
-            "device":renderer.device.name,"curveTolerance":0.05,"sampleCount":renderer.sampleCount,
+            "device":renderer.device.name,"curveTolerance":MetalRenderer.defaultCurveTolerance,"sampleCount":renderer.sampleCount,
             "rasterScale":renderer.rasterScale,"rasterWidth":width*renderer.rasterScale,"rasterHeight":height*renderer.rasterScale,
             "note":"Native Metal sequence evaluated at the exact listed timestamps. No reference images are loaded by the renderer."]
         if args.options["--times"] == nil { manifest["fps"] = fps }

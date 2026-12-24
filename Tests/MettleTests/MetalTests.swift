@@ -140,7 +140,11 @@ final class MetalTests: XCTestCase {
             var row=rectangle("\(index)",0,Double(index)*4,64,8,index%2==0 ? RGBA(1,0,0) : RGBA(0,0,1));row.opacity=0.5;return row
         }
         let scene=Scene(width:64,height:64,root:Node(id:"root",children:rows))
-        let large=Array(try MetalRenderer(scene:scene).pixels(width:2752,height:2752,time:0))
+        let renderer=try MetalRenderer(scene:scene)
+        let target=try renderer.makeTarget(width:2752,height:2752)
+        for _ in 0..<3 { try renderer.render(to:target,time:0,waitUntilCompleted:true) }
+        XCTAssertEqual(renderer.lastStatistics.surfaceAllocations,0,"Split passes must reuse their storage")
+        let large=Array(try renderer.pixels(width:2752,height:2752,time:0))
         let small=Array(try MetalRenderer(scene:scene).pixels(width:64,height:64,time:0))
         for row in stride(from:2,to:64,by:4) {
             let i=(row*43+21)*2752*4+1376*4

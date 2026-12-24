@@ -74,6 +74,7 @@ public struct Scene: Codable, Sendable {
         self.name = name; self.width = width; self.height = height
         self.duration = duration; self.loop = loop; self.root = root
     }
+    public var playsOnce: Bool { loop == "once" }
     public func localTime(_ time: Double) -> Double {
         guard duration > 0, time.isFinite else { return 0 }
         let t = max(0,time)
