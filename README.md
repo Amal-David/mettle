@@ -127,30 +127,30 @@ The `.figmetal.json` extension and `figma-metal` format signature are retained f
 
 ## Use it in SwiftUI
 
-Add this repository as a Swift Package dependency and link the **`Mettle`** product. Until there is a stable release, use `main` or pin a reviewed commit. Add the exported JSON to your app's resources and create the renderer once rather than in each `body` evaluation.
+Add this repository as a Swift Package dependency and link the **`Mettle`** product. Until there is a stable release, use `main` or pin a reviewed commit. Add the exported JSON to your app's resources, then show it by name:
 
 ```swift
 import SwiftUI
 import Mettle
 
 struct AnimationScreen: View {
-    private let renderer: MetalRenderer
-
-    init(sceneURL: URL) throws {
-        let document = try SceneDocument.load(url: sceneURL)
-        renderer = try MetalRenderer(scene: document.scenes[0], rasterScale: 2)
-    }
-
     var body: some View {
-        MettleView(renderer: renderer)
-            .aspectRatio(renderer.scene.width / renderer.scene.height,
-                         contentMode: .fit)
+        MettleAnimation("hero", onComplete: { print("finished") })   // hero.figmetal.json
             .accessibilityLabel("Animated illustration")
     }
 }
 ```
 
-Pass `time:` for deterministic seeking or leave it `nil` for playback. The view respects Reduce Motion and inactive scene phases. Keep labels, focus, buttons, and navigation in native SwiftUI/UIKit controls; the vector canvas is not an accessible UI framework. Use each renderer from one thread.
+`MettleAnimation` loads off the main thread, keeps the canvas's aspect ratio and owns its renderer, so parent updates do not restart playback. It takes `isPlaying`, `speed` and `rasterScale` (2 is High quality), or `fileURL:` instead of a name. Give it a new `.id` to replay.
+
+To seek, or to share a renderer you create yourself, use `MettleView(renderer:time:)`. Create that `MetalRenderer` once and store it, for example in `@State`; building it in a view's `init` restarts the animation on every parent update. `MettleView` also takes `reducedMotionTime` and `preferredFramesPerSecond` (default 60; iPhone apps need `CADisableMinimumFrameDurationOnPhone` for 120).
+
+Drawing stops when a play-once scene ends, and `onComplete` fires once. Under Reduce Motion a play-once scene shows its last frame and a repeating one its first. An explicit `time:` is always honored. Inactive scene phases pause playback.
+
+> [!NOTE]
+> Mettle's `Scene` and `Binding` types currently share names with SwiftUI. In a file that uses `@Binding` or `some Scene`, write `@SwiftUI.Binding` and `some SwiftUI.Scene`.
+
+Keep labels, focus, buttons, and navigation in native SwiftUI/UIKit controls; the vector canvas is not an accessible UI framework. Use each renderer from one thread.
 
 ## What works, and what does not
 

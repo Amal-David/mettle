@@ -1,12 +1,10 @@
-> **v0.3 update:** Resolved custom-style placement, additive OFFSET translation, consumer-mode variables, and source Back cubics are now supported. See [September Motion update](MOTION_2026_09.md) for the version-2 schema and remaining text/audio gates. Statements below about OFFSET-only translation apply to the earlier v0.2 baseline.
-
-# Compatibility contract — v0.2
+# Compatibility contract — v0.3
 
 The code is authoritative. The following describes intentional boundaries, not blanket Figma support.
 
 The October Community pass adds replayable source bundles, verified descendant prototype connections and exact reference viewports. A solid fill may appear or disappear during a transition only when its source geometry is unchanged; the absent endpoint is transparent and retains the original paint index. Path morphing, changing clips and resizing remain blocked. The Community corpus passes source, compiler and 13 native endpoint-frame checks at High quality (raster scale 2); intermediate prototype playback remains unverified. See [Community verification](COMMUNITY_VERIFICATION.md).
 
-| Source feature | v0.2 handling |
+| Source feature | v0.3 handling |
 |---|---|
 | Shape/Boolean fill geometry | Source paths; Boolean operands are not independently drawn. Smoothed corners verified from source geometry. |
 | Bézier curves | Adaptive local-coordinate approximation; not pixel-identical Figma tessellation. |
@@ -24,12 +22,18 @@ The October Community pass adds replayable source bundles, verified descendant p
 | Strokes | Temporary-copy outline adapter; rotated outside-stroke geometry and negative local origin verified in live Figma. Other stroke cases need fixtures. |
 | Text | Direct uniform glyph paths when available; temporary-copy fallback. Ag8 counters/curves verified live. Missing fonts and mixed colors rejected; no font files included. |
 | Independent regional paints | Error where detected. |
+| Groups | Layers keep their frame-relative position, including nested and rotated groups. |
+| 3D transforms, repeat/transform groups | Error. |
+| Display P3 documents | Exported with a warning; color values render as sRGB. |
 | Auto layout | Fixed export-size snapshot, not responsive runtime layout. |
 | Translation / scale / rotation / opacity | Translation/opacity verified in a live clip. Rotation/scale remain pivot-dependent and unverified against live playback. |
 | Solid-color motion | Supported four-component effective-color tracks. |
 | Cubic, linear, hold | Preserved as explicit track data. |
-| Spring/back/unsupported named easing | Error, not replaced with ease-in-out. |
+| Back easing | Exact source cubic, including overshoot. |
+| Spring/unsupported named easing | Error, not replaced with ease-in-out. |
+| Mixed easings on one track | Exported with a warning; which segment each easing controls is unverified against Figma playback. |
 | Motion transform origin | Explicit center/top-left export choice and warning; source pivot parity unverified. |
+| Style-placed and additive (OFFSET) translation | Supported. See [September Motion update](MOTION_2026_09.md). |
 | Independent nested timelines | Error. |
 | Animated geometry / path trim / layout / text | Error. |
 | A→B translation/opacity/solid color | Supported when hierarchy and geometry match. |

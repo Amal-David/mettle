@@ -135,7 +135,7 @@ func run() throws {
     let fileSize = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
     guard fileSize <= 32*1024*1024 else { throw SceneError.invalid("File exceeds 32 MiB") }
     let sourceData = try Data(contentsOf: url)
-    let document = try SceneDocument.decode(sourceData,allowPartial:args.options["--allow-partial"] == "true")
+    let document = try SceneDocument.decode(sourceData,allowPartial:true)
     let index = try args.int("--scene",0)
     guard document.scenes.indices.contains(index) else { throw SceneError.invalid("Scene index out of range") }
     var scene = document.scenes[index]
@@ -144,6 +144,10 @@ func run() throws {
         scene.loop = loop
     }
     for issue in document.diagnostics { fputs("[\(issue.severity)] \(issue.code) \(issue.nodeID): \(issue.message)\n", stderr) }
+    let blocking = document.diagnostics.filter { $0.severity == "error" }.count
+    if blocking > 0, args.options["--allow-partial"] != "true" {
+        throw SceneError.unsupported("\(blocking) export error\(blocking == 1 ? "" : "s") listed above. Fix them in Figma and export again, or pass --allow-partial to debug.")
+    }
     if args.verb == "validate" {
         var nodes = 0, bindings = 0, vertices = 0
         func check(_ node:Node) throws {
