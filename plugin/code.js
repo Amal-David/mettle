@@ -180,7 +180,43 @@ function value(v) {
 }
 const easing = compileEasing;
 
-function paint(p,report,node) {
+/** Maps the layer's unit box to the picture's unit box, for every Figma scale mode. */
+function imageTransform(p,image,size) {
+  if(p.scaleMode==='CROP') return affine(p.imageTransform);
+  const turn=((p.rotation??0)%360+360)%360,sideways=turn%180===90;
+  const w=sideways?image.height:image.width,h=sideways?image.width:image.height;
+  const scale=p.scaleMode==='TILE'?p.scalingFactor:p.scaleMode==='FIT'?Math.min(size.x/w,size.y/h):Math.max(size.x/w,size.y/h);
+  if(!['FILL','FIT','TILE'].includes(p.scaleMode)||turn%90||!finite(scale)||scale<=0) return null;
+  const x=size.x/(w*scale),y=size.y/(h*scale),tile=p.scaleMode==='TILE';
+  const placed={a:x,b:0,c:0,d:y,tx:tile?0:(1-x)/2,ty:tile?0:(1-y)/2};
+  const unturn={0:IDENTITY,90:{a:0,b:-1,c:1,d:0,tx:0,ty:1},180:{a:-1,b:0,c:0,d:-1,tx:1,ty:1},270:{a:0,b:1,c:-1,d:0,tx:1,ty:0}}[turn];
+  return multiply(unturn,placed);
+}
+function covers(t) {
+  return [[0,0],[1,0],[0,1],[1,1]].every(([x,y])=>[t.a*x+t.c*y+t.tx,t.b*x+t.d*y+t.ty].every(v=>v>-1e-6&&v<1+1e-6));
+}
+function imagePaint(p,report,node,size,role,context) {
+  const fail=(code,message)=>{report('error',code,node,message);return null;};
+  if(role!=='fills') return fail('IMAGE_STROKE','Image strokes are not implemented.');
+  if(Object.values(p.filters??{}).some(Boolean)) return fail('IMAGE_ADJUSTMENTS','Image adjustments such as exposure and contrast are not implemented.');
+  // Outlines made from a copy have another size than the text box Figma places the picture in.
+  if(node.outlinedText) return fail('IMAGE_TEXT','An image fill on text that had to be flattened is not implemented.');
+  const image=context.images[p.imageHash];
+  if(!image) {
+    // Capture has already said why when it tried and failed to read this picture.
+    if(!node.captureDiagnostics?.some(d=>d.code?.startsWith('IMAGE_'))) fail('IMAGE_UNAVAILABLE','This fill has no image, or the image was not captured.');
+    return null;
+  }
+  if(!size.x||!size.y) return null;
+  const transform=imageTransform(p,image,size);
+  if(!transform) return fail('IMAGE_PLACEMENT',`Image scale mode ${p.scaleMode} has missing or unsupported values.`);
+  const repeats=p.scaleMode==='TILE';
+  // Figma casts from the whole box here but knocks out only the picture.
+  if(context.casting&&image.opaque&&!repeats&&!covers(transform)) return fail('IMAGE_SHADOW','A shadow on a photo that leaves part of its layer empty is not implemented.');
+  context.used.add(p.imageHash);
+  return {kind:'image',color:rgba(),opacity:p.opacity??1,transform,stops:[],image:p.imageHash,...(repeats?{repeats}:{})};
+}
+function paint(p,report,node,size,role,context) {
   if (p.visible===false) return null;
   if (p.blendMode && p.blendMode!=='NORMAL') { report('error','PAINT_BLEND',node,`Paint blend ${p.blendMode} is unsupported.`); return null; }
   if (p.type==='SOLID') return {kind:'solid',color:rgba(p.color.r,p.color.g,p.color.b),opacity:p.opacity??1,transform:IDENTITY,stops:[]};
@@ -191,6 +227,7 @@ function paint(p,report,node) {
     return {kind:p.type==='GRADIENT_LINEAR'?'linear':'radial',color:rgba(),opacity:p.opacity??1,
       transform:affine(p.gradientTransform),stops:json(p.gradientStops).map(s=>({position:s.position,color:s.color}))};
   }
+  if (p.type==='IMAGE') return imagePaint(p,report,node,size,role,context);
   report('error','UNSUPPORTED_PAINT',node,`${p.type} paint needs a native implementation. No raster substitute was made.`);return null;
 }
 function paths(source,report,node) {
@@ -206,13 +243,13 @@ function paths(source,report,node) {
   }
   return result;
 }
-function drawings(geometry,paints,size,transform,role,report,node) {
+function drawings(geometry,paints,size,transform,role,report,node,context) {
   if (paints==='MIXED') { report('error','MIXED_PAINTS',node,'Mixed/rich-text paints require region-level export.');return []; }
   const out=[];const ps=paths(geometry,report,node);
   if (!ps.length && (paints??[]).some(p=>p.visible!==false)) report('error','MISSING_GEOMETRY',node,`No ${role} geometry was exposed.`);
   // Live Figma conformance confirms the API paint array is bottom-to-top.
   for(let index=0;index<(paints??[]).length;index++) {
-    const p=paint(paints[index],report,node);
+    const p=paint(paints[index],report,node,size,role,context);
     if(p && ps.length) out.push({paths:ps,paint:p,transform,size,paintIndex:index,role});
   }
   return out;
@@ -349,7 +386,8 @@ function compileScene(snapshot,options={}) {
     viewport.width<=0||viewport.height<=0||viewport.width>16384||viewport.height>16384)) {
     throw new Error('Viewport requires finite local x/y and positive width/height at most 16384');
   }
-  function visit(source,root=false,depth=0,groupInverse=null,scaled=false) {
+  const images=snapshot.images??{},used=new Set();
+  function visit(source,root=false,depth=0,groupInverse=null,scaled=false,casting=false) {
     if(++count>5000||depth>64) throw new Error('Export node/depth budget exceeded');
     if(!finite(source.width)||!finite(source.height)||source.width<0||source.height<0) throw new Error(`Invalid dimensions for ${source.id}`);
     for(const issue of source.captureDiagnostics??[]) report(issue.severity??'error',issue.code,source,issue.message);
@@ -361,6 +399,10 @@ function compileScene(snapshot,options={}) {
     if(source.blendMode&&!['NORMAL','PASS_THROUGH'].includes(source.blendMode)) report('error','NODE_BLEND',source,`Node blend ${source.blendMode} is unsupported.`);
     if(source.regionalPaints) report('error','REGIONAL_PAINTS',source,'Vector regions have independent paints; region-level extraction is not implemented.');
     if(source.layoutMode&&source.layoutMode!=='NONE') report('info','LAYOUT_SNAPSHOT',source,'Resolved layout is exported at this size. No responsive layout engine is included.');
+    casting=casting||(source.effects??[]).some(e=>e.visible!==false&&['DROP_SHADOW','INNER_SHADOW'].includes(e.type));
+    const context={images,used,casting};
+    // A clipped, filled frame casts its whole outline whatever its children leave empty.
+    const filled=source.clipsContent&&Array.isArray(source.fills)&&source.fills.some(p=>p.type==='SOLID'&&p.visible!==false&&(p.opacity??1)>0);
     const ownTransform=affine(source.relativeTransform??[[1,0,0],[0,1,0]]);
     const output={id:source.id,name:source.name??source.id,transform:root?(viewport?{...IDENTITY,tx:-viewport.x,ty:-viewport.y}:IDENTITY):groupInverse?multiply(groupInverse,ownTransform):ownTransform,
       size:point(source.width,source.height),opacity:source.visible===false?0:(source.opacity??1),
@@ -368,14 +410,14 @@ function compileScene(snapshot,options={}) {
     const geometrySource=source.outlinedText??source;
     const fillTransform=source.outlinedText?(geometrySource.localTransform??multiply(inverse(ownTransform),affine(geometrySource.relativeTransform))):IDENTITY;
     output.draws.push(...drawings(geometrySource.fillGeometry,geometrySource.fills,
-      point(geometrySource.width,geometrySource.height),fillTransform,'fills',report,source));
+      point(geometrySource.width,geometrySource.height),fillTransform,'fills',report,source,context));
     if(source.outlinedText) report('info','TEXT_OUTLINED',source,'Text is exported as native vector outlines, not font files or raster pixels. Text is no longer editable in the player.');
     if(source.strokeOutline) {
       const s=source.strokeOutline;
       output.draws.push(...drawings(s.fillGeometry,s.fills,point(s.width,s.height),
-        s.localTransform??multiply(inverse(ownTransform),affine(s.relativeTransform)),'strokes',report,source));
+        s.localTransform??multiply(inverse(ownTransform),affine(s.relativeTransform)),'strokes',report,source,context));
     } else if(source.strokes?.some?.(p=>p.visible!==false)) {
-      if(source.strokeAlign==='CENTER') output.draws.push(...drawings(source.strokeGeometry,source.strokes,output.size,IDENTITY,'strokes',report,source));
+      if(source.strokeAlign==='CENTER') output.draws.push(...drawings(source.strokeGeometry,source.strokes,output.size,IDENTITY,'strokes',report,source,context));
       else report('error','STROKE_OUTLINE',source,'Inside/outside strokes require successful source outline extraction.');
     }
     if(source.clipsContent) {
@@ -414,16 +456,29 @@ function compileScene(snapshot,options={}) {
       try {childInverse=inverse(ownTransform);}
       catch {report('error','GROUP_TRANSFORM',source,'This group is collapsed to zero width or height, so its layers cannot be placed.');children=[];}
     }
-    output.children=children.map(c=>visit(c,false,depth+1,childInverse,scaled));
+    output.children=children.map(c=>visit(c,false,depth+1,childInverse,scaled,casting&&!filled));
     return output;
   }
   const root=visit(snapshot,true);
   if(timelineIDs.size>1) report('error','MULTIPLE_TIMELINES',snapshot,'Independent/nested timelines need explicit coordination; this player exports a single timeline.');
   const scene={name:snapshot.name??'Figma scene',width:viewport?.width??snapshot.width,height:viewport?.height??snapshot.height,duration,loop:options.loop??'once',root};
-  // Version 2 players ignore unknown keys and would drop the shadows without a word.
-  return {format:'figma-metal',version:hasShadows?3:2,scenes:[scene],diagnostics,sourceMotion,motionSupport:{...MOTION_SUPPORT},exporter:{name:'Mettle',version:'0.3.0',source:'Figma Plugin API'}};
+  if(used.size) {
+    scene.images=Object.fromEntries([...used].map(hash=>[hash,{data:images[hash].data,width:images[hash].width,height:images[hash].height}]));
+    checkImageLimits(scene,snapshot,report);
+  }
+  // Older players ignore unknown keys and would drop shadows without a word.
+  return {format:'figma-metal',version:used.size?4:hasShadows?3:2,scenes:[scene],diagnostics,sourceMotion,motionSupport:{...MOTION_SUPPORT},exporter:{name:'Mettle',version:'0.3.0',source:'Figma Plugin API'}};
 }
 
+/** The player refuses more than 1024 images, more than 64 megapixels and files over 32 MiB, of which 4 are left for the artwork. */
+function checkImageLimits(scene,node,report) {
+  const size=Object.values(scene.images).reduce((total,image)=>total+image.data.length,0);
+  if(size>28*1024*1024) report('error','IMAGE_BYTES',node,`The images take ${Math.ceil(size/1024/1024)} MB in this export; the limit is 28 MB.`);
+  const count=Object.keys(scene.images).length;
+  if(count>1024) report('error','IMAGE_BYTES',node,`This export has ${count} different images; the limit is 1024.`);
+  const pixels=Object.values(scene.images).reduce((total,image)=>total+image.width*image.height,0);
+  if(pixels>64*1024*1024) report('error','IMAGE_BYTES',node,'The images in this export have more than 64 megapixels in total, the limit for graphics memory.');
+}
 /** Strict, bounded Smart-Animate-style A→B compiler: stable geometry, translation,
  * opacity, solid colors and solid fill appearance. Rejects topology/size/rotation
  * changes instead of crossfading them.
@@ -487,7 +542,7 @@ function compileTransition(a,b,options={}) {
       if(d.paint.kind==='solid'&&target.paint.kind==='solid') {
         const effective=p=>[p.color.r,p.color.g,p.color.b,p.color.a*p.opacity];
         track(x,`${d.role}:${d.paintIndex}`,effective(d.paint),effective(target.paint));
-      } else if(!equal(d.paint,target.paint)) report('TRANSITION_PAINT',x.id,'Animated gradients are not implemented.');
+      } else if(!equal(d.paint,target.paint)) report('TRANSITION_PAINT',x.id,'Animated gradients and images are not implemented.');
     }
     // Newly admitted fills keep the source's paint-stack order and stay below
     // strokes, including when some source paint entries were invisible.
@@ -510,6 +565,8 @@ const {resolveMotionVariables}=FMM;
 /** Shared, capability-guarded live Figma capture. No UI, compiler, or network. */
 function createCapture(figma,{onProgress}={}) {
 let captureCount = 0;
+/** Each picture read since the last reset, or the reason it could not be read. */
+const pictures = new Map();
 const audit = {created:[], removed:[]};
 const temporaryIDs = new Set();
 const cloneJSON = value => value == null ? value : JSON.parse(JSON.stringify(value));
@@ -521,6 +578,38 @@ const read = (node, key, fallback) => {
 function capturePaints(node,key) {
   if(!(key in node)) return [];
   return node[key]===figma.mixed?'MIXED':cloneJSON(node[key]);
+}
+/** Only PNG and JPEG have been compared with Figma. Null means another format. */
+function pictureFormat(bytes) {
+  if(bytes[0]===0xff&&bytes[1]===0xd8) return {opaque:true};
+  if([137,80,78,71,13,10,26,10].some((byte,i)=>bytes[i]!==byte)) return null;
+  let transparent=bytes[25]===4||bytes[25]===6;
+  for(let at=8;!transparent&&at+8<=bytes.length;) {
+    const kind=String.fromCharCode(...bytes.slice(at+4,at+8));
+    if(kind==='IDAT') break;
+    transparent=kind==='tRNS';
+    at+=12+((bytes[at]<<24|bytes[at+1]<<16|bytes[at+2]<<8|bytes[at+3])>>>0);
+  }
+  return {opaque:!transparent};
+}
+async function readPicture(hash) {
+  try {
+    const image=figma.getImageByHash(hash);
+    if(!image) throw new Error('Figma could not find the image file');
+    const bytes=await image.getBytesAsync(),format=pictureFormat(bytes);
+    if(!format) return {problem:{code:'IMAGE_FORMAT',message:'Only PNG and JPEG images are supported.'}};
+    // Figma's size already includes the rotation stored in phone photos.
+    return {image:{...await image.getSizeAsync(),...format,data:figma.base64Encode(bytes)}};
+  } catch(error) {return {problem:{code:'IMAGE_UNAVAILABLE',message:`An image could not be read: ${error.message??error}`}};}
+}
+async function captureImages(paints,images,diagnostics) {
+  if(!Array.isArray(paints)) return;
+  for(const {type,visible,imageHash:hash} of paints) {
+    if(type!=='IMAGE'||visible===false||!hash) continue;
+    if(!pictures.has(hash)) pictures.set(hash,await readPicture(hash));
+    const {image,problem}=pictures.get(hash);
+    if(problem) diagnostics.push({...problem});else images[hash]=image;
+  }
 }
 function geometrySnapshot(node) {
   const fills=capturePaints(node,'fills');
@@ -575,7 +664,9 @@ async function captureNode(node,options={}) {
   // independently gated Motion beta. A getter can exist yet throw on accounts
   // without Motion: never probe it for these modes, and never treat a failing
   // getter as an empty animation in a motion export.
-  return visit(node,0,options);
+  const images={},out=await visit(node,0,{...options,images});
+  if(Object.keys(images).length) out.images=images;
+  return out;
 }
 async function visit(node,depth,options) {
   if(depth>64||++captureCount>5000) throw new Error(`Export exceeds 64 levels or 5000 layers at “${node.name}”. Export a smaller frame.`);
@@ -596,6 +687,7 @@ async function visit(node,depth,options) {
       if(key in node&&node[key]!==figma.mixed) out[key]=read(node,key,null);
     }
   }
+  await captureImages(out.fills,options.images,captureDiagnostics);
   if(depth===0) for(const property of ['absoluteTransform','absoluteRenderBounds','absoluteBoundingBox']) {
     if(property in node) out[property]=read(node,property,null);
   }
@@ -656,7 +748,7 @@ async function visit(node,depth,options) {
   }
   return out;
 }
-return {captureNode, audit, ownsTemporaryNode(id){return temporaryIDs.has(id);}, reset(){captureCount=0;}};
+return {captureNode, audit, ownsTemporaryNode(id){return temporaryIDs.has(id);}, reset(){captureCount=0;pictures.clear();}};
 }
 
 return {createCapture};
@@ -840,6 +932,14 @@ const FIXES={
   GRADIENT_STOPS:'Use between 2 and 64 gradient stops.',
   GROUP_MOTION_AXES:'Compare the direction of movement with Figma, or ungroup the layer.',
   GROUP_TRANSFORM:'Give the group a visible width and height, or ungroup it.',
+  IMAGE_ADJUSTMENTS:'Reset the image adjustments, or export the adjusted picture from Figma and place it again.',
+  IMAGE_BYTES:'Replace large images with smaller ones. A phone screen rarely needs more than 1300 pixels across.',
+  IMAGE_FORMAT:'Export the picture from Figma as PNG or JPEG and place it again. Animated GIFs are not supported.',
+  IMAGE_PLACEMENT:'Set the image to Fill, Fit, Crop or Tile again.',
+  IMAGE_SHADOW:'Resize the layer to the picture, or set the image to Fill.',
+  IMAGE_STROKE:'Use a solid or gradient stroke.',
+  IMAGE_TEXT:'Flatten the text in Figma first, or use a solid fill.',
+  IMAGE_UNAVAILABLE:'Wait for the image to load in Figma, or place it again.',
   INSTANCE_COMPONENT_UNAVAILABLE:'Choose the start state in this panel instead of following the source interaction.',
   MANUAL_TRACK_FALLBACK:'Play the animation once in Figma, then inspect it again. Compare the timing if this stays.',
   MISSING_GEOMETRY:'Check that the layer has a size, or flatten it, then inspect again.',
@@ -872,13 +972,13 @@ const FIXES={
   TRANSITION_GEOMETRY:'Keep the layer the same size in both states.',
   TRANSITION_HIERARCHY:'Use the same layers in the same order in both states. Hide a layer with 0% opacity instead of removing it.',
   TRANSITION_LINEAR_TRANSFORM:'Keep rotation and scale the same in both states, or animate them with keyframes.',
-  TRANSITION_PAINT:'Use the same gradient in both states.',
+  TRANSITION_PAINT:'Use the same gradient or image in both states.',
   TRANSITION_SHADOW:'Use the same shadows in both states.',
   TRANSITION_SIZE:'Make both frames the same size.',
   UNRESOLVED_ANIMATION_STYLE:'Wait a moment or play the animation in Figma, then inspect again.',
   UNRESOLVED_MANUAL_TRACK:'Wait a moment or play the animation in Figma, then inspect again.',
   UNSUPPORTED_MOTION_FIELD:'Remove this animated property. Position, rotation, scale, opacity and solid colors are supported.',
-  UNSUPPORTED_PAINT:'Use a solid, linear gradient or radial gradient fill.',
+  UNSUPPORTED_PAINT:'Use a solid, linear gradient, radial gradient or image fill.',
   UNSUPPORTED_TIMELINE_DATA:'Remove audio or other new timeline content before exporting.'
 };
 

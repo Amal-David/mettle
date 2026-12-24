@@ -33,7 +33,43 @@ function value(v) {
 }
 export const easing = compileEasing;
 
-function paint(p,report,node) {
+/** Maps the layer's unit box to the picture's unit box, for every Figma scale mode. */
+function imageTransform(p,image,size) {
+  if(p.scaleMode==='CROP') return affine(p.imageTransform);
+  const turn=((p.rotation??0)%360+360)%360,sideways=turn%180===90;
+  const w=sideways?image.height:image.width,h=sideways?image.width:image.height;
+  const scale=p.scaleMode==='TILE'?p.scalingFactor:p.scaleMode==='FIT'?Math.min(size.x/w,size.y/h):Math.max(size.x/w,size.y/h);
+  if(!['FILL','FIT','TILE'].includes(p.scaleMode)||turn%90||!finite(scale)||scale<=0) return null;
+  const x=size.x/(w*scale),y=size.y/(h*scale),tile=p.scaleMode==='TILE';
+  const placed={a:x,b:0,c:0,d:y,tx:tile?0:(1-x)/2,ty:tile?0:(1-y)/2};
+  const unturn={0:IDENTITY,90:{a:0,b:-1,c:1,d:0,tx:0,ty:1},180:{a:-1,b:0,c:0,d:-1,tx:1,ty:1},270:{a:0,b:1,c:-1,d:0,tx:1,ty:0}}[turn];
+  return multiply(unturn,placed);
+}
+function covers(t) {
+  return [[0,0],[1,0],[0,1],[1,1]].every(([x,y])=>[t.a*x+t.c*y+t.tx,t.b*x+t.d*y+t.ty].every(v=>v>-1e-6&&v<1+1e-6));
+}
+function imagePaint(p,report,node,size,role,context) {
+  const fail=(code,message)=>{report('error',code,node,message);return null;};
+  if(role!=='fills') return fail('IMAGE_STROKE','Image strokes are not implemented.');
+  if(Object.values(p.filters??{}).some(Boolean)) return fail('IMAGE_ADJUSTMENTS','Image adjustments such as exposure and contrast are not implemented.');
+  // Outlines made from a copy have another size than the text box Figma places the picture in.
+  if(node.outlinedText) return fail('IMAGE_TEXT','An image fill on text that had to be flattened is not implemented.');
+  const image=context.images[p.imageHash];
+  if(!image) {
+    // Capture has already said why when it tried and failed to read this picture.
+    if(!node.captureDiagnostics?.some(d=>d.code?.startsWith('IMAGE_'))) fail('IMAGE_UNAVAILABLE','This fill has no image, or the image was not captured.');
+    return null;
+  }
+  if(!size.x||!size.y) return null;
+  const transform=imageTransform(p,image,size);
+  if(!transform) return fail('IMAGE_PLACEMENT',`Image scale mode ${p.scaleMode} has missing or unsupported values.`);
+  const repeats=p.scaleMode==='TILE';
+  // Figma casts from the whole box here but knocks out only the picture.
+  if(context.casting&&image.opaque&&!repeats&&!covers(transform)) return fail('IMAGE_SHADOW','A shadow on a photo that leaves part of its layer empty is not implemented.');
+  context.used.add(p.imageHash);
+  return {kind:'image',color:rgba(),opacity:p.opacity??1,transform,stops:[],image:p.imageHash,...(repeats?{repeats}:{})};
+}
+function paint(p,report,node,size,role,context) {
   if (p.visible===false) return null;
   if (p.blendMode && p.blendMode!=='NORMAL') { report('error','PAINT_BLEND',node,`Paint blend ${p.blendMode} is unsupported.`); return null; }
   if (p.type==='SOLID') return {kind:'solid',color:rgba(p.color.r,p.color.g,p.color.b),opacity:p.opacity??1,transform:IDENTITY,stops:[]};
@@ -44,6 +80,7 @@ function paint(p,report,node) {
     return {kind:p.type==='GRADIENT_LINEAR'?'linear':'radial',color:rgba(),opacity:p.opacity??1,
       transform:affine(p.gradientTransform),stops:json(p.gradientStops).map(s=>({position:s.position,color:s.color}))};
   }
+  if (p.type==='IMAGE') return imagePaint(p,report,node,size,role,context);
   report('error','UNSUPPORTED_PAINT',node,`${p.type} paint needs a native implementation. No raster substitute was made.`);return null;
 }
 function paths(source,report,node) {
@@ -59,13 +96,13 @@ function paths(source,report,node) {
   }
   return result;
 }
-function drawings(geometry,paints,size,transform,role,report,node) {
+function drawings(geometry,paints,size,transform,role,report,node,context) {
   if (paints==='MIXED') { report('error','MIXED_PAINTS',node,'Mixed/rich-text paints require region-level export.');return []; }
   const out=[];const ps=paths(geometry,report,node);
   if (!ps.length && (paints??[]).some(p=>p.visible!==false)) report('error','MISSING_GEOMETRY',node,`No ${role} geometry was exposed.`);
   // Live Figma conformance confirms the API paint array is bottom-to-top.
   for(let index=0;index<(paints??[]).length;index++) {
-    const p=paint(paints[index],report,node);
+    const p=paint(paints[index],report,node,size,role,context);
     if(p && ps.length) out.push({paths:ps,paint:p,transform,size,paintIndex:index,role});
   }
   return out;
@@ -202,7 +239,8 @@ export function compileScene(snapshot,options={}) {
     viewport.width<=0||viewport.height<=0||viewport.width>16384||viewport.height>16384)) {
     throw new Error('Viewport requires finite local x/y and positive width/height at most 16384');
   }
-  function visit(source,root=false,depth=0,groupInverse=null,scaled=false) {
+  const images=snapshot.images??{},used=new Set();
+  function visit(source,root=false,depth=0,groupInverse=null,scaled=false,casting=false) {
     if(++count>5000||depth>64) throw new Error('Export node/depth budget exceeded');
     if(!finite(source.width)||!finite(source.height)||source.width<0||source.height<0) throw new Error(`Invalid dimensions for ${source.id}`);
     for(const issue of source.captureDiagnostics??[]) report(issue.severity??'error',issue.code,source,issue.message);
@@ -214,6 +252,10 @@ export function compileScene(snapshot,options={}) {
     if(source.blendMode&&!['NORMAL','PASS_THROUGH'].includes(source.blendMode)) report('error','NODE_BLEND',source,`Node blend ${source.blendMode} is unsupported.`);
     if(source.regionalPaints) report('error','REGIONAL_PAINTS',source,'Vector regions have independent paints; region-level extraction is not implemented.');
     if(source.layoutMode&&source.layoutMode!=='NONE') report('info','LAYOUT_SNAPSHOT',source,'Resolved layout is exported at this size. No responsive layout engine is included.');
+    casting=casting||(source.effects??[]).some(e=>e.visible!==false&&['DROP_SHADOW','INNER_SHADOW'].includes(e.type));
+    const context={images,used,casting};
+    // A clipped, filled frame casts its whole outline whatever its children leave empty.
+    const filled=source.clipsContent&&Array.isArray(source.fills)&&source.fills.some(p=>p.type==='SOLID'&&p.visible!==false&&(p.opacity??1)>0);
     const ownTransform=affine(source.relativeTransform??[[1,0,0],[0,1,0]]);
     const output={id:source.id,name:source.name??source.id,transform:root?(viewport?{...IDENTITY,tx:-viewport.x,ty:-viewport.y}:IDENTITY):groupInverse?multiply(groupInverse,ownTransform):ownTransform,
       size:point(source.width,source.height),opacity:source.visible===false?0:(source.opacity??1),
@@ -221,14 +263,14 @@ export function compileScene(snapshot,options={}) {
     const geometrySource=source.outlinedText??source;
     const fillTransform=source.outlinedText?(geometrySource.localTransform??multiply(inverse(ownTransform),affine(geometrySource.relativeTransform))):IDENTITY;
     output.draws.push(...drawings(geometrySource.fillGeometry,geometrySource.fills,
-      point(geometrySource.width,geometrySource.height),fillTransform,'fills',report,source));
+      point(geometrySource.width,geometrySource.height),fillTransform,'fills',report,source,context));
     if(source.outlinedText) report('info','TEXT_OUTLINED',source,'Text is exported as native vector outlines, not font files or raster pixels. Text is no longer editable in the player.');
     if(source.strokeOutline) {
       const s=source.strokeOutline;
       output.draws.push(...drawings(s.fillGeometry,s.fills,point(s.width,s.height),
-        s.localTransform??multiply(inverse(ownTransform),affine(s.relativeTransform)),'strokes',report,source));
+        s.localTransform??multiply(inverse(ownTransform),affine(s.relativeTransform)),'strokes',report,source,context));
     } else if(source.strokes?.some?.(p=>p.visible!==false)) {
-      if(source.strokeAlign==='CENTER') output.draws.push(...drawings(source.strokeGeometry,source.strokes,output.size,IDENTITY,'strokes',report,source));
+      if(source.strokeAlign==='CENTER') output.draws.push(...drawings(source.strokeGeometry,source.strokes,output.size,IDENTITY,'strokes',report,source,context));
       else report('error','STROKE_OUTLINE',source,'Inside/outside strokes require successful source outline extraction.');
     }
     if(source.clipsContent) {
@@ -267,16 +309,29 @@ export function compileScene(snapshot,options={}) {
       try {childInverse=inverse(ownTransform);}
       catch {report('error','GROUP_TRANSFORM',source,'This group is collapsed to zero width or height, so its layers cannot be placed.');children=[];}
     }
-    output.children=children.map(c=>visit(c,false,depth+1,childInverse,scaled));
+    output.children=children.map(c=>visit(c,false,depth+1,childInverse,scaled,casting&&!filled));
     return output;
   }
   const root=visit(snapshot,true);
   if(timelineIDs.size>1) report('error','MULTIPLE_TIMELINES',snapshot,'Independent/nested timelines need explicit coordination; this player exports a single timeline.');
   const scene={name:snapshot.name??'Figma scene',width:viewport?.width??snapshot.width,height:viewport?.height??snapshot.height,duration,loop:options.loop??'once',root};
-  // Version 2 players ignore unknown keys and would drop the shadows without a word.
-  return {format:'figma-metal',version:hasShadows?3:2,scenes:[scene],diagnostics,sourceMotion,motionSupport:{...MOTION_SUPPORT},exporter:{name:'Mettle',version:'0.3.0',source:'Figma Plugin API'}};
+  if(used.size) {
+    scene.images=Object.fromEntries([...used].map(hash=>[hash,{data:images[hash].data,width:images[hash].width,height:images[hash].height}]));
+    checkImageLimits(scene,snapshot,report);
+  }
+  // Older players ignore unknown keys and would drop shadows without a word.
+  return {format:'figma-metal',version:used.size?4:hasShadows?3:2,scenes:[scene],diagnostics,sourceMotion,motionSupport:{...MOTION_SUPPORT},exporter:{name:'Mettle',version:'0.3.0',source:'Figma Plugin API'}};
 }
 
+/** The player refuses more than 1024 images, more than 64 megapixels and files over 32 MiB, of which 4 are left for the artwork. */
+function checkImageLimits(scene,node,report) {
+  const size=Object.values(scene.images).reduce((total,image)=>total+image.data.length,0);
+  if(size>28*1024*1024) report('error','IMAGE_BYTES',node,`The images take ${Math.ceil(size/1024/1024)} MB in this export; the limit is 28 MB.`);
+  const count=Object.keys(scene.images).length;
+  if(count>1024) report('error','IMAGE_BYTES',node,`This export has ${count} different images; the limit is 1024.`);
+  const pixels=Object.values(scene.images).reduce((total,image)=>total+image.width*image.height,0);
+  if(pixels>64*1024*1024) report('error','IMAGE_BYTES',node,'The images in this export have more than 64 megapixels in total, the limit for graphics memory.');
+}
 /** Strict, bounded Smart-Animate-style A→B compiler: stable geometry, translation,
  * opacity, solid colors and solid fill appearance. Rejects topology/size/rotation
  * changes instead of crossfading them.
@@ -340,7 +395,7 @@ export function compileTransition(a,b,options={}) {
       if(d.paint.kind==='solid'&&target.paint.kind==='solid') {
         const effective=p=>[p.color.r,p.color.g,p.color.b,p.color.a*p.opacity];
         track(x,`${d.role}:${d.paintIndex}`,effective(d.paint),effective(target.paint));
-      } else if(!equal(d.paint,target.paint)) report('TRANSITION_PAINT',x.id,'Animated gradients are not implemented.');
+      } else if(!equal(d.paint,target.paint)) report('TRANSITION_PAINT',x.id,'Animated gradients and images are not implemented.');
     }
     // Newly admitted fills keep the source's paint-stack order and stay below
     // strokes, including when some source paint entries were invisible.

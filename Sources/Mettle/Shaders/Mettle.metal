@@ -47,6 +47,39 @@ fragment float4 fm_fragment(VertexOut in [[stage_in]],
     return float4(color.rgb * alpha, alpha); // Premultiplied throughout the render graph.
 }
 
+// paintInfo: repeats, silhouette, paintOpacity, unused
+fragment float4 fm_image(VertexOut in [[stage_in]],
+                        constant Uniforms &u [[buffer(0)]],
+                        texture2d<float> image [[texture(0)]]) {
+    constexpr sampler once(address::clamp_to_edge, filter::linear, mip_filter::linear);
+    constexpr sampler tiled(address::repeat, filter::linear, mip_filter::linear);
+    float2 size = float2(image.get_width(), image.get_height());
+    float3 uv = float3(in.uv, 1);
+    float2 texel = float2(dot(u.gradientRow0.xyz, uv), dot(u.gradientRow1.xyz, uv)) * size;
+    float2 dx = dfdx(texel), dy = dfdy(texel);
+    float2 perPixel = max(float2(length(float2(dx.x, dy.x)), length(float2(dx.y, dy.y))), float2(1e-6));
+    // Figma keeps enlarged pixels crisp: it blends them across one output pixel only.
+    float2 seam = floor(texel + 0.5);
+    float2 crisp = seam + clamp((texel - seam) / min(perPixel, 1.0f), -0.5f, 0.5f);
+    float2 at = select(texel, crisp, perPixel < 1.0f) / size;
+    // The half-level bias is fitted to Figma's reduced photos.
+    float lod = max(log2(max(max(length(dx), length(dy)), 1.0f)) - 0.5f, 0.0f);
+    bool repeats = u.paintInfo.x > 0.5;
+    float4 color = repeats ? image.sample(tiled, at, level(lod)) : image.sample(once, at, level(lod));
+    if (!repeats) {
+        // Smooth the picture's own edges, but only those that fall inside the layer.
+        float2 row0 = u.gradientRow0.xy, row1 = u.gradientRow1.xy;
+        float2 offset = float2(u.gradientRow0.z, u.gradientRow1.z);
+        float2 low = offset + float2(min(row0.x, 0.0f) + min(row0.y, 0.0f), min(row1.x, 0.0f) + min(row1.y, 0.0f));
+        float2 high = offset + float2(max(row0.x, 0.0f) + max(row0.y, 0.0f), max(row1.x, 0.0f) + max(row1.y, 0.0f));
+        float2 start = select(clamp(texel / perPixel + 0.5, 0.0f, 1.0f), float2(1), low > -1e-4f);
+        float2 end = select(clamp((size - texel) / perPixel + 0.5, 0.0f, 1.0f), float2(1), high < 1 + 1e-4f);
+        color *= start.x * start.y * end.x * end.y;
+    }
+    if (u.paintInfo.y > 0.5) return float4(saturate(color.a * 255));
+    return color * u.paintInfo.z;
+}
+
 vertex VertexOut fm_fullscreen(uint index [[vertex_id]]) {
     const float2 positions[3] = { float2(-1,1), float2(-1,-3), float2(3,1) };
     VertexOut out;

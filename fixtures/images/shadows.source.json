@@ -1,0 +1,840 @@
+{
+ "provenance": {
+  "fileKey": "dKRxrva7njGnaezwZCp75G",
+  "node": "10:2",
+  "kind": "live-Figma-Plugin-API",
+  "note": "Captured 2026-12-24 from shapes made for this project. Geometry, paints and effects as returned by Figma; image files are the uploaded originals."
+ },
+ "snapshot": {
+  "id": "10:2",
+  "name": "Image shadows",
+  "type": "FRAME",
+  "width": 640,
+  "height": 260,
+  "relativeTransform": [
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    1900
+   ]
+  ],
+  "fills": [
+   {
+    "type": "SOLID",
+    "visible": true,
+    "opacity": 1,
+    "blendMode": "NORMAL",
+    "color": {
+     "r": 1,
+     "g": 1,
+     "b": 1
+    },
+    "boundVariables": {}
+   }
+  ],
+  "fillGeometry": [
+   {
+    "windingRule": "NONZERO",
+    "data": "M0 0 L640 0 L640 260 L0 260 L0 0 Z"
+   }
+  ],
+  "visible": true,
+  "opacity": 1,
+  "blendMode": "NORMAL",
+  "effects": [],
+  "clipsContent": true,
+  "children": [
+   {
+    "id": "10:3",
+    "name": "opaque",
+    "type": "RECTANGLE",
+    "width": 96,
+    "height": 64,
+    "relativeTransform": [
+     [
+      1,
+      0,
+      10
+     ],
+     [
+      0,
+      1,
+      10
+     ]
+    ],
+    "fills": [
+     {
+      "type": "IMAGE",
+      "visible": true,
+      "opacity": 1,
+      "blendMode": "NORMAL",
+      "scaleMode": "FILL",
+      "scalingFactor": 1,
+      "rotation": 0,
+      "filters": {
+       "exposure": 0,
+       "contrast": 0,
+       "saturation": 0,
+       "temperature": 0,
+       "tint": 0,
+       "highlights": 0,
+       "shadows": 0
+      },
+      "imageTransform": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ]
+      ],
+      "imageHash": "232e6a53b595d8ede358111b1e94de25559380a6"
+     }
+    ],
+    "fillGeometry": [
+     {
+      "windingRule": "NONZERO",
+      "data": "M0 0 L96 0 L96 64 L0 64 L0 0 Z"
+     }
+    ],
+    "visible": true,
+    "opacity": 1,
+    "blendMode": "NORMAL",
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "radius": 0,
+      "boundVariables": {},
+      "color": {
+       "r": 1,
+       "g": 0,
+       "b": 0,
+       "a": 1
+      },
+      "offset": {
+       "x": 10,
+       "y": 12
+      },
+      "spread": 0,
+      "blendMode": "NORMAL",
+      "showShadowBehindNode": false
+     }
+    ],
+    "clipsContent": false,
+    "children": []
+   },
+   {
+    "id": "10:4",
+    "name": "alpha",
+    "type": "RECTANGLE",
+    "width": 80,
+    "height": 80,
+    "relativeTransform": [
+     [
+      1,
+      0,
+      130
+     ],
+     [
+      0,
+      1,
+      10
+     ]
+    ],
+    "fills": [
+     {
+      "type": "IMAGE",
+      "visible": true,
+      "opacity": 1,
+      "blendMode": "NORMAL",
+      "scaleMode": "FILL",
+      "scalingFactor": 1,
+      "rotation": 0,
+      "filters": {
+       "exposure": 0,
+       "contrast": 0,
+       "saturation": 0,
+       "temperature": 0,
+       "tint": 0,
+       "highlights": 0,
+       "shadows": 0
+      },
+      "imageTransform": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ]
+      ],
+      "imageHash": "7dd5b9042f4c8a076e72f941817c7f1d99118f60"
+     }
+    ],
+    "fillGeometry": [
+     {
+      "windingRule": "NONZERO",
+      "data": "M0 0 L80 0 L80 80 L0 80 L0 0 Z"
+     }
+    ],
+    "visible": true,
+    "opacity": 1,
+    "blendMode": "NORMAL",
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "radius": 0,
+      "boundVariables": {},
+      "color": {
+       "r": 1,
+       "g": 0,
+       "b": 0,
+       "a": 1
+      },
+      "offset": {
+       "x": 10,
+       "y": 12
+      },
+      "spread": 0,
+      "blendMode": "NORMAL",
+      "showShadowBehindNode": false
+     }
+    ],
+    "clipsContent": false,
+    "children": []
+   },
+   {
+    "id": "10:5",
+    "name": "alpha behind",
+    "type": "RECTANGLE",
+    "width": 80,
+    "height": 80,
+    "relativeTransform": [
+     [
+      1,
+      0,
+      240
+     ],
+     [
+      0,
+      1,
+      10
+     ]
+    ],
+    "fills": [
+     {
+      "type": "IMAGE",
+      "visible": true,
+      "opacity": 1,
+      "blendMode": "NORMAL",
+      "scaleMode": "FILL",
+      "scalingFactor": 1,
+      "rotation": 0,
+      "filters": {
+       "exposure": 0,
+       "contrast": 0,
+       "saturation": 0,
+       "temperature": 0,
+       "tint": 0,
+       "highlights": 0,
+       "shadows": 0
+      },
+      "imageTransform": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ]
+      ],
+      "imageHash": "7dd5b9042f4c8a076e72f941817c7f1d99118f60"
+     }
+    ],
+    "fillGeometry": [
+     {
+      "windingRule": "NONZERO",
+      "data": "M0 0 L80 0 L80 80 L0 80 L0 0 Z"
+     }
+    ],
+    "visible": true,
+    "opacity": 1,
+    "blendMode": "NORMAL",
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "radius": 0,
+      "boundVariables": {},
+      "color": {
+       "r": 1,
+       "g": 0,
+       "b": 0,
+       "a": 1
+      },
+      "offset": {
+       "x": 10,
+       "y": 12
+      },
+      "spread": 0,
+      "blendMode": "NORMAL",
+      "showShadowBehindNode": true
+     }
+    ],
+    "clipsContent": false,
+    "children": []
+   },
+   {
+    "id": "10:6",
+    "name": "fit",
+    "type": "RECTANGLE",
+    "width": 120,
+    "height": 80,
+    "relativeTransform": [
+     [
+      1,
+      0,
+      350
+     ],
+     [
+      0,
+      1,
+      10
+     ]
+    ],
+    "fills": [
+     {
+      "type": "IMAGE",
+      "visible": true,
+      "opacity": 1,
+      "blendMode": "NORMAL",
+      "scaleMode": "FIT",
+      "scalingFactor": 1,
+      "rotation": 0,
+      "filters": {
+       "exposure": 0,
+       "contrast": 0,
+       "saturation": 0,
+       "temperature": 0,
+       "tint": 0,
+       "highlights": 0,
+       "shadows": 0
+      },
+      "imageTransform": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ]
+      ],
+      "imageHash": "7dd5b9042f4c8a076e72f941817c7f1d99118f60"
+     }
+    ],
+    "fillGeometry": [
+     {
+      "windingRule": "NONZERO",
+      "data": "M0 0 L120 0 L120 80 L0 80 L0 0 Z"
+     }
+    ],
+    "visible": true,
+    "opacity": 1,
+    "blendMode": "NORMAL",
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "radius": 8,
+      "boundVariables": {},
+      "color": {
+       "r": 1,
+       "g": 0,
+       "b": 0,
+       "a": 1
+      },
+      "offset": {
+       "x": 10,
+       "y": 12
+      },
+      "spread": 0,
+      "blendMode": "NORMAL",
+      "showShadowBehindNode": false
+     }
+    ],
+    "clipsContent": false,
+    "children": []
+   },
+   {
+    "id": "10:7",
+    "name": "half opacity",
+    "type": "RECTANGLE",
+    "width": 80,
+    "height": 80,
+    "relativeTransform": [
+     [
+      1,
+      0,
+      500
+     ],
+     [
+      0,
+      1,
+      10
+     ]
+    ],
+    "fills": [
+     {
+      "type": "IMAGE",
+      "visible": true,
+      "opacity": 0.5,
+      "blendMode": "NORMAL",
+      "scaleMode": "FILL",
+      "scalingFactor": 1,
+      "rotation": 0,
+      "filters": {
+       "exposure": 0,
+       "contrast": 0,
+       "saturation": 0,
+       "temperature": 0,
+       "tint": 0,
+       "highlights": 0,
+       "shadows": 0
+      },
+      "imageTransform": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ]
+      ],
+      "imageHash": "7dd5b9042f4c8a076e72f941817c7f1d99118f60"
+     }
+    ],
+    "fillGeometry": [
+     {
+      "windingRule": "NONZERO",
+      "data": "M0 0 L80 0 L80 80 L0 80 L0 0 Z"
+     }
+    ],
+    "visible": true,
+    "opacity": 1,
+    "blendMode": "NORMAL",
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "radius": 0,
+      "boundVariables": {},
+      "color": {
+       "r": 1,
+       "g": 0,
+       "b": 0,
+       "a": 1
+      },
+      "offset": {
+       "x": 10,
+       "y": 12
+      },
+      "spread": 0,
+      "blendMode": "NORMAL",
+      "showShadowBehindNode": false
+     }
+    ],
+    "clipsContent": false,
+    "children": []
+   },
+   {
+    "id": "10:8",
+    "name": "inner alpha",
+    "type": "RECTANGLE",
+    "width": 80,
+    "height": 80,
+    "relativeTransform": [
+     [
+      1,
+      0,
+      10
+     ],
+     [
+      0,
+      1,
+      130
+     ]
+    ],
+    "fills": [
+     {
+      "type": "IMAGE",
+      "visible": true,
+      "opacity": 1,
+      "blendMode": "NORMAL",
+      "scaleMode": "FILL",
+      "scalingFactor": 1,
+      "rotation": 0,
+      "filters": {
+       "exposure": 0,
+       "contrast": 0,
+       "saturation": 0,
+       "temperature": 0,
+       "tint": 0,
+       "highlights": 0,
+       "shadows": 0
+      },
+      "imageTransform": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ]
+      ],
+      "imageHash": "7dd5b9042f4c8a076e72f941817c7f1d99118f60"
+     }
+    ],
+    "fillGeometry": [
+     {
+      "windingRule": "NONZERO",
+      "data": "M0 0 L80 0 L80 80 L0 80 L0 0 Z"
+     }
+    ],
+    "visible": true,
+    "opacity": 1,
+    "blendMode": "NORMAL",
+    "effects": [
+     {
+      "type": "INNER_SHADOW",
+      "visible": true,
+      "radius": 0,
+      "boundVariables": {},
+      "color": {
+       "r": 1,
+       "g": 0,
+       "b": 0,
+       "a": 1
+      },
+      "offset": {
+       "x": 8,
+       "y": 8
+      },
+      "spread": 0,
+      "blendMode": "NORMAL"
+     }
+    ],
+    "clipsContent": false,
+    "children": []
+   },
+   {
+    "id": "10:9",
+    "name": "inner fit",
+    "type": "RECTANGLE",
+    "width": 120,
+    "height": 80,
+    "relativeTransform": [
+     [
+      1,
+      0,
+      120
+     ],
+     [
+      0,
+      1,
+      130
+     ]
+    ],
+    "fills": [
+     {
+      "type": "IMAGE",
+      "visible": true,
+      "opacity": 1,
+      "blendMode": "NORMAL",
+      "scaleMode": "FIT",
+      "scalingFactor": 1,
+      "rotation": 0,
+      "filters": {
+       "exposure": 0,
+       "contrast": 0,
+       "saturation": 0,
+       "temperature": 0,
+       "tint": 0,
+       "highlights": 0,
+       "shadows": 0
+      },
+      "imageTransform": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ]
+      ],
+      "imageHash": "7dd5b9042f4c8a076e72f941817c7f1d99118f60"
+     }
+    ],
+    "fillGeometry": [
+     {
+      "windingRule": "NONZERO",
+      "data": "M0 0 L120 0 L120 80 L0 80 L0 0 Z"
+     }
+    ],
+    "visible": true,
+    "opacity": 1,
+    "blendMode": "NORMAL",
+    "effects": [
+     {
+      "type": "INNER_SHADOW",
+      "visible": true,
+      "radius": 0,
+      "boundVariables": {},
+      "color": {
+       "r": 1,
+       "g": 0,
+       "b": 0,
+       "a": 1
+      },
+      "offset": {
+       "x": 8,
+       "y": 8
+      },
+      "spread": 0,
+      "blendMode": "NORMAL"
+     }
+    ],
+    "clipsContent": false,
+    "children": []
+   },
+   {
+    "id": "10:10",
+    "name": "over solid",
+    "type": "RECTANGLE",
+    "width": 80,
+    "height": 80,
+    "relativeTransform": [
+     [
+      1,
+      0,
+      270
+     ],
+     [
+      0,
+      1,
+      130
+     ]
+    ],
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "opacity": 1,
+      "blendMode": "NORMAL",
+      "color": {
+       "r": 0.800000011920929,
+       "g": 0.8999999761581421,
+       "b": 0.800000011920929
+      },
+      "boundVariables": {}
+     },
+     {
+      "type": "IMAGE",
+      "visible": true,
+      "opacity": 1,
+      "blendMode": "NORMAL",
+      "scaleMode": "FILL",
+      "scalingFactor": 1,
+      "rotation": 0,
+      "filters": {
+       "exposure": 0,
+       "contrast": 0,
+       "saturation": 0,
+       "temperature": 0,
+       "tint": 0,
+       "highlights": 0,
+       "shadows": 0
+      },
+      "imageTransform": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ]
+      ],
+      "imageHash": "7dd5b9042f4c8a076e72f941817c7f1d99118f60"
+     }
+    ],
+    "fillGeometry": [
+     {
+      "windingRule": "NONZERO",
+      "data": "M0 0 L80 0 L80 80 L0 80 L0 0 Z"
+     }
+    ],
+    "visible": true,
+    "opacity": 1,
+    "blendMode": "NORMAL",
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "radius": 0,
+      "boundVariables": {},
+      "color": {
+       "r": 1,
+       "g": 0,
+       "b": 0,
+       "a": 1
+      },
+      "offset": {
+       "x": 10,
+       "y": 12
+      },
+      "spread": 0,
+      "blendMode": "NORMAL",
+      "showShadowBehindNode": false
+     }
+    ],
+    "clipsContent": false,
+    "children": []
+   },
+   {
+    "id": "10:11",
+    "name": "spread",
+    "type": "RECTANGLE",
+    "width": 80,
+    "height": 80,
+    "relativeTransform": [
+     [
+      1,
+      0,
+      380
+     ],
+     [
+      0,
+      1,
+      130
+     ]
+    ],
+    "fills": [
+     {
+      "type": "IMAGE",
+      "visible": true,
+      "opacity": 1,
+      "blendMode": "NORMAL",
+      "scaleMode": "FILL",
+      "scalingFactor": 1,
+      "rotation": 0,
+      "filters": {
+       "exposure": 0,
+       "contrast": 0,
+       "saturation": 0,
+       "temperature": 0,
+       "tint": 0,
+       "highlights": 0,
+       "shadows": 0
+      },
+      "imageTransform": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ]
+      ],
+      "imageHash": "7dd5b9042f4c8a076e72f941817c7f1d99118f60"
+     }
+    ],
+    "fillGeometry": [
+     {
+      "windingRule": "NONZERO",
+      "data": "M0 0 L80 0 L80 80 L0 80 L0 0 Z"
+     }
+    ],
+    "visible": true,
+    "opacity": 1,
+    "blendMode": "NORMAL",
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "radius": 0,
+      "boundVariables": {},
+      "color": {
+       "r": 1,
+       "g": 0,
+       "b": 0,
+       "a": 1
+      },
+      "offset": {
+       "x": 10,
+       "y": 12
+      },
+      "spread": 4,
+      "blendMode": "NORMAL",
+      "showShadowBehindNode": false
+     }
+    ],
+    "clipsContent": false,
+    "children": [],
+    "topLeftRadius": 0,
+    "topRightRadius": 0,
+    "bottomRightRadius": 0,
+    "bottomLeftRadius": 0,
+    "cornerSmoothing": 0,
+    "strokeWeight": 1
+   }
+  ],
+  "images": {
+   "232e6a53b595d8ede358111b1e94de25559380a6": {
+    "data": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABACAIAAABqVuVZAAABfUlEQVR4nO3bMUoDURCH8RkJBLRKuSkEtbDQylIUi1gI5hTiNaw8h7dYO1OE9KlMYZPVZnMCA1ZP1j7+3wgS13y/YquBhI9JIG83niwZVus0l0ii5f1JYNps+24amj9/HIbmJ9dlaP7y9iV/+Onh8CuQmbvL6ZQ2cde21v0G/joCCQQSOpv8/ZKDDRIIJBBIIJBAIIFAAoEEAgkEErw5D3rrW77dOjBsNpi9h+ZHRzuh+UU/djxS1JHjEWeDFD5iAoEEAgkEEggkEEggkEAggUACgQQCCQQSCCQQKOPO6t5F17IdDAKPj5jZfHQVml/e9ELzRT1195RS5vUs8njNxMrWb5BH6vzgDnvrA6VInZzHoP5bIGeDvscGCWyQwAYJbJDABglskMAGCWyQwAYJbJDABq15g5rngxZF4IjktDsLvUA1/gjNhw6nzGy/fA7Nz4fH+cPVa9X6X/O/jUACgQQCCQQSCCQQSCCQQCCBQAKBBAIJBBIIlPN3KNhKn/fAsf9A/nlJAAAAAElFTkSuQmCC",
+    "width": 96,
+    "height": 64,
+    "opaque": true
+   },
+   "7dd5b9042f4c8a076e72f941817c7f1d99118f60": {
+    "data": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAqElEQVR4nO3YsQ3CAAwF0fPBCKmpGINJYD62oqZiB9ggHQro8iR3/pI7S3+el9MBOFZH4iRO4iRO4iRO4iRO4iRO4iRO4iRO4iRO4iRO4iRO4iRO4iRO4iRO4iRO4iRO4ob3+sJye6xuvO7n+ee8xEmcxEmcxEmcxM1y/e0//e28xEmcxEmcxEmcxM3eB8RJnMRJnMRJnMTN3gfESZzESZzESZxbH7C1D+vLQUvRxJSZAAAAAElFTkSuQmCC",
+    "width": 64,
+    "height": 64,
+    "opaque": false
+   }
+  }
+ }
+}

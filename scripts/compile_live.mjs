@@ -5,7 +5,7 @@ import {resolve,dirname} from 'node:path';
 import {compileScene} from '../plugin/src/compiler.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 await mkdir(resolve(root,'artifacts/phase2'),{recursive:true});
-for(const name of ['live/conformance','live/motion','shadows/shapes','shadows/containers','shadows/nesting']) {
+for(const name of ['live/conformance','live/motion','shadows/shapes','shadows/containers','shadows/nesting','images/placement','images/shadows']) {
  const input=JSON.parse(await readFile(resolve(root,`fixtures/${name}.source.json`),'utf8'));
  const doc=compileScene(input.snapshot);
  doc.provenance=input.provenance;

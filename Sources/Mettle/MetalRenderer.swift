@@ -107,9 +107,10 @@ private struct ShadowUniforms {
 }
 private enum Operation {
     case paint(Mesh, Uniforms, [GPUStop])
+    case image(Mesh, Uniforms, MTLTexture)
     case composite(Surface, mask: Surface?, alpha: Float)
     case shadow(Surface, mask: Surface?, ShadowUniforms, MTLScissorRect)
-    var samples: Bool { if case .paint = self { return false }; return true }
+    var samples: Bool { switch self { case .paint, .image: return false; case .composite, .shadow: return true } }
 }
 /// Shader source compiles once per device, not once per renderer. Pipelines are immutable
 /// and thread-safe; the lock lets renderers be created on background threads.
@@ -162,7 +163,7 @@ private final class FrameResources {
     let semaphore = DispatchSemaphore(value: 1)
 }
 
-/// All geometry and compositing are rendered with Metal. No CoreGraphics drawing,
+/// All geometry and compositing are rendered with Metal. CoreGraphics only decodes image files. No
 /// Core Animation playback, browser, Skia, Rive, Lottie, or frame-video intermediary.
 /// Call from ONE thread. SwiftUI integration uses the main thread.
 public final class MetalRenderer {
@@ -186,6 +187,8 @@ public final class MetalRenderer {
     private let compositePipeline: MTLRenderPipelineState
     private let resolvePipeline: MTLRenderPipelineState?
     private let shadowPipeline: MTLRenderPipelineState?
+    private let imagePipeline: MTLRenderPipelineState?
+    private let textures: [String: MTLTexture]
     private var blurs: [Float: MPSImageGaussianBlur] = [:]
     private let slots = [FrameResources(),FrameResources()]
     private var nextSlot = 0
@@ -211,6 +214,8 @@ public final class MetalRenderer {
         self.compositePipeline = try pipeline("fm_fullscreen","fm_composite",samples:samples)
         self.resolvePipeline = rasterScale == 1 ? nil : try pipeline("fm_fullscreen","fm_downsample",samples:1,blend:false)
         self.shadowPipeline = scene.root.hasShadows ? try pipeline("fm_fullscreen","fm_shadow",samples:samples) : nil
+        self.textures = try ImageTexture.load(scene.images ?? [:],device:device,queue:queue)
+        self.imagePipeline = textures.isEmpty ? nil : try pipeline("fm_vertex","fm_image",samples:samples)
         self.curveTolerance = curveTolerance
         (self.root,self.vertexCount) = try Self.prepare(scene,device:device,tolerance:curveTolerance)
     }
@@ -347,6 +352,14 @@ public final class MetalRenderer {
                 e.setFragmentBytes(&u,length:MemoryLayout<Uniforms>.stride,index:0)
                 e.setFragmentBytes(stops,length:stops.count*MemoryLayout<GPUStop>.stride,index:1)
                 e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:mesh.count)
+            case .image(let mesh, var u, let texture):
+                guard let imagePipeline else { continue }
+                e.setRenderPipelineState(imagePipeline)
+                e.setVertexBuffer(mesh.buffer,offset:0,index:0)
+                e.setVertexBytes(&u,length:MemoryLayout<Uniforms>.stride,index:1)
+                e.setFragmentBytes(&u,length:MemoryLayout<Uniforms>.stride,index:0)
+                e.setFragmentTexture(texture,index:0)
+                e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:mesh.count)
             case .composite(let source, let mask, let alpha):
                 e.setRenderPipelineState(compositePipeline)
                 e.setFragmentTexture(source.color,index:0); e.setFragmentTexture(mask?.color ?? source.color,index:1)
@@ -369,15 +382,21 @@ public final class MetalRenderer {
         e.endEncoding(); stats.renderPasses += 1; stats.drawCalls += surface.operations.count
         surface.operations.removeAll(keepingCapacity:true)
     }
-    private func draw(_ mesh: Mesh, paint: Paint, size: Point, world: Affine, into surface: Surface) {
+    private func draw(_ mesh: Mesh, paint: Paint, size: Point, world: Affine, silhouette: Bool = false, into surface: Surface) {
         let m = simd_float4x4(columns:(SIMD4(Float(world.a),Float(world.b),0,0),
                                       SIMD4(Float(world.c),Float(world.d),0,0), SIMD4(0,0,1,0),
                                       SIMD4(Float(world.tx-Double(surface.origin.x)),Float(world.ty-Double(surface.origin.y)),0,1)))
         let p = paint.transform
-        let u = Uniforms(transform:m,viewportAndSize:SIMD4(Float(surface.color.width),Float(surface.color.height),Float(size.x),Float(size.y)),
+        let texture = paint.kind == "image" ? paint.image.flatMap { textures[$0] } : nil
+        var u = Uniforms(transform:m,viewportAndSize:SIMD4(Float(surface.color.width),Float(surface.color.height),Float(size.x),Float(size.y)),
                          color:SIMD4(Float(paint.color.r),Float(paint.color.g),Float(paint.color.b),Float(paint.color.a)),
                          gradientRow0:SIMD4(Float(p.a),Float(p.c),Float(p.tx),0),gradientRow1:SIMD4(Float(p.b),Float(p.d),Float(p.ty),0),
                          paintInfo:SIMD4(paint.kind == "linear" ? 1 : paint.kind == "radial" ? 2 : 0,Float(paint.stops.count),Float(paint.opacity),0))
+        if let texture {
+            u.paintInfo = SIMD4(paint.repeats == true ? 1 : 0,silhouette ? 1 : 0,Float(paint.opacity),0)
+            surface.operations.append(.image(mesh,u,texture))
+            return
+        }
         var stops = paint.stops.map { GPUStop(color:SIMD4(Float($0.color.r),Float($0.color.g),Float($0.color.b),Float($0.color.a)),info:SIMD4(Float($0.position),0,0,0)) }
         if stops.isEmpty { stops = [GPUStop(color:SIMD4(1,1,1,1),info:.zero)] }
         surface.operations.append(.paint(mesh,u,stops))
@@ -436,8 +455,8 @@ public final class MetalRenderer {
         if !node.source.clip.isEmpty { children = node.clip.flatMap { children?.intersection($0.bounds.transformed(world)) } }
         return node.draws.reduce(children) { $1.mesh.bounds.transformed(world*$1.source.transform).union($0) }
     }
-    /// The shape that casts a shadow. Figma treats every visible paint and layer as opaque
-    /// and leaves out shadows cast inside the layer.
+    /// The shape that casts a shadow. Figma treats every visible paint, layer and image pixel as
+    /// opaque and leaves out shadows cast inside the layer.
     private func renderSilhouette(_ node: PreparedNode, parent: Affine, time: Double, target: Surface,
                                   frame: FrameResources, command: MTLCommandBuffer, stats: inout RenderStatistics) throws {
         let state = node.source.evaluate(at:time)
@@ -447,8 +466,8 @@ public final class MetalRenderer {
             for item in node.draws where item.source.role == role {
                 let paint = item.source.paint
                 let alpha = state.colors["\(role):\(item.source.paintIndex)"]?.a
-                    ?? paint.opacity*(paint.kind == "solid" ? paint.color.a : paint.stops.map(\.color.a).max() ?? 0)
-                if alpha > 0 { draw(item.mesh,paint:Paint(),size:item.source.size,world:world*item.source.transform,into:target) }
+                    ?? paint.opacity*(paint.kind == "solid" || paint.kind == "image" ? paint.color.a : paint.stops.map(\.color.a).max() ?? 0)
+                if alpha > 0 { draw(item.mesh,paint:paint.kind == "image" ? paint : Paint(),size:item.source.size,world:world*item.source.transform,silhouette:true,into:target) }
             }
         }
         drawRole("fills")

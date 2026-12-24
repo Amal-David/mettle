@@ -12,7 +12,11 @@ The October Community pass adds replayable source bundles, verified descendant p
 | SVG arc `A` command | Rejected. No silent line-segment replacement. |
 | Solid / linear / radial paint | Native shader; ordinary alpha supported. |
 | Diamond/angular gradients | Error. |
-| Images, videos, patterns, shader fills | Error. |
+| Image fills | PNG and JPEG with Fill, Fit, Crop and Tile, quarter turns, transparency and paint opacity, on any supported fill. Compared with two Figma frames in `fixtures/images`. Up to 1024 images, 28 MB as stored in the export and 64 megapixels in total; full use of that takes about 340 MB of graphics memory. |
+| Image colors | Color profiles are ignored and the rotation stored in phone photos is applied, as Figma does. |
+| Image adjustments, images on strokes or on text that had to be flattened, GIF and other formats | Error. |
+| Shadow on an opaque picture that leaves part of its layer empty | Error, unless a filled frame that clips it is behind it. Transparent PNGs cast from their visible pixels. |
+| Videos, patterns, shader fills | Error. |
 | Normal/pass-through node blend | Ordinary source-over path; advanced backdrop behavior unverified. |
 | Other blend modes | Error. |
 | Frame clipsContent | Native child clipping using source fill geometry. |
