@@ -202,7 +202,7 @@ def prepare(corpus_path):
                 f"{case_id}: source bundle provenance mismatch")
         document_path = artifact(root, case.get("document"), f"{case_id} compiled document")
         document = load_json(document_path)
-        require(document.get("format") == "figma-metal" and document.get("version") in {1, 2}, f"{case_id}: wrong compiled format")
+        require(document.get("format") == "figma-metal" and document.get("version") in {1, 2, 3}, f"{case_id}: wrong compiled format")
         require(document.get("provenance", {}).get("sourceCaptureSHA256") == case["source"]["sha256"],
                 f"{case_id}: compiled source capture SHA256 mismatch")
         scenes = document.get("scenes")

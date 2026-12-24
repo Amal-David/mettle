@@ -238,7 +238,8 @@ function spreadContour(source,spread,inner,report) {
   let radii=[source.topLeftRadius??0,source.topRightRadius??0,source.bottomRightRadius??0,source.bottomLeftRadius??0];
   const fit=Math.min(1,...[[width,0,1],[width,3,2],[height,0,3],[height,1,2]].map(([side,i,j])=>radii[i]+radii[j]>0?side/(radii[i]+radii[j]):1));
   radii=radii.map(radius=>radius>0?Math.max(0,radius*fit+grow):0);
-  const [rx,ry]=ellipse?[[(r-l)/2,(r-l)/2,(r-l)/2,(r-l)/2],[(b-t)/2,(b-t)/2,(b-t)/2,(b-t)/2]]:[radii,radii];
+  if(!ellipse&&[[r-l,0,1],[r-l,3,2],[b-t,0,3],[b-t,1,2]].some(([side,i,j])=>radii[i]+radii[j]>side+1e-6)) return unsupported('This spread shrinks the layer below its corner radius, which has not been compared with Figma.');
+  const [rx,ry]=ellipse?[Array(4).fill((r-l)/2),Array(4).fill((b-t)/2)]:[radii,radii];
   const k=1-.5522847498;
   return [{windingRule:'NONZERO',data:[
     `M${l+rx[0]} ${t}`,`L${r-rx[1]} ${t}`,`C${r-rx[1]*k} ${t} ${r} ${t+ry[1]*k} ${r} ${t+ry[1]}`,

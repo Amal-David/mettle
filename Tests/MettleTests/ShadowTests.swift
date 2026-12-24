@@ -57,6 +57,27 @@ final class ShadowTests: XCTestCase {
             let renderer = try MetalRenderer(scene: scene, rasterScale: scale)
             try renderer.render(to: renderer.makeTarget(width: width, height: height), time: 0, waitUntilCompleted: true)
         }
+        // Whole-pixel size, so the same spot under every card in a column must match,
+        // including across the point where the root pass is split to reuse memory.
+        for samples in [4,1] {
+            let renderer = try MetalRenderer(scene: scene, sampleCount: samples, rasterScale: 2)
+            let frame = try renderer.pixels(width: 1216, height: 2641, time: 0)
+            // 20 silhouettes, the root and the final resolve would be 22.
+            XCTAssertGreaterThan(renderer.lastStatistics.renderPasses, 22)
+            let first = pixel(frame, 8*19, 17*19, width: 1216)
+            XCTAssertGreaterThan(first[3], 10)
+            for row in 1..<5 { XCTAssertEqual(pixel(frame, 8*19, (row*28+17)*19, width: 1216), first, "row \(row)") }
+        }
+    }
+    func testWideCanvasKeepsTheWholeShadowAndImpossibleSizesThrow() throws {
+        let wide = Node(id: "wide", size: Point(1024,8), draws: [
+            Draw(paths: [VectorPath("M0 0L1024 0L1024 8L0 8Z")], paint: Paint(), size: Point(1024,8))
+        ], shadows: [Shadow(kind: "inner", color: RGBA(1,0,0,1), offset: Point(0,0), radius: 2)])
+        let frame = try MetalRenderer(scene: MettleScene(width: 1024, height: 8, root: wide)).pixels(width: 8192, height: 64, time: 0)
+        for x in [10,100] { XCTAssertEqual(pixel(frame,x,32,width: 8192), pixel(frame,8191-x,32,width: 8192), "mirrored at \(x)") }
+        XCTAssertEqual(pixel(frame,8091,32,width: 8192), [255,255,255,255])
+        var card = shadowed(Shadow(color: .white, offset: Point(), radius: 4)); card.transform = .identity
+        XCTAssertThrowsError(try MetalRenderer(scene: MettleScene(width: 1e-18, height: 1e-18, root: card)).pixels(width: 64, height: 64, time: 0))
     }
     func testAHiddenLayerCastsNoShadow() throws {
         var card = shadowed(Shadow(color: RGBA(1,0,0,1), offset: Point(24,0), radius: 0))

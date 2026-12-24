@@ -21,6 +21,12 @@ test('shadow features without a Figma reference block the export',()=>{
     assert.deepEqual(errors(compileScene(shape({...extra,effects:[effect({spread:3})]}))),['SHADOW_SPREAD'],JSON.stringify(extra));
   }
 });
+test('shrinking a pill keeps it a pill, and a lone corner that no longer fits is reported',()=>{
+  const radii=value=>({topLeftRadius:value,topRightRadius:value,bottomRightRadius:value,bottomLeftRadius:value});
+  const pill=compileScene(shape({...radii(999),effects:[effect({spread:-4})]}));
+  assert.deepEqual(errors(pill),[]);assert.ok(pill.scenes[0].root.shadows[0].contour[0].data.startsWith('M10 4 L30 4'));
+  assert.deepEqual(errors(compileScene(shape({topLeftRadius:20,effects:[effect({spread:-6})]}))),['SHADOW_SPREAD']);
+});
 test('spread reads the corner radii it needs from Figma',async()=>{
   const mixed=Symbol(),node=shape({effects:[effect({spread:10})],topLeftRadius:4,strokeWeight:mixed});
   const source=await createCapture({mixed}).captureNode(node,{includeMotion:false});

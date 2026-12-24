@@ -33,6 +33,10 @@ private struct PreparedDraw { let source: Draw; let mesh: Mesh }
 private struct PreparedShadow { let source: Shadow; let contour: Mesh? }
 private struct Bounds {
     var low: Point, high: Point
+    init(low: Point, high: Point) { self.low = low; self.high = high }
+    init(containing points: [Point]) {
+        self = points.dropFirst().reduce(Bounds(low:points[0],high:points[0])) { $0.union(Bounds(low:$1,high:$1)) }
+    }
     func union(_ other: Bounds?) -> Bounds {
         guard let other else { return self }
         return Bounds(low:Point(min(low.x,other.low.x),min(low.y,other.low.y)),high:Point(max(high.x,other.high.x),max(high.y,other.high.y)))
@@ -45,7 +49,7 @@ private struct Bounds {
     func moved(_ by: Point) -> Bounds { Bounds(low:low+by,high:high+by) }
     func transformed(_ t: Affine) -> Bounds {
         let corners = [low,Point(high.x,low.y),high,Point(low.x,high.y)].map(t.apply)
-        return corners.dropFirst().reduce(Bounds(low:corners[0],high:corners[0])) { $0.union(Bounds(low:$1,high:$1)) }
+        return Bounds(containing:corners)
     }
 }
 private final class PreparedNode {
@@ -64,8 +68,7 @@ private final class PreparedNode {
             let data = points.map {SIMD2<Float>(Float($0.x),Float($0.y))}
             guard let buffer = device.makeBuffer(bytes: data, length: data.count*MemoryLayout<SIMD2<Float>>.stride,
                                                  options: .storageModeShared) else { throw SceneError.gpu("Vertex buffer allocation failed") }
-            let first = Bounds(low:points[0],high:points[0])
-            return Mesh(buffer:buffer,count:data.count,bounds:points.reduce(first) { $0.union(Bounds(low:$1,high:$1)) })
+            return Mesh(buffer:buffer,count:data.count,bounds:Bounds(containing:points))
         }
         var draws: [PreparedDraw] = []
         for draw in source.draws { if let mesh = try makeMesh(draw.paths) { draws.append(PreparedDraw(source:draw,mesh:mesh)) } }
@@ -305,8 +308,10 @@ public final class MetalRenderer {
         }
         if let s = free() { return claim(s) }
         let outputBytes = rasterScale == 1 ? 0 : frame.width*frame.height*4
-        if pooledBytes()+bytes+frame.canvasBytes+outputBytes > surfaceBudget { frame.surfaces.removeAll { $0.uses == 0 } }
-        guard pooledBytes()+bytes+frame.canvasBytes+outputBytes <= surfaceBudget else {
+        let sampleBytes = transientSamples ? 0 : frame.shadowSamples.keys.reduce(0) { $0+$1.x*$1.y*4*sampleCount }
+        func neededBytes() -> Int { pooledBytes()+bytes+frame.canvasBytes+outputBytes+sampleBytes }
+        if neededBytes() > surfaceBudget { frame.surfaces.removeAll { $0.uses == 0 } }
+        guard neededBytes() <= surfaceBudget else {
             throw SceneError.gpu("Offscreen surface budget exceeded. Reduce render size or nested isolation/clips/shadows.")
         }
         let s = Surface(color:try makeColorTarget(width:width,height:height,blurTarget:blurTarget),blurTarget:blurTarget)
@@ -480,9 +485,13 @@ public final class MetalRenderer {
         let relevant = surface.bounds.grown(reach+shiftX,reach+shiftY)
         func silhouette(_ area: Bounds, _ record: (Surface, inout RenderStatistics) throws -> Void) throws -> Surface? {
             guard let area = area.grown(reach,reach).intersection(relevant) else { return nil }
+            // Every supported GPU allows 16384. Checked before the conversion below, which traps on huge values.
+            guard area.high.x-area.low.x <= 16_000, area.high.y-area.low.y <= 16_000, abs(area.low.x) <= 1e6, abs(area.low.y) <= 1e6 else {
+                throw SceneError.gpu("A shadow is too large at this render size")
+            }
             let x = Int(floor(area.low.x)), y = Int(floor(area.low.y))
             // Rounded so that a moving or resizing layer keeps reusing the same textures.
-            func length(_ from: Int, _ to: Double) -> Int { min(8192,(Int(ceil(to))-from+63)/64*64) }
+            func length(_ from: Int, _ to: Double) -> Int { (Int(ceil(to))-from+63)/64*64 }
             let result = try acquire(frame,parent:surface,width:length(x,area.high.x),height:length(y,area.high.y),origin:SIMD2(x,y),command:command,stats:&stats)
             try record(result,&stats)
             try finish(result,frame:frame,command:command,stats:&stats)
@@ -579,6 +588,7 @@ public final class MetalRenderer {
         // Drop shadow sizes the previous frame no longer needed.
         frame.surfaces.removeAll { !$0.usedThisFrame && ($0.width,$0.height) != (raster.width,raster.height) }
         frame.shadowSamples = frame.shadowSamples.filter { size, _ in frame.surfaces.contains { ($0.width,$0.height) == (size.x,size.y) } }
+        frame.splitSamples.removeAll { t in !frame.surfaces.contains { ($0.width,$0.height) == (t.width,t.height) } && (t.width,t.height) != (raster.width,raster.height) }
         for surface in frame.surfaces { surface.uses = 0; surface.usedThisFrame = false; surface.savedSamples = nil; surface.operations.removeAll(keepingCapacity:true) }
         let surface = Surface(color:frame.rootColor ?? texture)
         guard let command = queue.makeCommandBuffer() else { throw SceneError.gpu("Command buffer creation failed") }
