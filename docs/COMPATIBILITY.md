@@ -18,7 +18,11 @@ The October Community pass adds replayable source bundles, verified descendant p
 | Frame clipsContent | Native child clipping using source fill geometry. |
 | Sibling masks | Error. |
 | Opacity | Native group isolation, including overlapping children. |
-| Effects, blur, shadows, glass | Error; not recreated approximately. |
+| Drop and inner shadows | Supported: offset, blur, color, stacking, “show behind transparent areas”. Compared with three Figma frames in `fixtures/shadows`. |
+| Shadow spread | Filled rectangles, full ellipses and frames that clip content. Error on other shapes, with corner smoothing, or with an inner shadow and a center/outside stroke. |
+| Shadow blend modes, animated shadows | Error. |
+| Shadow on a scaling layer | Exported with a warning; blur and distance stay fixed, which is unverified against Figma playback. |
+| Layer/background blur, glass, noise, texture | Error; not recreated approximately. |
 | Strokes | Temporary-copy outline adapter; rotated outside-stroke geometry and negative local origin verified in live Figma. Other stroke cases need fixtures. |
 | Text | Direct uniform glyph paths when available; temporary-copy fallback. Ag8 counters/curves verified live. Missing fonts and mixed colors rejected; no font files included. |
 | Independent regional paints | Error where detected. |

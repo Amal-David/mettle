@@ -83,6 +83,11 @@ async function visit(node,depth,options) {
     animationStyles:options.includeMotion===false?[]:read(node,'animationStyles',[]),
     timelines:options.includeMotion===false?[]:read(node,'timelines',[]),reactions:read(node,'reactions',[]),
     children:[],captureDiagnostics};
+  if(Array.isArray(out.effects)&&out.effects.some(effect=>effect.spread)) {
+    for(const key of ['topLeftRadius','topRightRadius','bottomRightRadius','bottomLeftRadius','cornerSmoothing','strokeWeight','arcData']) {
+      if(key in node&&node[key]!==figma.mixed) out[key]=read(node,key,null);
+    }
+  }
   if(depth===0) for(const property of ['absoluteTransform','absoluteRenderBounds','absoluteBoundingBox']) {
     if(property in node) out[property]=read(node,property,null);
   }

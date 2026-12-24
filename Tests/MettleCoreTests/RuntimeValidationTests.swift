@@ -54,4 +54,13 @@ final class RuntimeValidationTests: XCTestCase {
             ])))
         }
     }
+    func testShadowsNeedAVersionOlderPlayersRefuse() throws {
+        var document = SceneDocument(scenes: [MettleScene(width: 10, height: 10, root: Node(id: "a",
+            shadows: [Shadow(color: .white, offset: Point(), radius: 4)]))])
+        XCTAssertNoThrow(try document.validate())
+        document.version = 2
+        XCTAssertThrowsError(try document.validate())
+        document.version = 3; document.scenes[0].root.shadows![0].radius = -1
+        XCTAssertThrowsError(try document.validate())
+    }
 }

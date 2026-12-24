@@ -122,6 +122,7 @@ public struct NodeState: Sendable {
     public var colors: [String: RGBA]
 }
 public extension Node {
+    var hasShadows: Bool { !(shadows ?? []).isEmpty || children.contains(where: \.hasShadows) }
     var hasMotion: Bool { !bindings.isEmpty || children.contains(where: \.hasMotion) }
     func evaluate(at time: Double) -> NodeState {
         var matrix = transform

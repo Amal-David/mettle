@@ -70,6 +70,54 @@ function drawings(geometry,paints,size,transform,role,report,node) {
   }
   return out;
 }
+/** Figma spreads the outer contour, strokes included. Sharp corners stay sharp. */
+function spreadContour(source,spread,inner,report) {
+  const unsupported=message=>{report('error','SHADOW_SPREAD',source,message);return null;};
+  const visible=list=>Array.isArray(list)&&list.some(p=>p.visible!==false&&(p.opacity??1)>0);
+  const frame=['FRAME','COMPONENT','INSTANCE'].includes(source.type);
+  const arc=source.arcData;
+  const ellipse=source.type==='ELLIPSE'&&arc&&!arc.innerRadius&&Math.abs(Math.abs(arc.endingAngle-arc.startingAngle)-2*Math.PI)<1e-4;
+  if(!ellipse&&source.type!=='RECTANGLE'&&!(frame&&source.clipsContent)) return unsupported('Shadow spread is supported on rectangles, full ellipses and frames that clip their content.');
+  if(!visible(source.fills)) return unsupported('Shadow spread needs a visible fill on the layer.');
+  if(source.cornerSmoothing) return unsupported('Shadow spread with corner smoothing is not implemented.');
+  let stroke=0;
+  if(visible(source.strokes)&&source.strokeAlign!=='INSIDE') {
+    if(inner||!finite(source.strokeWeight)) return unsupported('Inner shadow spread needs an inside stroke, and drop shadow spread needs one stroke weight.');
+    stroke=source.strokeAlign==='OUTSIDE'?source.strokeWeight:source.strokeWeight/2;
+  }
+  const {width,height}=source,grow=stroke+(inner?-spread:spread);
+  const l=-grow,t=-grow,r=width+grow,b=height+grow;
+  if(r<=l||b<=t) return [];
+  let radii=[source.topLeftRadius??0,source.topRightRadius??0,source.bottomRightRadius??0,source.bottomLeftRadius??0];
+  const fit=Math.min(1,...[[width,0,1],[width,3,2],[height,0,3],[height,1,2]].map(([side,i,j])=>radii[i]+radii[j]>0?side/(radii[i]+radii[j]):1));
+  radii=radii.map(radius=>radius>0?Math.max(0,radius*fit+grow):0);
+  const [rx,ry]=ellipse?[[(r-l)/2,(r-l)/2,(r-l)/2,(r-l)/2],[(b-t)/2,(b-t)/2,(b-t)/2,(b-t)/2]]:[radii,radii];
+  const k=1-.5522847498;
+  return [{windingRule:'NONZERO',data:[
+    `M${l+rx[0]} ${t}`,`L${r-rx[1]} ${t}`,`C${r-rx[1]*k} ${t} ${r} ${t+ry[1]*k} ${r} ${t+ry[1]}`,
+    `L${r} ${b-ry[2]}`,`C${r} ${b-ry[2]*k} ${r-rx[2]*k} ${b} ${r-rx[2]} ${b}`,
+    `L${l+rx[3]} ${b}`,`C${l+rx[3]*k} ${b} ${l} ${b-ry[3]*k} ${l} ${b-ry[3]}`,
+    `L${l} ${t+ry[0]}`,`C${l} ${t+ry[0]*k} ${l+rx[0]*k} ${t} ${l+rx[0]} ${t}`,'Z'].join(' ')}];
+}
+function shadows(source,report) {
+  const result=[];
+  for(const effect of (source.effects??[]).filter(e=>e.visible!==false)) {
+    const inner=effect.type==='INNER_SHADOW';
+    if(!inner&&effect.type!=='DROP_SHADOW') {report('error','EFFECTS',source,`${effect.type} needs a native render pass; the effect was not approximated.`);continue;}
+    if((effect.blendMode??'NORMAL')!=='NORMAL') {report('error','SHADOW_BLEND',source,`Shadow blend ${effect.blendMode} is unsupported.`);continue;}
+    const {color,offset,radius}=effect;
+    if(!['r','g','b','a'].every(k=>finite(color?.[k]))||!finite(offset?.x)||!finite(offset?.y)||!finite(radius)||radius<0) {report('error','EFFECTS',source,'The shadow has missing or invalid values.');continue;}
+    const shadow={kind:inner?'inner':'drop',color:rgba(color.r,color.g,color.b,color.a),offset:point(offset.x,offset.y),radius};
+    if(!inner&&effect.showShadowBehindNode===false) shadow.hiddenBehindLayer=true;
+    if(effect.spread) {
+      const contour=spreadContour(source,effect.spread,inner,report);
+      if(!contour) continue;
+      shadow.contour=contour;
+    }
+    result.push(shadow);
+  }
+  return result;
+}
 function motionBindings(source,report,options) {
   styleCoverage(source,report);
   manualCoverage(source,report);
@@ -146,18 +194,17 @@ export function compileScene(snapshot,options={}) {
   const diagnostics=[];
   const sourceMotion={};
   const report=(severity,code,node,message)=>diagnostics.push({severity,code,nodeID:node.id??'',message});
-  let duration=0,count=0;
+  let duration=0,count=0,hasShadows=false;
   const timelineIDs=new Set();
   const viewport=options.viewport;
   if(viewport!==undefined && (!viewport || Array.isArray(viewport) || !['x','y','width','height'].every(key=>finite(viewport[key])) ||
     viewport.width<=0||viewport.height<=0||viewport.width>16384||viewport.height>16384)) {
     throw new Error('Viewport requires finite local x/y and positive width/height at most 16384');
   }
-  function visit(source,root=false,depth=0,groupInverse=null) {
+  function visit(source,root=false,depth=0,groupInverse=null,scaled=false) {
     if(++count>5000||depth>64) throw new Error('Export node/depth budget exceeded');
     if(!finite(source.width)||!finite(source.height)||source.width<0||source.height<0) throw new Error(`Invalid dimensions for ${source.id}`);
     for(const issue of source.captureDiagnostics??[]) report(issue.severity??'error',issue.code,source,issue.message);
-    if(source.effects?.some(e=>e.visible!==false)) report('error','EFFECTS',source,'Blur, shadow, shader, and other effects need native render passes; no effect was silently approximated.');
     const spatial=source.transform3d;
     if((spatial&&spatial.type!=='NONE'&&spatial.visible!==false)||source.scene3d?.preserve3d) report('error','TRANSFORM_3D',source,'3D transforms are not implemented; the layer was not flattened.');
     if(source.type==='TRANSFORM_GROUP') report('error','TRANSFORM_GROUP',source,'Repeat and other transform modifiers are not implemented; only the original layers would be drawn.');
@@ -196,6 +243,12 @@ export function compileScene(snapshot,options={}) {
       for(const binding of Object.values(source.animations??{})) if(finite(binding?.timelineDuration)) duration=Math.max(duration,binding.timelineDuration);
       for(const timeline of source.timelines??[]) { if(finite(timeline.duration)) duration=Math.max(duration,timeline.duration);if(timeline.id) timelineIDs.add(timeline.id); }
     }
+    const cast=shadows(source,report);
+    scaled=scaled||output.bindings.some(b=>b.field==='scaleX'||b.field==='scaleY');
+    if(cast.length) {
+      output.shadows=cast;hasShadows=true;
+      if(scaled) report('warning','SHADOW_SCALE_MOTION',source,'This shadow keeps its blur and distance while the layer scales. That has not been verified against Figma playback.');
+    }
     if(Object.keys(source.animations??{}).length||Object.keys(source.manualKeyframeTracks??{}).length||source.animationStyles?.length||source.timelines?.length||source.reactions?.length) {
       sourceMotion[source.id]={...(source.rawMotion??{animations:source.animations??null,manualKeyframeTracks:source.manualKeyframeTracks??null,animationStyles:source.animationStyles??[]}),
         timelines:source.timelines??[],variableResolutions:source.motionVariableResolutions??[],...(source.reactions?.length?{reactions:json(source.reactions)}:{})};
@@ -213,13 +266,14 @@ export function compileScene(snapshot,options={}) {
       try {childInverse=inverse(ownTransform);}
       catch {report('error','GROUP_TRANSFORM',source,'This group is collapsed to zero width or height, so its layers cannot be placed.');children=[];}
     }
-    output.children=children.map(c=>visit(c,false,depth+1,childInverse));
+    output.children=children.map(c=>visit(c,false,depth+1,childInverse,scaled));
     return output;
   }
   const root=visit(snapshot,true);
   if(timelineIDs.size>1) report('error','MULTIPLE_TIMELINES',snapshot,'Independent/nested timelines need explicit coordination; this player exports a single timeline.');
   const scene={name:snapshot.name??'Figma scene',width:viewport?.width??snapshot.width,height:viewport?.height??snapshot.height,duration,loop:options.loop??'once',root};
-  return {format:'figma-metal',version:2,scenes:[scene],diagnostics,sourceMotion,motionSupport:{...MOTION_SUPPORT},exporter:{name:'Mettle',version:'0.3.0',source:'Figma Plugin API'}};
+  // Version 2 players ignore unknown keys and would drop the shadows without a word.
+  return {format:'figma-metal',version:hasShadows?3:2,scenes:[scene],diagnostics,sourceMotion,motionSupport:{...MOTION_SUPPORT},exporter:{name:'Mettle',version:'0.3.0',source:'Figma Plugin API'}};
 }
 
 /** Strict, bounded Smart-Animate-style A→B compiler: stable geometry, translation,
@@ -229,7 +283,7 @@ export function compileScene(snapshot,options={}) {
  */
 export function compileTransition(a,b,options={}) {
   const first=compileScene(a,{...options,includeMotion:false,includePrototypeWarnings:false}),second=compileScene(b,{...options,includeMotion:false,includePrototypeWarnings:false});
-  first.diagnostics.push(...second.diagnostics);
+  first.diagnostics.push(...second.diagnostics);first.version=Math.max(first.version,second.version);
   const report=(code,id,message)=>first.diagnostics.push({severity:'error',code,nodeID:id,message});
   const duration=options.duration??.6;
   const delay=options.delay??0;
@@ -256,6 +310,7 @@ export function compileTransition(a,b,options={}) {
   }
   function compare(x,y) {
     if(!equal(x.size,y.size)||!equal(x.clip,y.clip)) report('TRANSITION_GEOMETRY',x.id,'Animated size/clip geometry is not implemented.');
+    if(!equal(x.shadows,y.shadows)) report('TRANSITION_SHADOW',x.id,'Animated shadows are not implemented.');
     if(['a','b','c','d'].some(k=>Math.abs(x.transform[k]-y.transform[k])>1e-7)) report('TRANSITION_LINEAR_TRANSFORM',x.id,'A→B rotation, skew, or scale changes are not implemented.');
     track(x,'translationX',[x.transform.tx],[y.transform.tx]);track(x,'translationY',[x.transform.ty],[y.transform.ty]);
     track(x,'opacity',[x.opacity],[y.opacity]);

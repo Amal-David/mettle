@@ -44,6 +44,23 @@ public struct Draw: Codable, Equatable, Sendable {
         self.paintIndex = paintIndex; self.role = role
     }
 }
+public struct Shadow: Codable, Equatable, Sendable {
+    /// "drop" or "inner".
+    public var kind: String
+    public var color: RGBA
+    /// Measured along the canvas axes, whatever the layer's rotation.
+    public var offset: Point
+    public var radius: Double
+    /// Drop shadows only: keep the shadow from showing through a translucent layer.
+    public var hiddenBehindLayer: Bool?
+    /// Outline after spread, in the layer's coordinates. Nil casts the layer's own shape.
+    public var contour: [VectorPath]?
+    public init(kind: String = "drop", color: RGBA, offset: Point, radius: Double,
+                hiddenBehindLayer: Bool? = nil, contour: [VectorPath]? = nil) {
+        self.kind = kind; self.color = color; self.offset = offset; self.radius = radius
+        self.hiddenBehindLayer = hiddenBehindLayer; self.contour = contour
+    }
+}
 public struct Node: Codable, Sendable {
     public var id: String
     public var name: String
@@ -55,11 +72,14 @@ public struct Node: Codable, Sendable {
     public var clip: [VectorPath]
     public var bindings: [MettleBinding]
     public var children: [Node]
+    /// Painted in order, so later shadows cover earlier ones. Requires format version 3.
+    public var shadows: [Shadow]?
     public init(id: String, name: String = "", transform: Affine = .identity,
                 size: Point = Point(100,100), opacity: Double = 1, origin: Point = Point(),
-                draws: [Draw] = [], clip: [VectorPath] = [], bindings: [MettleBinding] = [], children: [Node] = []) {
+                draws: [Draw] = [], clip: [VectorPath] = [], bindings: [MettleBinding] = [], children: [Node] = [],
+                shadows: [Shadow]? = nil) {
         self.id = id; self.name = name; self.transform = transform; self.size = size; self.opacity = opacity
-        self.origin = origin; self.draws = draws; self.clip = clip; self.bindings = bindings; self.children = children
+        self.origin = origin; self.draws = draws; self.clip = clip; self.bindings = bindings; self.children = children; self.shadows = shadows
     }
 }
 public struct MettleScene: Codable, Sendable {
@@ -92,7 +112,7 @@ public struct SceneDocument: Codable, Sendable {
     public var scenes: [MettleScene]
     public var diagnostics: [Diagnostic]
     public init(scenes: [MettleScene], diagnostics: [Diagnostic] = []) {
-        self.format = "figma-metal"; self.version = 2; self.scenes = scenes; self.diagnostics = diagnostics
+        self.format = "figma-metal"; self.version = scenes.contains { $0.root.hasShadows } ? 3 : 2; self.scenes = scenes; self.diagnostics = diagnostics
     }
     public static func load(url: URL, allowPartial: Bool = false) throws -> SceneDocument {
         let values = try url.resourceValues(forKeys: [.fileSizeKey])
@@ -118,7 +138,7 @@ public struct SceneDocument: Codable, Sendable {
         return document
     }
     public func validate(allowPartial: Bool = false) throws {
-        guard format == "figma-metal", [1, 2].contains(version) else { throw SceneError.unsupported("Document format/version") }
+        guard format == "figma-metal", (1...3).contains(version) else { throw SceneError.unsupported("Document format/version") }
         guard !scenes.isEmpty, scenes.count <= 64 else { throw SceneError.invalid("Expected 1...64 scenes") }
         if !allowPartial, let issue = diagnostics.first(where: {$0.severity == "error"}) {
             throw SceneError.unsupported("\(issue.code) at \(issue.nodeID): \(issue.message)")
@@ -145,6 +165,19 @@ public struct SceneDocument: Codable, Sendable {
             throw SceneError.invalid("Node properties at \(node.id)")
         }
         for path in node.clip { try validatePath(path) }
+        if let shadows = node.shadows {
+            guard version >= 3 else { throw SceneError.invalid("Shadows require scene format version 3") }
+            guard shadows.count <= 64 else { throw SceneError.invalid("At most 64 shadows at \(node.id)") }
+            for shadow in shadows {
+                guard ["drop", "inner"].contains(shadow.kind), shadow.offset.x.isFinite, shadow.offset.y.isFinite,
+                      abs(shadow.offset.x) <= 16384, abs(shadow.offset.y) <= 16384,
+                      shadow.radius.isFinite, (0...4096).contains(shadow.radius) else {
+                    throw SceneError.invalid("Shadow at \(node.id)")
+                }
+                try validateColor(shadow.color)
+                for path in shadow.contour ?? [] { try validatePath(path) }
+            }
+        }
         for draw in node.draws {
             guard draw.transform.isFinite, draw.size.x.isFinite, draw.size.y.isFinite,
                   draw.size.x >= 0, draw.size.y >= 0,

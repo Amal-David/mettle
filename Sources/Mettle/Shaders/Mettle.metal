@@ -63,6 +63,21 @@ fragment float4 fm_composite(VertexOut in [[stage_in]],
     return source.read(p) * (coverage * options.x);
 }
 
+struct Shadow { float4 color; float4 offsets; float4 mode; };
+fragment float4 fm_shadow(VertexOut in [[stage_in]],
+                         texture2d<float> silhouette [[texture(0)]],
+                         texture2d<float> layer [[texture(1)]],
+                         constant Shadow &shadow [[buffer(0)]]) {
+    // Nothing was cast outside a silhouette's own texture.
+    constexpr sampler pixels(coord::pixel, address::clamp_to_zero, filter::linear);
+    float cast = silhouette.sample(pixels, in.position.xy + shadow.offsets.xy).a;
+    float covered = layer.sample(pixels, in.position.xy + shadow.offsets.zw).a;
+    if (shadow.mode.x > 1.5) cast = (1 - cast) * covered;
+    else if (shadow.mode.x > 0.5) cast *= 1 - covered;
+    float alpha = cast * shadow.color.a;
+    return float4(shadow.color.rgb * alpha, alpha);
+}
+
 // Average the completed premultiplied render graph. No reference pixels or
 // image-library resampling participate in native output.
 fragment float4 fm_downsample(VertexOut in [[stage_in]],

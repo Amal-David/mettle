@@ -1,0 +1,69 @@
+#if os(macOS)
+import ImageIO
+import Metal
+import XCTest
+@testable import Mettle
+
+final class ShadowTests: XCTestCase {
+    private func shadowed(_ shadow: Shadow, paint: Paint = Paint(color: RGBA(0,0,1))) -> Node {
+        Node(id: "card", transform: .translation(16,16), size: Point(16,16), draws: [
+            Draw(paths: [VectorPath("M0 0L16 0L16 16L0 16Z")], paint: paint, size: Point(16,16))
+        ], shadows: [shadow])
+    }
+    private func pixel(_ data: Data, _ x: Int, _ y: Int, width: Int = 64) -> [UInt8] { Array(data[(y*width+x)*4..<(y*width+x)*4+4]) }
+
+    /// Covers casting, stacking, spread, blur strength and canvas edges against Figma's own renders.
+    func testShadowsMatchFigmaReferences() throws {
+        let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../fixtures/shadows")
+        for (name, limit) in [("shapes",0.3),("containers",0.2),("nesting",0.6)] {
+            let scene = try SceneDocument.load(url: folder.appendingPathComponent("\(name).figmetal.json")).scenes[0]
+            let file = folder.appendingPathComponent("\(name).reference.png") as CFURL
+            let image = try XCTUnwrap(CGImageSourceCreateWithURL(file,nil).flatMap { CGImageSourceCreateImageAtIndex($0,0,nil) })
+            let source = try XCTUnwrap(image.dataProvider?.data as Data?), step = image.bitsPerPixel/8
+            let native = try MetalRenderer(scene: scene).pixels(width: image.width, height: image.height, time: 0)
+            var total = 0, far = 0
+            // Raw buffers: Data subscripts take half a minute here in a debug build.
+            source.withUnsafeBytes { source in native.withUnsafeBytes { native in
+                for y in 0..<image.height { for x in 0..<image.width {
+                    let a = y*image.bytesPerRow+x*step, b = (y*image.width+x)*4
+                    let red = abs(Int(source[a])-Int(native[b+2])), green = abs(Int(source[a+1])-Int(native[b+1]))
+                    let blue = abs(Int(source[a+2])-Int(native[b]))
+                    total += red+green+blue; if max(red,green,blue) > 40 { far += 1 }
+                } }
+            } }
+            let pixels = Double(image.width*image.height)
+            XCTAssertLessThan(Double(total)/3/pixels, limit, "\(name) mean error, 8-bit levels")
+            XCTAssertLessThan(Double(far)/pixels, 0.001, "\(name) share of clearly wrong pixels")
+        }
+    }
+    func testRepeatedFramesReuseShadowTexturesWhileTheLayerMoves() throws {
+        var card = shadowed(Shadow(color: RGBA(0,0,0,1), offset: Point(0,2), radius: 6))
+        card.bindings = [MettleBinding("translationX", base: [0], tracks: [Track([Keyframe(0,[0]),Keyframe(1,[16])])])]
+        let renderer = try MetalRenderer(scene: MettleScene(width: 64, height: 64, duration: 1, root: card))
+        let target = try renderer.makeTarget(width: 512, height: 512)
+        for frame in 0..<4 { try renderer.render(to: target, time: Double(frame)/10, waitUntilCompleted: true) }
+        for frame in 4..<10 {
+            try renderer.render(to: target, time: Double(frame)/10, waitUntilCompleted: true)
+            XCTAssertEqual(renderer.lastStatistics.surfaceAllocations, 0)
+        }
+    }
+    func testManyShadowsRenderAtFullScreenSizes() throws {
+        let cards = (0..<20).map { i -> Node in
+            var card = shadowed(Shadow(color: RGBA(0,0,0,0.3), offset: Point(0,1), radius: 4, hiddenBehindLayer: true))
+            card.id = "card\(i)"; card.transform = .translation(Double(i%4)*16,Double(i/4)*28); return card
+        }
+        let scene = MettleScene(width: 64, height: 139, root: Node(id: "root", children: cards))
+        for (width, height, scale) in [(1206,2622,2),(3840,2160,1)] {
+            let renderer = try MetalRenderer(scene: scene, rasterScale: scale)
+            try renderer.render(to: renderer.makeTarget(width: width, height: height), time: 0, waitUntilCompleted: true)
+        }
+    }
+    func testAHiddenLayerCastsNoShadow() throws {
+        var card = shadowed(Shadow(color: RGBA(1,0,0,1), offset: Point(24,0), radius: 0))
+        let scene = { MettleScene(width: 64, height: 64, root: card) }
+        XCTAssertEqual(pixel(try MetalRenderer(scene: scene()).pixels(width: 64, height: 64, time: 0),48,24), [0,0,255,255])
+        card.opacity = 0
+        XCTAssertEqual(pixel(try MetalRenderer(scene: scene()).pixels(width: 64, height: 64, time: 0),48,24), [0,0,0,0])
+    }
+}
+#endif
