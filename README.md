@@ -90,7 +90,7 @@ cd mettle
 swift run -c release mettle preview
 ```
 
-Use **Open animation…** or drag in your `.figmetal.json`. After editing in Figma and saving over the export, use **Reload Export** (⇧⌘R) to keep the current playhead position. The player has playback, restart, speed/repeat, zoom/background and PNG export controls. `demo` remains an alias. To inspect the deliberately simple live-Figma regression fixture:
+Use **Open animation…** or drag in your `.figmetal.json`. After editing in Figma, save over the export: the preview reloads it and keeps the playhead position. **Reload Export** (⇧⌘R) does the same on demand. The player has playback, restart, speed/repeat, zoom/background and PNG export controls. `demo` remains an alias. To inspect the deliberately simple live-Figma regression fixture:
 
 ```bash
 swift run -c release mettle preview fixtures/live/motion.figmetal.json

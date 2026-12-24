@@ -123,9 +123,11 @@ public final class MetalRenderer {
     /// Internal raster dimensions relative to the output (1 or 2).
     /// Scale 2 resolves the larger premultiplied Metal image into the same output size.
     public let rasterScale: Int
-    public let vertexCount: Int
+    public private(set) var vertexCount: Int
     public private(set) var lastStatistics = RenderStatistics()
-    private let root: PreparedNode
+    private var root: PreparedNode
+    private let curveTolerance: Double
+    private var refinement = 0
     private let queue: MTLCommandQueue
     private let paintPipeline: MTLRenderPipelineState
     private let compositePipeline: MTLRenderPipelineState
@@ -153,10 +155,23 @@ public final class MetalRenderer {
         self.compositePipeline = try pipeline("fm_fullscreen","fm_composite",samples:samples)
         self.resolvePipeline = rasterScale == 1 ? nil : try pipeline("fm_fullscreen","fm_downsample",samples:1,blend:false)
         var vertices = 0
+        self.curveTolerance = curveTolerance
         self.root = try PreparedNode(scene.root,device:device,vertices:&vertices,tolerance:curveTolerance)
         self.vertexCount = vertices
     }
 
+    /// Curves are flattened in scene units, so an enlarged scene would show straight segments.
+    /// Halve the tolerance until the error is within a quarter of an internal pixel. Never coarsens.
+    private func refineCurves(forScale scale: Double) {
+        let needed = min(6, max(0, Int(ceil(log2(curveTolerance*scale/0.25)))))
+        guard needed > refinement else { return }
+        refinement = needed
+        // A path too complex to refine keeps its current, valid mesh.
+        var vertices = 0
+        if let finer = try? PreparedNode(scene.root,device:device,vertices:&vertices,tolerance:curveTolerance/pow(2,Double(needed))) {
+            root = finer; vertexCount = vertices
+        }
+    }
     public func makeTarget(width: Int, height: Int) throws -> MTLTexture {
         _ = try rasterSize(width:width,height:height)
         return try makeColorTarget(width:width,height:height)
@@ -329,6 +344,8 @@ public final class MetalRenderer {
         let rootBytes = raster.width*raster.height*4*(sampleCount == 1 || transientSamples ? 1 : sampleCount+1)
         let outputBytes = rasterScale == 1 ? 0 : texture.width*texture.height*4
         guard rootBytes+outputBytes <= surfaceBudget else { throw SceneError.gpu("Offscreen surface budget exceeded") }
+        let scale = min(Double(raster.width)/scene.width,Double(raster.height)/scene.height)
+        refineCurves(forScale:scale)
         let frame = slots[nextSlot]
         frame.semaphore.wait()
         var submitted = false
@@ -346,7 +363,6 @@ public final class MetalRenderer {
         guard let command = queue.makeCommandBuffer() else { throw SceneError.gpu("Command buffer creation failed") }
         command.label = "Mettle frame \(time)"
         var stats = RenderStatistics(); stats.vertices = vertexCount
-        let scale = min(Double(raster.width)/scene.width,Double(raster.height)/scene.height)
         let base = Affine.translation((Double(raster.width)-scene.width*scale)/2,(Double(raster.height)-scene.height*scale)/2) * .scale(scale,scale)
         try renderNode(root,parent:base,time:scene.localTime(time),target:surface,frame:frame,command:command,stats:&stats)
         // One pass that always clears, even for an empty or fully transparent scene.

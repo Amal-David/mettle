@@ -174,6 +174,7 @@ const FIXES={
   EXPLICIT_TRANSFORM_ORIGIN:'Compare the rotation or scaling with Figma. If it pivots from the wrong point, change the origin under the advanced options.',
   EXPLICIT_TRANSITION_TIMING:'Connect the two states with a Smart Animate interaction, or confirm that the duration in this panel is right.',
   GRADIENT_STOPS:'Use between 2 and 64 gradient stops.',
+  GROUP_MOTION_AXES:'Compare the direction of movement with Figma, or ungroup the layer.',
   GROUP_TRANSFORM:'Give the group a visible width and height, or ungroup it.',
   INSTANCE_COMPONENT_UNAVAILABLE:'Choose the start state in this panel instead of following the source interaction.',
   MANUAL_TRACK_FALLBACK:'Play the animation once in Figma, then inspect it again. Compare the timing if this stays.',

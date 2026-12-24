@@ -36,6 +36,16 @@ final class PreviewSessionTests: XCTestCase {
         XCTAssertEqual(Array(bytes)[(8*48+24)*4+2], 255)
         XCTAssertEqual(Array(bytes)[(8*48+8)*4+3], 0)
     }
+    func testSavingOverTheExportReloadsAtTheSamePosition() throws {
+        let s = PreviewSession(examples: []), url = try fixture([scene()])
+        try s.loadSynchronously(url: url, initialTime: 1.5); s.setSpeed(2); s.zoom = "200%"
+        s.checkForChanges(); s.checkForChanges(); XCTAssertFalse(s.isLoading, "An unchanged file must not reload")
+        try JSONEncoder().encode(SceneDocument(scenes: [scene("Edited in Figma")])).write(to: url, options: .atomic)
+        s.checkForChanges(); XCTAssertFalse(s.isLoading, "One reading may be a half-written file")
+        waitForLoad(s) { s.checkForChanges() }
+        XCTAssertEqual(s.scene?.name, "Edited in Figma"); XCTAssertEqual(s.playback.position, 1.5)
+        XCTAssertEqual(s.playback.speed, 2); XCTAssertEqual(s.zoom, "200%")
+    }
     func testBadFileLeavesExistingDocumentIntact() throws {
         let s = PreviewSession(examples: []); try s.loadSynchronously(url: fixture([scene()]))
         let previous = s.renderer

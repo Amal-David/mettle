@@ -67,3 +67,11 @@ test('re-inspecting exports the original frame even while a problem layer is sel
   await figma.ui.onmessage({type:'export',mode:'static',nodeIDs:['root']});
   assert.match(messages.find(message=>message.type==='failure').message,/no longer/);
 });
+
+test('movement inside a rotated group warns, but not inside an upright one',()=>{
+  const move={TRANSLATION_X:{baseValue:{type:'FLOAT',value:0},timelineDuration:1,tracks:[{id:'t',keyframeOperation:'SET',
+    keyframes:[0,1].map(time=>({timelinePosition:time,easing:{type:'LINEAR'},value:{type:'FLOAT',value:time*9}}))}]}};
+  const inside=relativeTransform=>shape('frame',{type:'FRAME',children:[shape('group',{type:'GROUP',relativeTransform,fills:[],children:[shape('moving',{animations:move})]})]});
+  assert.ok(codes(inside([[0,-1,50],[1,0,0]]),'warning').includes('GROUP_MOTION_AXES'));
+  assert.ok(!codes(inside([[1,0,50],[0,1,0]]),'warning').includes('GROUP_MOTION_AXES'));
+});

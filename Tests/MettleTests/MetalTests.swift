@@ -158,6 +158,18 @@ final class MetalTests: XCTestCase {
         let bytes=Array(try renderer.pixels(width:1206,height:2622,time:0)), row=300*1206*4
         XCTAssertEqual(Array(bytes[row+300*4..<row+301*4]),[0,128,0,128]);XCTAssertEqual(Array(bytes[row+900*4..<row+901*4]),[0,0,128,128])
     }
+    func testEnlargedCurvesStaySmoothWithoutChangingNormalSizes() throws {
+        let circle="M24 12C24 18.627 18.627 24 12 24C5.373 24 0 18.627 0 12C0 5.373 5.373 0 12 0C18.627 0 24 5.373 24 12Z"
+        let scene=Scene(width:24,height:24,root:Node(id:"icon",draws:[Draw(paths:[VectorPath(circle)],paint:Paint(),size:Point(24,24))]))
+        func alpha(_ size:Int,_ tolerance:Double) throws -> [Int] {
+            let bytes=Array(try MetalRenderer(scene:scene,curveTolerance:tolerance).pixels(width:size,height:size,time:0))
+            return stride(from:3,to:bytes.count,by:4).map { Int(bytes[$0]) }
+        }
+        let wrong=zip(try alpha(1024,MetalRenderer.defaultCurveTolerance),try alpha(1024,0.001)).filter { abs($0-$1)>64 }.count
+        XCTAssertLessThan(wrong,20,"Visible facets on an enlarged circle")
+        let renderer=try MetalRenderer(scene:scene),before=renderer.vertexCount
+        _=try renderer.pixels(width:96,height:96,time:0);XCTAssertEqual(renderer.vertexCount,before)
+    }
     func testColorMotionUsesTheOriginalPaintIndexAndEffectiveAlpha() {
         var node = rectangle("multi-fill", 0, 0, 16, 16, RGBA(1, 0, 0))
         node.draws[0].paintIndex = 2

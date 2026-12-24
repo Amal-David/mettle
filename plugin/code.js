@@ -336,6 +336,9 @@ function compileScene(snapshot,options={}) {
     }
     if(options.includeMotion!==false && source.visible!==false) {
       output.bindings=motionBindings(source,report,options);
+      if(groupInverse&&['a','b','c','d'].some(k=>Math.abs(groupInverse[k]-IDENTITY[k])>1e-7)&&output.bindings.some(b=>b.field.startsWith('translation'))) {
+        report('warning','GROUP_MOTION_AXES',source,'This layer moves inside a rotated group. Whether Figma moves it along the group’s axes or the frame’s has not been verified.');
+      }
       for(const b of output.bindings) for(const t of b.tracks) for(const k of t.keyframes) duration=Math.max(duration,k.time+(t.timelineOffset??0));
       for(const binding of Object.values(source.animations??{})) if(finite(binding?.timelineDuration)) duration=Math.max(duration,binding.timelineDuration);
       for(const timeline of source.timelines??[]) { if(finite(timeline.duration)) duration=Math.max(duration,timeline.duration);if(timeline.id) timelineIDs.add(timeline.id); }
@@ -774,6 +777,7 @@ const FIXES={
   EXPLICIT_TRANSFORM_ORIGIN:'Compare the rotation or scaling with Figma. If it pivots from the wrong point, change the origin under the advanced options.',
   EXPLICIT_TRANSITION_TIMING:'Connect the two states with a Smart Animate interaction, or confirm that the duration in this panel is right.',
   GRADIENT_STOPS:'Use between 2 and 64 gradient stops.',
+  GROUP_MOTION_AXES:'Compare the direction of movement with Figma, or ungroup the layer.',
   GROUP_TRANSFORM:'Give the group a visible width and height, or ungroup it.',
   INSTANCE_COMPONENT_UNAVAILABLE:'Choose the start state in this panel instead of following the source interaction.',
   MANUAL_TRACK_FALLBACK:'Play the animation once in Figma, then inspect it again. Compare the timing if this stays.',
