@@ -297,7 +297,7 @@ function compileScene(snapshot,options={}) {
     viewport.width<=0||viewport.height<=0||viewport.width>16384||viewport.height>16384)) {
     throw new Error('Viewport requires finite local x/y and positive width/height at most 16384');
   }
-  function visit(source,root=false,depth=0) {
+  function visit(source,root=false,depth=0,groupInverse=null) {
     if(++count>5000||depth>64) throw new Error('Export node/depth budget exceeded');
     if(!finite(source.width)||!finite(source.height)||source.width<0||source.height<0) throw new Error(`Invalid dimensions for ${source.id}`);
     for(const issue of source.captureDiagnostics??[]) report(issue.severity??'error',issue.code,source,issue.message);
@@ -307,7 +307,7 @@ function compileScene(snapshot,options={}) {
     if(source.regionalPaints) report('error','REGIONAL_PAINTS',source,'Vector regions have independent paints; region-level extraction is not implemented.');
     if(source.layoutMode&&source.layoutMode!=='NONE') report('info','LAYOUT_SNAPSHOT',source,'Resolved layout is exported at this size. No responsive layout engine is included.');
     const ownTransform=affine(source.relativeTransform??[[1,0,0],[0,1,0]]);
-    const output={id:source.id,name:source.name??source.id,transform:root?(viewport?{...IDENTITY,tx:-viewport.x,ty:-viewport.y}:IDENTITY):ownTransform,
+    const output={id:source.id,name:source.name??source.id,transform:root?(viewport?{...IDENTITY,tx:-viewport.x,ty:-viewport.y}:IDENTITY):groupInverse?multiply(groupInverse,ownTransform):ownTransform,
       size:point(source.width,source.height),opacity:source.visible===false?0:(source.opacity??1),
       origin:options.origin==='topLeft'?point():point(source.width/2,source.height/2),draws:[],clip:[],bindings:[],children:[]};
     const geometrySource=source.outlinedText??source;
@@ -344,7 +344,13 @@ function compileScene(snapshot,options={}) {
     }
     let children=(source.children??[]).filter(c=>c.visible!==false);
     if(source.itemReverseZIndex) children=[...children].reverse();
-    output.children=children.map(c=>visit(c,false,depth+1));
+    // Figma skips GROUP parents: relativeTransform is measured from the containing frame.
+    let childInverse=null;
+    if(source.type==='GROUP'&&children.length) {
+      try {childInverse=inverse(ownTransform);}
+      catch {report('error','GROUP_TRANSFORM',source,'This group is collapsed to zero width or height, so its layers cannot be placed.');children=[];}
+    }
+    output.children=children.map(c=>visit(c,false,depth+1,childInverse));
     return output;
   }
   const root=visit(snapshot,true);
