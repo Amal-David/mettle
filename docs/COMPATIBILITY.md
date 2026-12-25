@@ -17,18 +17,20 @@ The October Community pass adds replayable source bundles, verified descendant p
 | Image adjustments, images on strokes or on text that had to be flattened, GIF and other formats | Error. |
 | Shadow on an opaque picture that leaves part of its layer empty | Error, unless a filled frame that clips it is behind it. Transparent PNGs cast from their visible pixels. |
 | Videos, patterns, shader fills | Error. |
-| Normal/pass-through node blend | Ordinary source-over path; advanced backdrop behavior unverified. |
-| Other blend modes | Error. |
+| Blend modes | All of Figma's modes on layers, groups, frames, fills, strokes, gradients, images and shadows. Compared with five Figma frames in `fixtures/blend`. |
+| Blend mode on the exported frame itself | Exported with a warning and left out; there is nothing beneath it. |
+| Blend mode that differs between two Smart Animate states | Error. |
 | Frame clipsContent | Native child clipping using source fill geometry. |
 | Masks | Alpha, vector and luminance masks on any supported layer, group or frame, nested or animated. Compared with three Figma frames in `fixtures/masks`. |
 | Background blur on a mask or inside one | Error. Layers the mask covers can have one. |
 | Luminance mask inside a layer that has a shadow, or a background blur and no fill of its own | Error; Figma drops the shadow. |
 | Alpha or luminance mask with an opaque photo that leaves part of its layer empty | Error; Figma masks with the empty part too. |
+| Luminance mask that is one plain, square-cornered rectangle of a single color | Exported with a warning. If it covers everything it masks, Figma ignores its brightness and uses only its opacity; Mettle uses the brightness. |
 | Mask that differs between two Smart Animate states | Error if its type or the number of layers it covers changes. |
 | Opacity | Native group isolation, including overlapping children. |
 | Drop and inner shadows | Supported: offset, blur, color, stacking, “show behind transparent areas”. Compared with three Figma frames in `fixtures/shadows`. |
 | Shadow spread | Filled rectangles, full ellipses and frames that clip content. Error on other shapes, with corner smoothing, or with an inner shadow and a center/outside stroke. |
-| Shadow blend modes, animated shadows | Error. |
+| Animated shadows | Error. |
 | Shadow on a scaling layer | Exported with a warning; blur and distance stay fixed, which is unverified against Figma playback. |
 | Layer blur | Supported on any supported layer, group or frame. It blurs the layer's strokes and shadows too; a shadow on a parent keeps the sharp outline, as in Figma. Compared with two Figma frames in `fixtures/blur`. |
 | Background blur | Supported on any supported layer, group or frame that paints something. Compared with four Figma frames in `fixtures/blur`. |

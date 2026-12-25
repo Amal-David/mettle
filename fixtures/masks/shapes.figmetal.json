@@ -7216,7 +7216,14 @@
       }
     }
   ],
-  "diagnostics": [],
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "code": "MASK_LUMINANCE_PLAIN",
+      "nodeID": "26:42",
+      "message": "If this one-color rectangle covers everything it masks, Figma ignores its brightness and uses only its opacity. Mettle uses the brightness."
+    }
+  ],
   "sourceMotion": {},
   "motionSupport": {
     "checkedAt": "2026-09-30",

@@ -74,7 +74,6 @@ function imagePaint(p,report,node,size,role,context) {
 }
 function paint(p,report,node,size,role,context) {
   if (p.visible===false) return null;
-  if (p.blendMode && p.blendMode!=='NORMAL') { report('error','PAINT_BLEND',node,`Paint blend ${p.blendMode} is unsupported.`); return null; }
   if (p.type==='SOLID') return {kind:'solid',color:rgba(p.color.r,p.color.g,p.color.b),opacity:p.opacity??1,transform:IDENTITY,stops:[]};
   if (['GRADIENT_LINEAR','GRADIENT_RADIAL'].includes(p.type)) {
     if (!Array.isArray(p.gradientStops) || p.gradientStops.length<2 || p.gradientStops.length>64) {
@@ -105,7 +104,11 @@ function drawings(geometry,paints,size,transform,role,report,node,context) {
   if (!ps.length && (paints??[]).some(p=>p.visible!==false)) report('error','MISSING_GEOMETRY',node,`No ${role} geometry was exposed.`);
   // Live Figma conformance confirms the API paint array is bottom-to-top.
   for(let index=0;index<(paints??[]).length;index++) {
-    const p=paint(paints[index],report,node,size,role,context);
+    const p=paint(paints[index],report,node,size,role,context),mode=paints[index].blendMode??'NORMAL';
+    if(p&&mode!=='NORMAL') {
+      if(BLENDS[mode]) p.blend=BLENDS[mode];
+      else report('error','PAINT_BLEND',node,`Paint blend mode ${mode} is not supported.`);
+    }
     if(p && ps.length) out.push({paths:ps,paint:p,transform,size,paintIndex:index,role});
   }
   return out;
@@ -145,10 +148,11 @@ function shadows(source,report) {
   for(const effect of (source.effects??[]).filter(e=>e.visible!==false&&!['LAYER_BLUR','BACKGROUND_BLUR'].includes(e.type))) {
     const inner=effect.type==='INNER_SHADOW';
     if(!inner&&effect.type!=='DROP_SHADOW') {report('error','EFFECTS',source,`${effect.type} needs a native render pass; the effect was not approximated.`);continue;}
-    if((effect.blendMode??'NORMAL')!=='NORMAL') {report('error','SHADOW_BLEND',source,`Shadow blend ${effect.blendMode} is unsupported.`);continue;}
+    const blend=BLENDS[effect.blendMode];
+    if(!blend&&(effect.blendMode??'NORMAL')!=='NORMAL') {report('error','SHADOW_BLEND',source,`Shadow blend mode ${effect.blendMode} is not supported.`);continue;}
     const {color,offset,radius}=effect;
     if(!['r','g','b','a'].every(k=>finite(color?.[k]))||!finite(offset?.x)||!finite(offset?.y)||!finite(radius)||radius<0) {report('error','EFFECTS',source,'The shadow has missing or invalid values.');continue;}
-    const shadow={kind:inner?'inner':'drop',color:rgba(color.r,color.g,color.b,color.a),offset:point(offset.x,offset.y),radius};
+    const shadow={kind:inner?'inner':'drop',color:rgba(color.r,color.g,color.b,color.a),offset:point(offset.x,offset.y),radius,...(blend?{blend}:{})};
     if(!inner&&effect.showShadowBehindNode===false) shadow.hiddenBehindLayer=true;
     if(effect.spread) {
       const contour=spreadContour(source,effect.spread,inner,report);
@@ -240,11 +244,24 @@ function motionBindings(source,report,options) {
 }
 
 const MASKS={ALPHA:'alpha',VECTOR:'vector',LUMINANCE:'luminance'};
+const BLENDS=Object.fromEntries(['DARKEN','MULTIPLY','LINEAR_BURN','COLOR_BURN','LIGHTEN','SCREEN','LINEAR_DODGE','COLOR_DODGE','OVERLAY','SOFT_LIGHT','HARD_LIGHT','DIFFERENCE','EXCLUSION','HUE','SATURATION','COLOR','LUMINOSITY']
+  .map(mode=>[mode,mode.toLowerCase().replace(/_(.)/g,(_,letter)=>letter.toUpperCase())]));
+/** Whether a mask is one sharp-cornered rectangle of one color, other than solid white, whose brightness Figma may ignore. */
+function plainRectangle(node) {
+  const draws=[];let opacity=1,effects=false;
+  (function collect(n) {opacity*=n.opacity;draws.push(...n.draws);effects=effects||Boolean(n.shadows||n.blur);n.children.forEach(collect);})(node);
+  const [draw]=draws;
+  if(effects||draws.length!==1||draw.paint.kind!=='solid') return false;
+  const {color,opacity:own}=draw.paint;
+  return draw.paths.length===1&&!/[CQ]/.test(draw.paths[0].data)&&draw.paths[0].data.match(/L/g)?.length<=4&&Math.min(color.r,color.g,color.b,own*opacity)<1;
+}
+/** Whether anything in `node` blends with what lies beneath it. */
+const blendsThrough=node=>node.draws.some(d=>d.paint.blend)||(node.shadows??[]).some(s=>s.blend)||node.children.some(c=>!c.mask&&(c.blend?c.blend!=='normal':blendsThrough(c)));
 export function compileScene(snapshot,options={}) {
   const diagnostics=[];
   const sourceMotion={};
   const report=(severity,code,node,message)=>diagnostics.push({severity,code,nodeID:node.id??'',message});
-  let duration=0,count=0,hasShadows=false,hasBlur=false,hasMask=false;
+  let duration=0,count=0,hasShadows=false,hasBlur=false,hasMask=false,hasBlend=false;
   // How many layers around the current one, itself included, are masks, and how many blur their background without a fill of their own.
   let insideMask=0,insideVectorMask=0,insideFrost=0;
   const timelineIDs=new Set();
@@ -269,7 +286,9 @@ export function compileScene(snapshot,options={}) {
       // Figma casts nothing through a luminance mask, whatever its brightness.
       else if(source.maskType==='LUMINANCE'&&(casting||insideFrost)) report('error','MASK_LUMINANCE_SHAPE',source,'A luminance mask inside a layer with a shadow or background blur is not implemented.');
     }
-    if(source.blendMode&&!['NORMAL','PASS_THROUGH'].includes(source.blendMode)) report('error','NODE_BLEND',source,`Node blend ${source.blendMode} is unsupported.`);
+    const blend=BLENDS[source.blendMode];
+    if(source.blendMode&&!blend&&!['NORMAL','PASS_THROUGH'].includes(source.blendMode)) report('error','NODE_BLEND',source,`Layer blend mode ${source.blendMode} is not supported.`);
+    if(blend&&root) report('warning','BLEND_ALONE',source,'The exported layer’s own blend mode is left out, because nothing lies beneath it.');
     if(source.regionalPaints) report('error','REGIONAL_PAINTS',source,'Vector regions have independent paints; region-level extraction is not implemented.');
     if(source.layoutMode&&source.layoutMode!=='NONE') report('info','LAYOUT_SNAPSHOT',source,'Resolved layout is exported at this size. No responsive layout engine is included.');
     casting=casting||(source.effects??[]).some(e=>e.visible!==false&&['DROP_SHADOW','INNER_SHADOW'].includes(e.type));
@@ -360,10 +379,17 @@ export function compileScene(snapshot,options={}) {
       const vector=mask?.kind==='vector'?1:0;
       if(mask) {hasMask=true;insideMask++;insideVectorMask+=vector;}
       const child=visit(c,false,depth+1,childInverse,scaled,casting&&!filled,fade||seeThrough?{animated,painted:beneath}:null);
+      if(mask?.kind==='luminance'&&plainRectangle(child)) report('warning','MASK_LUMINANCE_PLAIN',c,'If this one-color rectangle covers everything it masks, Figma ignores its brightness and uses only its opacity. Mettle uses the brightness.');
       if(mask) {child.mask=mask;insideMask--;insideVectorMask-=vector;} else beneath=true;
       return child;
     });
     insideFrost-=frosted;
+    // Figma ignores the blend mode of a mask.
+    if(!root&&!source.isMask) {
+      if(blend) output.blend=blend;
+      else if(source.blendMode==='NORMAL'&&blendsThrough(output)) output.blend='normal';
+    }
+    hasBlend=hasBlend||[output,...output.draws.map(d=>d.paint),...(output.shadows??[])].some(x=>x.blend);
     return output;
   }
   const root=visit(snapshot,true);
@@ -374,7 +400,7 @@ export function compileScene(snapshot,options={}) {
     checkImageLimits(scene,snapshot,report);
   }
   // Older players ignore unknown keys and would drop effects without a word.
-  return {format:'figma-metal',version:hasMask?6:hasBlur?5:used.size?4:hasShadows?3:2,scenes:[scene],diagnostics,sourceMotion,motionSupport:{...MOTION_SUPPORT},exporter:{name:'Mettle',version:'0.3.0',source:'Figma Plugin API'}};
+  return {format:'figma-metal',version:hasBlend?7:hasMask?6:hasBlur?5:used.size?4:hasShadows?3:2,scenes:[scene],diagnostics,sourceMotion,motionSupport:{...MOTION_SUPPORT},exporter:{name:'Mettle',version:'0.3.0',source:'Figma Plugin API'}};
 }
 
 /** The player refuses more than 1024 images, images over 4096 pixels on a side, more than 64 megapixels and files over 32 MiB, of which 4 are left for the artwork. */
@@ -424,6 +450,7 @@ export function compileTransition(a,b,options={}) {
     if(!equal(x.size,y.size)||!equal(x.clip,y.clip)) report('TRANSITION_GEOMETRY',x.id,'Animated size/clip geometry is not implemented.');
     if(!equal(x.shadows,y.shadows)) report('TRANSITION_SHADOW',x.id,'Animated shadows are not implemented.');
     if(!equal(x.blur,y.blur)||!equal(x.backgroundBlur,y.backgroundBlur)) report('TRANSITION_BLUR',x.id,'Animated blur is not implemented.');
+    if(x.blend!==y.blend) report('TRANSITION_BLEND',x.id,'Changing a blend mode is not implemented.');
     if(!equal(x.mask,y.mask)) report('TRANSITION_MASK',x.id,'Changing a mask is not implemented.');
     if(['a','b','c','d'].some(k=>Math.abs(x.transform[k]-y.transform[k])>1e-7)) report('TRANSITION_LINEAR_TRANSFORM',x.id,'A→B rotation, skew, or scale changes are not implemented.');
     track(x,'translationX',[x.transform.tx],[y.transform.tx]);track(x,'translationY',[x.transform.ty],[y.transform.ty]);
@@ -450,6 +477,7 @@ export function compileTransition(a,b,options={}) {
       if(!equal(d.paths,target.paths)||!equal(d.transform,target.transform)||!equal(d.size,target.size)||d.role!==target.role||d.paintIndex!==target.paintIndex) {
         report('TRANSITION_DRAW_GEOMETRY',x.id,'Path morphs/different source geometry are not implemented.');continue;
       }
+      if(d.paint.blend!==target.paint.blend) {report('TRANSITION_BLEND',x.id,'Changing a blend mode is not implemented.');continue;}
       if(d.paint.kind==='solid'&&target.paint.kind==='solid') {
         const effective=p=>[p.color.r,p.color.g,p.color.b,p.color.a*p.opacity];
         track(x,`${d.role}:${d.paintIndex}`,effective(d.paint),effective(target.paint));

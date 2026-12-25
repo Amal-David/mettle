@@ -37,10 +37,13 @@ public struct Paint: Codable, Equatable, Sendable {
     public var image: String?
     /// Repeat the picture instead of leaving the area outside it empty.
     public var repeats: Bool?
+    /// One of `Node.blendModes`: how this paint mixes with everything beneath it, the layer's other
+    /// paints included. Requires format version 7.
+    public var blend: String?
     public init(color: RGBA = .white, kind: String = "solid", opacity: Double = 1,
-                transform: Affine = .identity, stops: [GradientStop] = [], image: String? = nil, repeats: Bool? = nil) {
+                transform: Affine = .identity, stops: [GradientStop] = [], image: String? = nil, repeats: Bool? = nil, blend: String? = nil) {
         self.kind = kind; self.color = color; self.opacity = opacity
-        self.transform = transform; self.stops = stops; self.image = image; self.repeats = repeats
+        self.transform = transform; self.stops = stops; self.image = image; self.repeats = repeats; self.blend = blend
     }
 }
 public struct Draw: Codable, Equatable, Sendable {
@@ -68,10 +71,12 @@ public struct Shadow: Codable, Equatable, Sendable {
     public var hiddenBehindLayer: Bool?
     /// Outline after spread, in the layer's coordinates. Nil casts the layer's own shape.
     public var contour: [VectorPath]?
+    /// As for `Paint`. Requires format version 7.
+    public var blend: String?
     public init(kind: String = "drop", color: RGBA, offset: Point, radius: Double,
-                hiddenBehindLayer: Bool? = nil, contour: [VectorPath]? = nil) {
+                hiddenBehindLayer: Bool? = nil, contour: [VectorPath]? = nil, blend: String? = nil) {
         self.kind = kind; self.color = color; self.offset = offset; self.radius = radius
-        self.hiddenBehindLayer = hiddenBehindLayer; self.contour = contour
+        self.hiddenBehindLayer = hiddenBehindLayer; self.contour = contour; self.blend = blend
     }
 }
 /// Makes a layer a mask: it paints nothing, and hides the next `layers` siblings wherever it does not
@@ -102,12 +107,18 @@ public struct Node: Codable, Sendable {
     public var backgroundBlur: Double?
     /// Requires format version 6.
     public var mask: Mask?
+    /// How the finished layer mixes with what is painted beneath it, one of `blendModes`. Nil lets
+    /// paints, shadows and layers inside blend with what lies beneath this one; any mode, "normal"
+    /// too, keeps them to themselves. Requires format version 7.
+    public var blend: String?
+    public static let blendModes = ["normal","darken","multiply","linearBurn","colorBurn","lighten","screen","linearDodge","colorDodge",
+                                    "overlay","softLight","hardLight","difference","exclusion","hue","saturation","color","luminosity"]
     public init(id: String, name: String = "", transform: Affine = .identity,
                 size: Point = Point(100,100), opacity: Double = 1, origin: Point = Point(),
                 draws: [Draw] = [], clip: [VectorPath] = [], bindings: [MettleBinding] = [], children: [Node] = [],
-                shadows: [Shadow]? = nil, blur: Double? = nil, backgroundBlur: Double? = nil, mask: Mask? = nil) {
+                shadows: [Shadow]? = nil, blur: Double? = nil, backgroundBlur: Double? = nil, mask: Mask? = nil, blend: String? = nil) {
         self.id = id; self.name = name; self.transform = transform; self.size = size; self.opacity = opacity
-        self.origin = origin; self.draws = draws; self.clip = clip; self.bindings = bindings; self.children = children; self.shadows = shadows; self.blur = blur; self.backgroundBlur = backgroundBlur; self.mask = mask
+        self.origin = origin; self.draws = draws; self.clip = clip; self.bindings = bindings; self.children = children; self.shadows = shadows; self.blur = blur; self.backgroundBlur = backgroundBlur; self.mask = mask; self.blend = blend
     }
 }
 public struct MettleScene: Codable, Sendable {
@@ -142,7 +153,7 @@ public struct SceneDocument: Codable, Sendable {
     public var scenes: [MettleScene]
     public var diagnostics: [Diagnostic]
     public init(scenes: [MettleScene], diagnostics: [Diagnostic] = []) {
-        self.format = "figma-metal"; self.version = scenes.contains { $0.root.hasMask } ? 6 : scenes.contains { $0.root.hasBlur } ? 5 : scenes.contains { $0.images != nil } ? 4 : scenes.contains { $0.root.hasShadows } ? 3 : 2; self.scenes = scenes; self.diagnostics = diagnostics
+        self.format = "figma-metal"; self.version = scenes.contains { $0.root.hasBlend } ? 7 : scenes.contains { $0.root.hasMask } ? 6 : scenes.contains { $0.root.hasBlur } ? 5 : scenes.contains { $0.images != nil } ? 4 : scenes.contains { $0.root.hasShadows } ? 3 : 2; self.scenes = scenes; self.diagnostics = diagnostics
     }
     public static func load(url: URL, allowPartial: Bool = false) throws -> SceneDocument {
         let values = try url.resourceValues(forKeys: [.fileSizeKey])
@@ -168,7 +179,7 @@ public struct SceneDocument: Codable, Sendable {
         return document
     }
     public func validate(allowPartial: Bool = false) throws {
-        guard format == "figma-metal", (1...6).contains(version) else { throw SceneError.unsupported("Document format/version") }
+        guard format == "figma-metal", (1...7).contains(version) else { throw SceneError.unsupported("Document format/version") }
         guard !scenes.isEmpty, scenes.count <= 64 else { throw SceneError.invalid("Expected 1...64 scenes") }
         if !allowPartial, let issue = diagnostics.first(where: {$0.severity == "error"}) {
             throw SceneError.unsupported("\(issue.code) at \(issue.nodeID): \(issue.message)")
@@ -218,6 +229,11 @@ public struct SceneDocument: Codable, Sendable {
         for blur in [node.blur,node.backgroundBlur].compactMap({ $0 }) {
             guard blur == 0 || version >= 5 else { throw SceneError.invalid("Blur requires scene format version 5") }
             guard blur.isFinite, (0...4096).contains(blur) else { throw SceneError.invalid("Blur at \(node.id)") }
+        }
+        for blend in [node.blend]+node.draws.map(\.paint.blend)+(node.shadows ?? []).map(\.blend) {
+            guard let blend else { continue }
+            guard version >= 7 else { throw SceneError.invalid("Blend modes require scene format version 7") }
+            guard Node.blendModes.contains(blend) else { throw SceneError.invalid("Blend mode at \(node.id)") }
         }
         for (index,child) in node.children.enumerated() {
             guard let mask = child.mask else { continue }

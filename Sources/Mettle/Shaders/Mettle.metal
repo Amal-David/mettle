@@ -106,15 +106,12 @@ struct Placement {
     float4 mode;  // masked, limited to the rectangle
 };
 // Draws a surface with its own origin and scale. The mask, if any, matches the source.
-fragment float4 fm_placed(VertexOut in [[stage_in]],
-                         texture2d<float> source [[texture(0)]],
-                         texture2d<float> mask [[texture(1)]],
-                         constant Placement &u [[buffer(0)]]) {
+static float4 placed(float2 position, texture2d<float> source, texture2d<float> mask, constant Placement &u) {
     constexpr sampler pixels(coord::pixel, address::clamp_to_zero, filter::linear);
     // One linear read averages 2 x 2 pixels, so a smaller copy needs this many per side.
     int taps = max(1, int(u.place.z / 2));
     float spacing = u.place.z / taps;
-    float2 first = in.position.xy * u.place.z + u.place.xy - spacing * (taps - 1) / 2;
+    float2 first = position * u.place.z + u.place.xy - spacing * (taps - 1) / 2;
     float2x2 along = transpose(float2x2(u.axes.xy, u.axes.zw));
     // Half a source pixel inside, so that reads never mix in what lies outside.
     float2 low = u.area.xy + 0.5f / u.place.z, high = u.area.zw - 0.5f / u.place.z, middle = (u.area.xy + u.area.zw) / 2;
@@ -131,14 +128,84 @@ fragment float4 fm_placed(VertexOut in [[stage_in]],
         }
     }
     if (u.mode.y > 0.5) {
-        float2 q = along * in.position.xy;
+        float2 q = along * position;
         float2 part = saturate(min(q + 0.5f, u.area.zw) - max(q - 0.5f, u.area.xy));
         color *= part.x * part.y;
     }
     return color * (u.place.w / float(taps * taps));
 }
+fragment float4 fm_placed(VertexOut in [[stage_in]],
+                         texture2d<float> source [[texture(0)]],
+                         texture2d<float> mask [[texture(1)]],
+                         constant Placement &u [[buffer(0)]]) {
+    return placed(in.position.xy, source, mask, u);
+}
 
-struct Frost { float4 color [[color(0), index(0)]]; float4 coverage [[color(0), index(1)]]; };
+// `coverage` is how much of the target each channel loses.
+struct Covering { float4 color [[color(0), index(0)]]; float4 coverage [[color(0), index(1)]]; };
+
+static float brightness(float3 c) { return dot(c, float3(0.3, 0.59, 0.11)); }
+static float3 with_brightness(float3 c, float wanted) {
+    c += wanted - brightness(c);
+    float low = min3(c.r, c.g, c.b), high = max3(c.r, c.g, c.b);
+    if (low < 0) c = wanted + (c - wanted) * wanted / (wanted - low);
+    if (high > 1) c = wanted + (c - wanted) * (1 - wanted) / (high - wanted);
+    return c;
+}
+static float3 with_saturation(float3 c, float wanted) {
+    float low = min3(c.r, c.g, c.b), high = max3(c.r, c.g, c.b);
+    return high > low ? (c - low) * wanted / (high - low) : float3(0);
+}
+static float saturation(float3 c) { return max3(c.r, c.g, c.b) - min3(c.r, c.g, c.b); }
+static float3 hard_light(float3 b, float3 s) { return select(1 - 2 * (1 - b) * (1 - s), 2 * b * s, s <= 0.5f); }
+// In the order of Node.blendModes.
+enum BlendMode { NORMAL, DARKEN, MULTIPLY, LINEAR_BURN, COLOR_BURN, LIGHTEN, SCREEN, LINEAR_DODGE, COLOR_DODGE, OVERLAY, SOFT_LIGHT,
+    HARD_LIGHT, DIFFERENCE, EXCLUSION, HUE, SATURATION, COLOR, LUMINOSITY };
+// Fitted to Figma, whose soft light is not the W3C one.
+static float3 blended(int mode, float3 b, float3 s) {
+    switch (mode) {
+        case DARKEN: return min(b, s);
+        case MULTIPLY: return b * s;
+        case COLOR_BURN: return select(select(1 - min(1.0f, (1 - b) / max(s, 1e-6f)), float3(0), s <= 0), float3(1), b >= 1);
+        case LIGHTEN: return max(b, s);
+        case SCREEN: return b + s - b * s;
+        case COLOR_DODGE: return select(select(min(1.0f, b / max(1 - s, 1e-6f)), float3(1), s >= 1), float3(0), b <= 0);
+        case OVERLAY: return hard_light(s, b);
+        case SOFT_LIGHT: return select(b + (2 * s - 1) * b * (1 - b), max(b - (1 - 2 * s) * (sqrt(b) - b), 0.0f), s <= 0.5f);
+        case HARD_LIGHT: return hard_light(b, s);
+        case DIFFERENCE: return abs(b - s);
+        case EXCLUSION: return b + s - 2 * b * s;
+        case HUE: return with_brightness(with_saturation(s, saturation(b)), brightness(b));
+        case SATURATION: return with_brightness(with_saturation(b, saturation(s)), brightness(b));
+        case COLOR: return with_brightness(s, brightness(b));
+        case LUMINOSITY: return with_brightness(b, brightness(s));
+        default: return s;
+    }
+}
+// Gives a layer the colour it has after mixing with what lies beneath, then covers with that as usual.
+// So the result can wait in a parent's own surface until the parent is faded, clipped or masked.
+fragment Covering fm_blend(VertexOut in [[stage_in]],
+                        texture2d<float> source [[texture(0)]],
+                        texture2d<float> beneath [[texture(1)]],
+                        constant Placement &u [[buffer(0)]],
+                        constant int4 &options [[buffer(1)]]) { // offset to the pixels beneath, mode
+    float4 s = placed(in.position.xy, source, source, u);
+    float4 b = beneath.read(uint2(int2(in.position.xy) + options.xy));
+    if (s.a <= 0) return { float4(0), float4(0) };
+    if (options.z == LINEAR_DODGE) return { float4(s.rgb + s.a * b.rgb, s.a), float4(s.a) };
+    if (options.z == LINEAR_BURN) {
+        float3 wanted = max(s.rgb + b.rgb - s.a * b.a, 0.0f);
+        // Can darken further than this much cover allows. Over an opaque backdrop more cover does it,
+        // even if the target is a parent's own surface; otherwise the channels lose different amounts.
+        float3 lost = max(s.a, select(1 - wanted / max(b.rgb, 1e-6f), float3(0), b.rgb <= 0));
+        float alpha = b.a > 0.998f ? max3(lost.r, lost.g, lost.b) : s.a;
+        lost = max(lost, alpha);
+        return { float4(max(wanted - (1 - lost) * b.rgb, 0.0f), alpha), float4(lost, alpha) };
+    }
+    float3 color = saturate(s.rgb / s.a), under = b.a > 0 ? saturate(b.rgb / b.a) : float3(0);
+    return { float4(mix(color, blended(options.z, under, color), b.a) * s.a, s.a), float4(s.a) };
+}
+
 struct FrostPlacement {
     float4 place;
     float4 shape; // offset to the shape's pixels, sigma
@@ -153,7 +220,7 @@ static float2 erf_approx(float2 x) {
     return sign(x) * (1 - 1 / (d * d));
 }
 // Replaces, rather than covers, what is behind the layer's shape: a blurred copy can be more transparent.
-fragment Frost fm_frost(VertexOut in [[stage_in]],
+fragment Covering fm_frost(VertexOut in [[stage_in]],
                        texture2d<float> blurred [[texture(0)]],
                        texture2d<float> shape [[texture(1)]],
                        constant FrostPlacement &u [[buffer(0)]]) {

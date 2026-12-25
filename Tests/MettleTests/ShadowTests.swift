@@ -12,13 +12,14 @@ final class ShadowTests: XCTestCase {
     }
     private func pixel(_ data: Data, _ x: Int, _ y: Int, width: Int = 64) -> [UInt8] { Array(data[(y*width+x)*4..<(y*width+x)*4+4]) }
 
-    /// Compares shadows, image fills, layer blur, background blur and masks with Figma's own renders.
+    /// Compares shadows, image fills, layer blur, background blur, masks and blend modes with Figma's own renders.
     func testRendersMatchFigmaReferences() throws {
         let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../fixtures")
         for (name, limit) in [("shadows/shapes",0.3),("shadows/containers",0.2),("shadows/nesting",0.6),("images/placement",0.35),("images/shadows",0.1),
                               ("blur/layers",0.6),("blur/shadows",0.4),
                               ("blur/backdrop",0.35),("blur/backdrop-overlaps",0.35),("blur/backdrop-crossing",0.15),("blur/backdrop-gradient",0.6),
-                              ("masks/shapes",0.4),("masks/nesting",0.4),("masks/shadows",0.5)] {
+                              ("masks/shapes",0.4),("masks/nesting",0.4),("masks/shadows",0.5),
+                              ("blend/modes",0.2),("blend/structure",0.6),("blend/nesting",0.55),("blend/masks",0.65),("blend/paints",0.65)] {
             let scene = try SceneDocument.load(url: folder.appendingPathComponent("\(name).figmetal.json")).scenes[0]
             let file = folder.appendingPathComponent("\(name).reference.png") as CFURL
             let image = try XCTUnwrap(CGImageSourceCreateWithURL(file,nil).flatMap { CGImageSourceCreateImageAtIndex($0,0,nil) })

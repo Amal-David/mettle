@@ -15,7 +15,7 @@ test('scenes with shadows use a version that older players refuse',()=>{
   assert.equal(compileScene(shape({effects:[effect({visible:false})]})).version,2);
 });
 test('shadow features without a Figma reference block the export',()=>{
-  assert.deepEqual(errors(compileScene(shape({effects:[effect({blendMode:'MULTIPLY'})]}))),['SHADOW_BLEND']);
+  assert.deepEqual(errors(compileScene(shape({effects:[effect({blendMode:'OTHER'})]}))),['SHADOW_BLEND']);
   for(const extra of [{type:'STAR'},{cornerSmoothing:.6},{fills:[]},{type:'FRAME'},{strokes:[{type:'SOLID',color:{r:0,g:0,b:0}}],strokeAlign:'CENTER',strokeGeometry:[{data:'M0 0L1 0L1 1Z',windingRule:'NONZERO'}]}]) {
     assert.deepEqual(errors(compileScene(shape({...extra,effects:[effect({spread:3})]}))),['SHADOW_SPREAD'],JSON.stringify(extra));
   }

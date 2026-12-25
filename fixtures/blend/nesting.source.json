@@ -1,0 +1,2933 @@
+{
+  "provenance": {
+    "fileKey": "dKRxrva7njGnaezwZCp75G",
+    "node": "36:2",
+    "kind": "live-Figma-Plugin-API",
+    "note": "Captured 2026-12-25 from shapes made for this project. Geometry, paints and effects as returned by Figma. The cell with a grey luminance mask is left out and painted over in the reference, because Figma ignores the brightness of such a plain rectangle."
+  },
+  "snapshot": {
+    "id": "36:2",
+    "name": "Blend nesting",
+    "type": "FRAME",
+    "width": 500,
+    "height": 400,
+    "relativeTransform": [
+      [
+        1,
+        0,
+        2000
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "fills": [
+      {
+        "type": "SOLID",
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+          "r": 0.9,
+          "g": 0.9,
+          "b": 0.8
+        }
+      }
+    ],
+    "blendMode": "PASS_THROUGH",
+    "clipsContent": true,
+    "children": [
+      {
+        "id": "36:3",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 50,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L50 0L50 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:4",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            10
+          ],
+          [
+            0,
+            1,
+            10
+          ]
+        ],
+        "fills": [],
+        "blendMode": "PASS_THROUGH",
+        "opacity": 0.5,
+        "children": [
+          {
+            "id": "36:5",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 40,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.7,
+                  "g": 0.3,
+                  "b": 0.5
+                }
+              }
+            ],
+            "blendMode": "PASS_THROUGH",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 40L0 40L0 0Z"
+              }
+            ]
+          },
+          {
+            "id": "36:6",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "MULTIPLY",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 60L0 60L0 0Z"
+              }
+            ]
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 80L0 80L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:7",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 50,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            100
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L50 0L50 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:8",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            110
+          ],
+          [
+            0,
+            1,
+            10
+          ]
+        ],
+        "fills": [],
+        "blendMode": "PASS_THROUGH",
+        "children": [
+          {
+            "id": "36:9",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 80,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 0.5,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "blendMode": "PASS_THROUGH",
+            "isMask": true,
+            "maskType": "ALPHA",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 80L0 80L0 0Z"
+              }
+            ]
+          },
+          {
+            "id": "36:10",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 40,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.7,
+                  "g": 0.3,
+                  "b": 0.5
+                }
+              }
+            ],
+            "blendMode": "PASS_THROUGH",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 40L0 40L0 0Z"
+              }
+            ]
+          },
+          {
+            "id": "36:11",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "MULTIPLY",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 60L0 60L0 0Z"
+              }
+            ]
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 80L0 80L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:12",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 50,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            200
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L50 0L50 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:13",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            210
+          ],
+          [
+            0,
+            1,
+            10
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 0.5,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.2,
+              "g": 0.8,
+              "b": 0.4
+            }
+          }
+        ],
+        "blendMode": "NORMAL",
+        "children": [
+          {
+            "id": "36:14",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 40,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.7,
+                  "g": 0.3,
+                  "b": 0.5
+                }
+              }
+            ],
+            "blendMode": "PASS_THROUGH",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 40L0 40L0 0Z"
+              }
+            ]
+          },
+          {
+            "id": "36:15",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "MULTIPLY",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 60L0 60L0 0Z"
+              }
+            ]
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 80L0 80L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:16",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 50,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            300
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L50 0L50 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:17",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            310
+          ],
+          [
+            0,
+            1,
+            10
+          ]
+        ],
+        "fills": [],
+        "blendMode": "MULTIPLY",
+        "children": [
+          {
+            "id": "36:18",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 40,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.7,
+                  "g": 0.3,
+                  "b": 0.5
+                }
+              }
+            ],
+            "blendMode": "PASS_THROUGH",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 40L0 40L0 0Z"
+              }
+            ]
+          },
+          {
+            "id": "36:19",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "SCREEN",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 60L0 60L0 0Z"
+              }
+            ]
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 80L0 80L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:20",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 50,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            400
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L50 0L50 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:21",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            410
+          ],
+          [
+            0,
+            1,
+            10
+          ]
+        ],
+        "fills": [],
+        "blendMode": "MULTIPLY",
+        "opacity": 0.5,
+        "children": [
+          {
+            "id": "36:22",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 40,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.7,
+                  "g": 0.3,
+                  "b": 0.5
+                }
+              }
+            ],
+            "blendMode": "PASS_THROUGH",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 40L0 40L0 0Z"
+              }
+            ]
+          },
+          {
+            "id": "36:23",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "NORMAL",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 60L0 60L0 0Z"
+              }
+            ]
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 80L0 80L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:24",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 50,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            100
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L50 0L50 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:25",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            10
+          ],
+          [
+            0,
+            1,
+            110
+          ]
+        ],
+        "fills": [],
+        "blendMode": "NORMAL",
+        "opacity": 0.5,
+        "children": [
+          {
+            "id": "36:26",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 40,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.7,
+                  "g": 0.3,
+                  "b": 0.5
+                }
+              }
+            ],
+            "blendMode": "PASS_THROUGH",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 40L0 40L0 0Z"
+              }
+            ]
+          },
+          {
+            "id": "36:27",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "MULTIPLY",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 60L0 60L0 0Z"
+              }
+            ]
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 80L0 80L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:28",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 50,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            100
+          ],
+          [
+            0,
+            1,
+            100
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L50 0L50 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:29",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            110
+          ],
+          [
+            0,
+            1,
+            110
+          ]
+        ],
+        "fills": [],
+        "blendMode": "PASS_THROUGH",
+        "opacity": 0.5,
+        "children": [
+          {
+            "id": "36:30",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 40,
+            "height": 80,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.2,
+                  "g": 0.8,
+                  "b": 0.4
+                }
+              }
+            ],
+            "blendMode": "PASS_THROUGH",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L40 0L40 80L0 80L0 0Z"
+              }
+            ]
+          },
+          {
+            "id": "36:31",
+            "name": "box",
+            "type": "FRAME",
+            "width": 80,
+            "height": 80,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [],
+            "blendMode": "PASS_THROUGH",
+            "opacity": 0.5,
+            "children": [
+              {
+                "id": "36:32",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "width": 80,
+                "height": 40,
+                "relativeTransform": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.7,
+                      "g": 0.3,
+                      "b": 0.5
+                    }
+                  }
+                ],
+                "blendMode": "PASS_THROUGH",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0L80 0L80 40L0 40L0 0Z"
+                  }
+                ]
+              },
+              {
+                "id": "36:33",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "width": 80,
+                "height": 60,
+                "relativeTransform": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    20
+                  ]
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.3,
+                      "g": 0.6,
+                      "b": 0.8
+                    }
+                  }
+                ],
+                "blendMode": "MULTIPLY",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0L80 0L80 60L0 60L0 0Z"
+                  }
+                ]
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 80L0 80L0 0Z"
+              }
+            ]
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 80L0 80L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:34",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 50,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            200
+          ],
+          [
+            0,
+            1,
+            100
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L50 0L50 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:35",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            210
+          ],
+          [
+            0,
+            1,
+            110
+          ]
+        ],
+        "fills": [],
+        "blendMode": "NORMAL",
+        "children": [
+          {
+            "id": "36:36",
+            "name": "box",
+            "type": "FRAME",
+            "width": 80,
+            "height": 80,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [],
+            "blendMode": "PASS_THROUGH",
+            "children": [
+              {
+                "id": "36:37",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "width": 80,
+                "height": 40,
+                "relativeTransform": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.7,
+                      "g": 0.3,
+                      "b": 0.5
+                    }
+                  }
+                ],
+                "blendMode": "PASS_THROUGH",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0L80 0L80 40L0 40L0 0Z"
+                  }
+                ]
+              },
+              {
+                "id": "36:38",
+                "name": "Rectangle",
+                "type": "RECTANGLE",
+                "width": 80,
+                "height": 60,
+                "relativeTransform": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    20
+                  ]
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "opacity": 1,
+                    "blendMode": "NORMAL",
+                    "color": {
+                      "r": 0.3,
+                      "g": 0.6,
+                      "b": 0.8
+                    }
+                  }
+                ],
+                "blendMode": "MULTIPLY",
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0L80 0L80 60L0 60L0 0Z"
+                  }
+                ]
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 80L0 80L0 0Z"
+              }
+            ]
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 80L0 80L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:39",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 50,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            300
+          ],
+          [
+            0,
+            1,
+            100
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L50 0L50 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:40",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            310
+          ],
+          [
+            0,
+            1,
+            110
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 0.2,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 8,
+            "blurType": "NORMAL"
+          }
+        ],
+        "children": [
+          {
+            "id": "36:41",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 40,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.7,
+                  "g": 0.3,
+                  "b": 0.5
+                }
+              }
+            ],
+            "blendMode": "PASS_THROUGH",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 40L0 40L0 0Z"
+              }
+            ]
+          },
+          {
+            "id": "36:42",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "MULTIPLY",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 60L0 60L0 0Z"
+              }
+            ]
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 80L0 80L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:43",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 50,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            400
+          ],
+          [
+            0,
+            1,
+            100
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L50 0L50 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:44",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 80,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            410
+          ],
+          [
+            0,
+            1,
+            110
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 0.2,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 8,
+            "blurType": "NORMAL"
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 60L0 60L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:45",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 80,
+        "height": 50,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            410
+          ],
+          [
+            0,
+            1,
+            140
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.3,
+              "g": 0.6,
+              "b": 0.8
+            }
+          }
+        ],
+        "blendMode": "MULTIPLY",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 50L0 50L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:46",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 50,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            200
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L50 0L50 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:47",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 80,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            10
+          ],
+          [
+            0,
+            1,
+            230
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.3,
+              "g": 0.6,
+              "b": 0.8
+            }
+          }
+        ],
+        "blendMode": "MULTIPLY",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 60L0 60L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:48",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 80,
+        "height": 50,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            10
+          ],
+          [
+            0,
+            1,
+            210
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 0.2,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 8,
+            "blurType": "NORMAL"
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 50L0 50L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:49",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 50,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            100
+          ],
+          [
+            0,
+            1,
+            200
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L50 0L50 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:50",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            110
+          ],
+          [
+            0,
+            1,
+            210
+          ]
+        ],
+        "fills": [],
+        "blendMode": "PASS_THROUGH",
+        "opacity": 0.5,
+        "children": [
+          {
+            "id": "36:51",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 40,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.7,
+                  "g": 0.3,
+                  "b": 0.5
+                }
+              }
+            ],
+            "blendMode": "PASS_THROUGH",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 40L0 40L0 0Z"
+              }
+            ]
+          },
+          {
+            "id": "36:52",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 0.5,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "LINEAR_BURN",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 60L0 60L0 0Z"
+              }
+            ]
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 80L0 80L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:58",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 50,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            300
+          ],
+          [
+            0,
+            1,
+            200
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L50 0L50 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:61",
+        "name": "g",
+        "type": "GROUP",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            310
+          ],
+          [
+            0,
+            1,
+            210
+          ]
+        ],
+        "fills": [],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [],
+        "children": [
+          {
+            "id": "36:59",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 40,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                310
+              ],
+              [
+                0,
+                1,
+                210
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.7,
+                  "g": 0.3,
+                  "b": 0.5
+                }
+              }
+            ],
+            "blendMode": "PASS_THROUGH",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 40L0 40L0 0Z"
+              }
+            ]
+          },
+          {
+            "id": "36:60",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                310
+              ],
+              [
+                0,
+                1,
+                230
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "MULTIPLY",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 60L0 60L0 0Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "36:62",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 50,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            400
+          ],
+          [
+            0,
+            1,
+            200
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L50 0L50 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:65",
+        "name": "g",
+        "type": "GROUP",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            410
+          ],
+          [
+            0,
+            1,
+            210
+          ]
+        ],
+        "fills": [],
+        "blendMode": "NORMAL",
+        "fillGeometry": [],
+        "children": [
+          {
+            "id": "36:63",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 40,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                410
+              ],
+              [
+                0,
+                1,
+                210
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.7,
+                  "g": 0.3,
+                  "b": 0.5
+                }
+              }
+            ],
+            "blendMode": "PASS_THROUGH",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 40L0 40L0 0Z"
+              }
+            ]
+          },
+          {
+            "id": "36:64",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                410
+              ],
+              [
+                0,
+                1,
+                230
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "MULTIPLY",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 60L0 60L0 0Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "36:66",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 50,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            300
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L50 0L50 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:67",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            10
+          ],
+          [
+            0,
+            1,
+            310
+          ]
+        ],
+        "fills": [],
+        "blendMode": "PASS_THROUGH",
+        "effects": [
+          {
+            "type": "INNER_SHADOW",
+            "visible": true,
+            "radius": 0,
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0.5
+            },
+            "offset": {
+              "x": 10,
+              "y": 0
+            },
+            "spread": 0,
+            "blendMode": "NORMAL"
+          }
+        ],
+        "children": [
+          {
+            "id": "36:68",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 40,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.7,
+                  "g": 0.3,
+                  "b": 0.5
+                }
+              }
+            ],
+            "blendMode": "PASS_THROUGH",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 40L0 40L0 0Z"
+              }
+            ]
+          },
+          {
+            "id": "36:69",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "MULTIPLY",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 60L0 60L0 0Z"
+              }
+            ]
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 80L0 80L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:70",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 50,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            100
+          ],
+          [
+            0,
+            1,
+            300
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L50 0L50 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:71",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            110
+          ],
+          [
+            0,
+            1,
+            310
+          ]
+        ],
+        "fills": [],
+        "blendMode": "PASS_THROUGH",
+        "clipsContent": true,
+        "fillGeometry": [
+          {
+            "data": "M0 20 C0 8.95431 8.95431 0 20 0 L60 0 C71.0457 0 80 8.95431 80 20 L80 60 C80 71.0457 71.0457 80 60 80 L20 80 C8.95431 80 0 71.0457 0 60 L0 20 Z",
+            "windingRule": "NONZERO"
+          }
+        ],
+        "children": [
+          {
+            "id": "36:72",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 40,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.7,
+                  "g": 0.3,
+                  "b": 0.5
+                }
+              }
+            ],
+            "blendMode": "PASS_THROUGH",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 40L0 40L0 0Z"
+              }
+            ]
+          },
+          {
+            "id": "36:73",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "MULTIPLY",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 60L0 60L0 0Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "36:74",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 50,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            200
+          ],
+          [
+            0,
+            1,
+            300
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L50 0L50 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:75",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            210
+          ],
+          [
+            0,
+            1,
+            310
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 0.2,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 8,
+            "blurType": "NORMAL"
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 80L0 80L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:76",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            210
+          ],
+          [
+            0,
+            1,
+            310
+          ]
+        ],
+        "fills": [],
+        "blendMode": "PASS_THROUGH",
+        "opacity": 0.5,
+        "children": [
+          {
+            "id": "36:77",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 40,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.7,
+                  "g": 0.3,
+                  "b": 0.5
+                }
+              }
+            ],
+            "blendMode": "PASS_THROUGH",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 40L0 40L0 0Z"
+              }
+            ]
+          },
+          {
+            "id": "36:78",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "MULTIPLY",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 60L0 60L0 0Z"
+              }
+            ]
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 80L0 80L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:79",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 50,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            300
+          ],
+          [
+            0,
+            1,
+            300
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L50 0L50 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:80",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 80,
+        "height": 40,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            310
+          ],
+          [
+            0,
+            1,
+            310
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.7,
+              "g": 0.3,
+              "b": 0.5
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 40L0 40L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:81",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 80,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            310
+          ],
+          [
+            0,
+            1,
+            330
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 0.4,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.3,
+              "g": 0.6,
+              "b": 0.8
+            }
+          }
+        ],
+        "blendMode": "MULTIPLY",
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 8,
+            "blurType": "NORMAL"
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 60L0 60L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:82",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 50,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            400
+          ],
+          [
+            0,
+            1,
+            300
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L50 0L50 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "36:83",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            410
+          ],
+          [
+            0,
+            1,
+            310
+          ]
+        ],
+        "fills": [],
+        "blendMode": "PASS_THROUGH",
+        "opacity": 0.5,
+        "children": [
+          {
+            "id": "36:84",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 40,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.7,
+                  "g": 0.3,
+                  "b": 0.5
+                }
+              }
+            ],
+            "blendMode": "PASS_THROUGH",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 40L0 40L0 0Z"
+              }
+            ]
+          },
+          {
+            "id": "36:85",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 0.5,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "LUMINOSITY",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 60L0 60L0 0Z"
+              }
+            ]
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 80L0 80L0 0Z"
+          }
+        ]
+      }
+    ],
+    "fillGeometry": [
+      {
+        "windingRule": "NONZERO",
+        "data": "M0 0L500 0L500 400L0 400L0 0Z"
+      }
+    ]
+  }
+}

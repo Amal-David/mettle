@@ -159,12 +159,13 @@ Keep labels, focus, buttons, and navigation in native SwiftUI/UIKit controls; th
 | Shadows | Drop and inner shadows with offset, blur and color on any supported layer, stacked in order; spread on filled rectangles, full ellipses and clipped frames. |
 | Blur | Even layer blur and background blur (frosted panels) on any supported layer, group or frame. |
 | Masks | Alpha, vector and luminance masks, on shapes, photos, groups and frames, nested or animated. |
+| Blend modes | All of Figma's modes, on layers, groups, fills, strokes and shadows. |
 | Composition | Nested affine transforms, rounded frame clipping, isolated group opacity, transparent output, up to 4× MSAA. |
 | Animation | Translation, rotation, scale, opacity, and solid-color tracks; linear/hold/cubic Bézier easing; deterministic evaluation and looping. **Source rotation/scale pivot parity remains unverified.** |
 | Text and strokes | Uniform glyph paths exposed by Figma; temporary-copy outline fallback. Text is not editable, searchable, or intrinsically accessible in the runtime. |
 | Tools | Figma exporter with replayable source/report/reference export, Swift Package, SwiftUI view, reloadable macOS preview, validator, exact-time PNG/sequence export, benchmark, source and pixel comparison harnesses. |
 
-**Not implemented:** arbitrary Figma shaders, progressive blur, frosted panels inside a see-through parent that has its own artwork, shadow blend modes, animated shadows, image adjustments, images on strokes, animated GIFs, video/pattern paints, advanced blending, path morph/trim, spring easing, changing text/layout, independent nested timelines, general prototype events, or hit testing. Some regional-paint cases are rejected. [Full compatibility notes →](docs/COMPATIBILITY.md)
+**Not implemented:** arbitrary Figma shaders, progressive blur, frosted panels inside a see-through parent that has its own artwork, animated shadows, image adjustments, images on strokes, animated GIFs, video/pattern paints, path morph/trim, spring easing, changing text/layout, independent nested timelines, general prototype events, or hit testing. Some regional-paint cases are rejected. [Full compatibility notes →](docs/COMPATIBILITY.md)
 
 The current checks cover the exporter/host, Swift core/playback, adversarial comparison measurements, actual Metal tests and independent source endpoints. The [Community verification report](docs/COMMUNITY_VERIFICATION.md) records the observed virtualized Mac device and limits. [Historical v0.3 evidence →](docs/MOTION_2026_09.md)
 

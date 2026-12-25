@@ -124,6 +124,9 @@ public struct NodeState: Sendable {
 public extension Node {
     var hasShadows: Bool { !(shadows ?? []).isEmpty || children.contains(where: \.hasShadows) }
     var hasMask: Bool { mask != nil || children.contains(where: \.hasMask) }
+    var hasBlend: Bool {
+        blend != nil || draws.contains { $0.paint.blend != nil } || (shadows ?? []).contains { $0.blend != nil } || children.contains(where: \.hasBlend)
+    }
     var hasBlur: Bool { (blur ?? 0) > 0 || (backgroundBlur ?? 0) > 0 || children.contains(where: \.hasBlur) }
     var hasBackgroundBlur: Bool { (backgroundBlur ?? 0) > 0 || children.contains(where: \.hasBackgroundBlur) }
     var hasMotion: Bool { !bindings.isEmpty || children.contains(where: \.hasMotion) }
