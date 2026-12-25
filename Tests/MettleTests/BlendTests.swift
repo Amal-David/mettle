@@ -38,6 +38,25 @@ final class BlendTests: XCTestCase {
     func testABlendOverNothingPaintsNormally() throws {
         XCTAssertEqual(try middle([box("a",color: RGBA(0.2,0.4,0.6),blend: "multiply")]), [51,102,153,255])
     }
+    /// The shape's top row of pixels is half covered. Figma mixes a shape's paints before it smooths the
+    /// edge: black tinted orange shows nothing through "screen", and red beneath green never shows.
+    func testLowerPaintsDoNotShowAtTheEdgeOfAShapeWithBlendedPaints() throws {
+        func edge(_ role: String, _ paints: [Paint], blend: String?) throws -> [Int] {
+            let shape = [VectorPath("M0 1.5L4 1.5L4 4L0 4Z")]
+            let node = Node(id: "shape", size: Point(4,4), draws: paints.map { Draw(paths: shape, paint: $0, size: Point(4,4), role: role) }, blend: blend)
+            let scene = MettleScene(width: 4, height: 4, root: Node(id: "root", children: [box("back",color: blend == nil ? RGBA(1,1,1) : RGBA(0.08,0.1,0.3)), node]))
+            let frame = try MetalRenderer(scene: scene).pixels(width: 4, height: 4, time: 0)
+            return [2,1,0].map { Int(frame[(1*4+2)*4+$0]) }
+        }
+        let tint = Paint(color: RGBA(1,0.6,0.2), blend: "overlay")
+        for role in ["fills","strokes"] {
+            for (actual, figma) in [(try edge(role,[Paint(color: RGBA(0,0,0)),tint],blend: "screen"),[20,26,76]),
+                                    (try edge(role,[Paint(color: RGBA(0,0,0)),tint],blend: nil),[127,127,127]),
+                                    (try edge(role,[Paint(color: RGBA(1,0,0)),Paint(color: RGBA(0,1,0),blend: "multiply")],blend: nil),[127,127,127])] {
+                for (a, b) in zip(actual,figma) { XCTAssertEqual(a, b, accuracy: 1, "\(role): \(actual)") }
+            }
+        }
+    }
     /// A screenful of blended layers, inside a rounded screen that needs textures of its own.
     func testManyBlendedLayersRenderAtDeviceSizes() throws {
         for (width, height, scale, opacity, clips) in [(1206,2622,1,0.5,true),(1206,2622,2,1,false),(2064,2752,1,0.5,true),(3840,2160,1,1,true),(3840,2160,1,0.5,false),(1206,2622,2,0.5,true)] {

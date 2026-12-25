@@ -46,6 +46,7 @@ Blend modes follow rules measured from Figma renders in `fixtures/blend`, and ne
 - A blended layer is finished first, with its fills, children, shadows, blur and glass, and then blended as one picture. Its opacity applies after the blend.
 - It blends with everything painted beneath it at full strength. The fades, clips and masks of its pass-through parents apply to the result.
 - "Normal", blended and layer-blurred parents keep the blends inside them to themselves. The exporter writes `blend: "normal"` on a Normal node only when something inside it would otherwise reach through.
+- A shape's fills blend with each other first, and its smoothed edge is applied once to the result, so lower fills never show along the edge. The same goes for strokes.
 - Layers inside a mask blend only with the mask's own layers. The mask's own blend mode has no effect.
 
 The renderer draws the blended item into its own texture, copies what lies beneath it, as for background blur, and replaces the item's colour with the blended colour before painting it normally. Linear burn can remove more of a see-through backdrop than the item covers, so the shader also returns how much each channel loses. A copy covers the whole surface, and blended items that do not overlap share one until something else is painted.

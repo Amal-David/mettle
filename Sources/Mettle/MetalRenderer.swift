@@ -59,6 +59,8 @@ private final class PreparedNode {
     let source: Node
     let draws: [PreparedDraw]
     let clip: Mesh?
+    /// By role, a rectangle that reaches past the shape's edge, for paints that blend with each other.
+    let stacks: [String: Mesh]
     let shadows: [PreparedShadow]
     /// Children in paint order. Those in one run share a mask, if it has one.
     let runs: [(mask: PreparedNode?, layers: [PreparedNode])]
@@ -84,6 +86,13 @@ private final class PreparedNode {
         for draw in source.draws { if let mesh = try makeMesh(draw.paths) { draws.append(PreparedDraw(source:draw,mesh:mesh)) } }
         self.draws = draws
         self.clip = try makeMesh(source.clip)
+        var stacks: [String: Mesh] = [:]
+        for (role, items) in Dictionary(grouping:draws,by:\.source.role) where items.count > 1 && items.contains(where: { $0.source.paint.blend != nil })
+            && items.allSatisfy({ $0.source.paths == items[0].source.paths && $0.source.transform == items[0].source.transform }) {
+            let shape = items[0].mesh.bounds, wide = shape.grown(shape.high.x-shape.low.x+64,shape.high.y-shape.low.y+64)
+            stacks[role] = try makeMesh([VectorPath("M\(wide.low.x) \(wide.low.y)L\(wide.high.x) \(wide.low.y)L\(wide.high.x) \(wide.high.y)L\(wide.low.x) \(wide.high.y)Z")])
+        }
+        self.stacks = stacks
         self.shadows = try (source.shadows ?? []).map { PreparedShadow(source:$0,contour:try makeMesh($0.contour ?? [])) }
         var runs: [(mask: PreparedNode?, layers: [PreparedNode])] = [], masked = 0
         for child in source.children {
@@ -598,14 +607,25 @@ public final class MetalRenderer {
         try blurBackground(of:node,parent:parent,time:time,into:surface,frame:frame,command:command,stats:&stats)
         func drawRole(_ role:String) throws {
             if frame.opaquePaints { return drawOpaque(role,of:node,state:state,world:world,into:surface,frame:frame) }
-            for item in node.draws where item.source.role == role {
-                var paint = item.source.paint
-                if let color = state.colors["\(role):\(item.source.paintIndex)"] { paint.color = color; paint.opacity = 1 }
-                let world = world*item.source.transform
-                try blending(paint.blend,area:item.mesh.bounds.transformed(world),into:surface,frame:frame,command:command,stats:&stats) {
-                    draw(item.mesh,paint:paint,size:item.source.size,world:world,into:$0)
+            let items = node.draws.filter { $0.source.role == role }
+            func paintAll(_ target: Surface, cover: Mesh?, _ stats: inout RenderStatistics) throws {
+                for item in items {
+                    var paint = item.source.paint
+                    if let color = state.colors["\(role):\(item.source.paintIndex)"] { paint.color = color; paint.opacity = 1 }
+                    let world = world*item.source.transform
+                    try blending(paint.blend,area:item.mesh.bounds.transformed(world),into:target,frame:frame,command:command,stats:&stats) {
+                        draw(cover ?? item.mesh,paint:paint,size:item.source.size,world:world,into:$0)
+                    }
                 }
             }
+            guard let cover = node.stacks[role] else { return try paintAll(surface,cover:nil,&stats) }
+            let shape = items[0].mesh, place = world*items[0].source.transform
+            // A rectangle over the whole canvas shows no edge, so save the textures.
+            if surface.scale == 1, shape.isRectangle, place.b == 0, place.c == 0, shape.bounds.transformed(place).grown(1e-6,1e-6).contains(frame.canvas) {
+                return try paintAll(surface,cover:nil,&stats)
+            }
+            // Figma mixes the paints first and smooths the shape's edge once. Smoothing each would let lower paints show there.
+            try clipped(by:shape,world:place,into:surface,frame:frame,command:command,stats:&stats) { try paintAll($0,cover:cover,&$1) }
         }
         try drawRole("fills")
         try renderChildren(of:node,world:world,time:time,into:surface,frame:frame,command:command,stats:&stats) { child, target, stats in
@@ -866,7 +886,7 @@ public final class MetalRenderer {
     }
     private func renderChildren(of node: PreparedNode, world: Affine, time: Double, into surface: Surface, frame: FrameResources, command: MTLCommandBuffer,
                                 stats: inout RenderStatistics, render: (PreparedNode, Surface, inout RenderStatistics) throws -> Void) throws {
-        func renderRuns(_ target: Surface) throws {
+        func renderRuns(_ target: Surface, _ stats: inout RenderStatistics) throws {
             for run in node.runs {
                 if let mask = run.mask {
                     try renderMasked(run.layers,by:mask,world:world,time:time,into:target,frame:frame,command:command,stats:&stats,render:render)
@@ -874,33 +894,11 @@ public final class MetalRenderer {
             }
         }
         if let clip = node.clip, node.readsBackdrop {
-            let clipArea = clip.bounds.transformed(world)
-            // The usual screen frame clips at the canvas edge, where the final copy cuts anyway.
-            if surface === frame.open.first?.surface, clip.isRectangle, world.b == 0, world.c == 0, clipArea.grown(1e-6,1e-6).contains(frame.canvas) {
-                try renderRuns(surface)
-                return
-            }
-            guard let area = clipArea.intersection(surface.bounds) else { return }
-            func drawMask(_ stats: inout RenderStatistics) throws -> Surface {
-                let mask = try acquire(frame,parent:surface,covering:area,command:command,stats:&stats)
-                draw(clip,paint:Paint(),size:node.source.size,world:world,into:mask)
-                try finish(mask,frame:frame,command:command,stats:&stats)
-                return mask
-            }
             // Early only for frosted layers, as in `renderMasked`.
-            var mask = node.hasBackgroundBlur ? try drawMask(&stats) : nil
-            let children = try acquire(frame,parent:surface,covering:area,command:command,stats:&stats)
-            frame.open.append(OpenSurface(surface:children,mask:mask,clip:(clip.bounds,.scale(1/surface.scale,1/surface.scale)*world))); defer { frame.open.removeLast() }
-            try renderRuns(children)
-            try close(children,into:surface,frame:frame,command:command,stats:&stats) { layer, stats in
-                let drawn = try mask ?? drawMask(&stats)
-                mask = drawn; drawn.uses += 1
-                return (layer,drawn,Placement(place:place(layer,in:surface),mode:SIMD4(1,0,0,0)),scissor(area,in:surface))
-            }
-            mask?.uses -= 1
+            try clipped(by:clip,world:world,maskFirst:node.hasBackgroundBlur,into:surface,frame:frame,command:command,stats:&stats) { try renderRuns($0,&$1) }
         } else if let clip = node.clip, !node.runs.isEmpty {
             let children = try acquire(frame,parent:surface,command:command,stats:&stats)
-            try renderRuns(children)
+            try renderRuns(children,&stats)
             try finish(children,frame:frame,command:command,stats:&stats)
             let mask = try acquire(frame,parent:surface,command:command,stats:&stats)
             draw(clip,paint:Paint(),size:node.source.size,world:world,into:mask)
@@ -909,8 +907,34 @@ public final class MetalRenderer {
         } else if node.source.clip.isEmpty {
             // An explicitly supplied clip that tessellates to zero area clips
             // every child. It is different from a node with no clip at all.
-            try renderRuns(surface)
+            try renderRuns(surface,&stats)
         }
+    }
+    /// Cuts what `paint` draws to a shape. Blended layers in it still see what lies beneath `surface`.
+    private func clipped(by shape: Mesh, world: Affine, maskFirst: Bool = false, into surface: Surface, frame: FrameResources, command: MTLCommandBuffer,
+                         stats: inout RenderStatistics, paint: (Surface, inout RenderStatistics) throws -> Void) throws {
+        let shapeArea = shape.bounds.transformed(world)
+        // The usual screen frame clips at the canvas edge, where the final copy cuts anyway.
+        if surface === frame.open.first?.surface, shape.isRectangle, world.b == 0, world.c == 0, shapeArea.grown(1e-6,1e-6).contains(frame.canvas) {
+            return try paint(surface,&stats)
+        }
+        guard let area = shapeArea.intersection(surface.bounds) else { return }
+        func drawMask(_ stats: inout RenderStatistics) throws -> Surface {
+            let mask = try acquire(frame,parent:surface,covering:area,command:command,stats:&stats)
+            draw(shape,paint:Paint(),size:Point(1,1),world:world,into:mask)
+            try finish(mask,frame:frame,command:command,stats:&stats)
+            return mask
+        }
+        var mask = maskFirst ? try drawMask(&stats) : nil
+        let content = try acquire(frame,parent:surface,covering:area,command:command,stats:&stats)
+        frame.open.append(OpenSurface(surface:content,mask:mask,clip:(shape.bounds,.scale(1/surface.scale,1/surface.scale)*world))); defer { frame.open.removeLast() }
+        try paint(content,&stats)
+        try close(content,into:surface,frame:frame,command:command,stats:&stats) { layer, stats in
+            let drawn = try mask ?? drawMask(&stats)
+            mask = drawn; drawn.uses += 1
+            return (layer,drawn,Placement(place:place(layer,in:surface),mode:SIMD4(1,0,0,0)),scissor(area,in:surface))
+        }
+        mask?.uses -= 1
     }
     private func renderMasked(_ layers: [PreparedNode], by mask: PreparedNode, world: Affine, time: Double, into surface: Surface, frame: FrameResources,
                               command: MTLCommandBuffer, stats: inout RenderStatistics, render: (PreparedNode, Surface, inout RenderStatistics) throws -> Void) throws {
