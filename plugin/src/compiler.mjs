@@ -64,8 +64,11 @@ function imagePaint(p,report,node,size,role,context) {
   const transform=imageTransform(p,image,size);
   if(!transform) return fail('IMAGE_PLACEMENT',`Image scale mode ${p.scaleMode} has missing or unsupported values.`);
   const repeats=p.scaleMode==='TILE';
-  // Figma casts from the whole box here but knocks out only the picture.
-  if(context.casting&&image.opaque&&!repeats&&!covers(transform)) return fail('IMAGE_SHADOW','A shadow on a photo that leaves part of its layer empty is not implemented.');
+  // Figma casts and masks with the whole box here (vector masks always do), but paints and knocks out only the picture.
+  if(image.opaque&&!repeats&&!covers(transform)) {
+    if(context.masking) return fail('MASK_IMAGE','A mask with a photo that leaves part of its layer empty is not implemented.');
+    if(context.casting) return fail('IMAGE_SHADOW','A shadow on a photo that leaves part of its layer empty is not implemented.');
+  }
   context.used.add(p.imageHash);
   return {kind:'image',color:rgba(),opacity:p.opacity??1,transform,stops:[],image:p.imageHash,...(repeats?{repeats}:{})};
 }
@@ -236,11 +239,14 @@ function motionBindings(source,report,options) {
   return result;
 }
 
+const MASKS={ALPHA:'alpha',VECTOR:'vector',LUMINANCE:'luminance'};
 export function compileScene(snapshot,options={}) {
   const diagnostics=[];
   const sourceMotion={};
   const report=(severity,code,node,message)=>diagnostics.push({severity,code,nodeID:node.id??'',message});
-  let duration=0,count=0,hasShadows=false,hasBlur=false;
+  let duration=0,count=0,hasShadows=false,hasBlur=false,hasMask=false;
+  // How many layers around the current one, itself included, are masks, and how many blur their background without a fill of their own.
+  let insideMask=0,insideVectorMask=0,insideFrost=0;
   const timelineIDs=new Set();
   const viewport=options.viewport;
   if(viewport!==undefined && (!viewport || Array.isArray(viewport) || !['x','y','width','height'].every(key=>finite(viewport[key])) ||
@@ -257,12 +263,17 @@ export function compileScene(snapshot,options={}) {
     if((spatial&&spatial.type!=='NONE'&&spatial.visible!==false)||source.scene3d?.preserve3d) report('error','TRANSFORM_3D',source,'3D transforms are not implemented; the layer was not flattened.');
     if(source.type==='TRANSFORM_GROUP') report('error','TRANSFORM_GROUP',source,'Repeat and other transform modifiers are not implemented; only the original layers would be drawn.');
     if(source.documentColorProfile==='DISPLAY_P3') report('warning','COLOR_PROFILE',source,'This document uses Display P3. Mettle renders its color values as sRGB, so saturated colors will look different.');
-    if(source.isMask) report('error','SIBLING_MASK',source,'Sibling alpha/vector masks are not implemented. Frame clipsContent is supported.');
+    if(source.isMask) {
+      if(root) report('error','MASK_ALONE',source,'This layer is a mask. Export the group or frame around it.');
+      else if(!MASKS[source.maskType]) report('error','MASK_TYPE',source,`Mask type ${source.maskType} is not supported.`);
+      // Figma casts nothing through a luminance mask, whatever its brightness.
+      else if(source.maskType==='LUMINANCE'&&(casting||insideFrost)) report('error','MASK_LUMINANCE_SHAPE',source,'A luminance mask inside a layer with a shadow or background blur is not implemented.');
+    }
     if(source.blendMode&&!['NORMAL','PASS_THROUGH'].includes(source.blendMode)) report('error','NODE_BLEND',source,`Node blend ${source.blendMode} is unsupported.`);
     if(source.regionalPaints) report('error','REGIONAL_PAINTS',source,'Vector regions have independent paints; region-level extraction is not implemented.');
     if(source.layoutMode&&source.layoutMode!=='NONE') report('info','LAYOUT_SNAPSHOT',source,'Resolved layout is exported at this size. No responsive layout engine is included.');
     casting=casting||(source.effects??[]).some(e=>e.visible!==false&&['DROP_SHADOW','INNER_SHADOW'].includes(e.type));
-    const context={images,used,casting};
+    const context={images,used,casting,masking:insideMask>0&&!insideVectorMask};
     // A clipped, filled frame casts its whole outline whatever its children leave empty.
     const filled=source.clipsContent&&Array.isArray(source.fills)&&source.fills.some(p=>p.type==='SOLID'&&p.visible!==false&&(p.opacity??1)>0);
     const ownTransform=affine(source.relativeTransform??[[1,0,0],[0,1,0]]);
@@ -305,6 +316,7 @@ export function compileScene(snapshot,options={}) {
       if(scaled) report('warning','BLUR_SCALE_MOTION',source,'This blur keeps its strength while the layer scales. That has not been verified against Figma playback.');
     }
     const fading=output.bindings.some(b=>b.field==='opacity'),seeThrough=fading||output.opacity<1;
+    if(backgroundBlur&&insideMask) report('error','MASK_BACKGROUND_BLUR',source,'A background blur on a mask or inside one is not implemented.');
     if(backgroundBlur) {
       if(fade?.painted) {
         if(fade.animated) report('warning','BACKGROUND_BLUR_FADE',source,'While the layer around it fades, this background blur may differ from Figma.');
@@ -325,8 +337,14 @@ export function compileScene(snapshot,options={}) {
       const unknown=Object.keys(timeline).filter(key=>!['id','duration'].includes(key));
       if(unknown.length) report('error','UNSUPPORTED_TIMELINE_DATA',source,`Timeline contains unhandled fields: ${unknown.join(', ')}. Audio and new timeline payloads must not be silently lost.`);
     }
-    let children=(source.children??[]).filter(c=>c.visible!==false);
-    if(source.itemReverseZIndex) children=[...children].reverse();
+    const siblings=source.itemReverseZIndex?[...source.children??[]].reverse():source.children??[];
+    let children=siblings.filter(c=>c.visible!==false);
+    // A mask covers what is painted after it, up to the next mask. A hidden mask still ends the one before.
+    const masks=new Map();let mask=null;
+    for(const child of siblings) {
+      if(child.isMask) {mask=child.visible===false?null:{kind:MASKS[child.maskType]??'alpha',layers:0};if(mask) masks.set(child,mask);}
+      else if(mask&&child.visible!==false) mask.layers++;
+    }
     // Figma skips GROUP parents: relativeTransform is measured from the containing frame.
     let childInverse=null;
     if(source.type==='GROUP'&&children.length) {
@@ -334,7 +352,18 @@ export function compileScene(snapshot,options={}) {
       catch {report('error','GROUP_TRANSFORM',source,'This group is collapsed to zero width or height, so its layers cannot be placed.');children=[];}
     }
     const animated=fade?fade.animated&&(fading||!seeThrough):fading,painted=fade?.painted||output.draws.some(d=>d.role==='fills')||cast.length>0||backgroundBlur>0;
-    output.children=children.map((c,i)=>visit(c,false,depth+1,childInverse,scaled,casting&&!filled,fade||seeThrough?{animated,painted:painted||i>0}:null));
+    const frosted=backgroundBlur&&!filled?1:0;
+    insideFrost+=frosted;
+    let beneath=painted;
+    output.children=children.map(c=>{
+      const mask=masks.get(c);
+      const vector=mask?.kind==='vector'?1:0;
+      if(mask) {hasMask=true;insideMask++;insideVectorMask+=vector;}
+      const child=visit(c,false,depth+1,childInverse,scaled,casting&&!filled,fade||seeThrough?{animated,painted:beneath}:null);
+      if(mask) {child.mask=mask;insideMask--;insideVectorMask-=vector;} else beneath=true;
+      return child;
+    });
+    insideFrost-=frosted;
     return output;
   }
   const root=visit(snapshot,true);
@@ -345,7 +374,7 @@ export function compileScene(snapshot,options={}) {
     checkImageLimits(scene,snapshot,report);
   }
   // Older players ignore unknown keys and would drop effects without a word.
-  return {format:'figma-metal',version:hasBlur?5:used.size?4:hasShadows?3:2,scenes:[scene],diagnostics,sourceMotion,motionSupport:{...MOTION_SUPPORT},exporter:{name:'Mettle',version:'0.3.0',source:'Figma Plugin API'}};
+  return {format:'figma-metal',version:hasMask?6:hasBlur?5:used.size?4:hasShadows?3:2,scenes:[scene],diagnostics,sourceMotion,motionSupport:{...MOTION_SUPPORT},exporter:{name:'Mettle',version:'0.3.0',source:'Figma Plugin API'}};
 }
 
 /** The player refuses more than 1024 images, images over 4096 pixels on a side, more than 64 megapixels and files over 32 MiB, of which 4 are left for the artwork. */
@@ -395,6 +424,7 @@ export function compileTransition(a,b,options={}) {
     if(!equal(x.size,y.size)||!equal(x.clip,y.clip)) report('TRANSITION_GEOMETRY',x.id,'Animated size/clip geometry is not implemented.');
     if(!equal(x.shadows,y.shadows)) report('TRANSITION_SHADOW',x.id,'Animated shadows are not implemented.');
     if(!equal(x.blur,y.blur)||!equal(x.backgroundBlur,y.backgroundBlur)) report('TRANSITION_BLUR',x.id,'Animated blur is not implemented.');
+    if(!equal(x.mask,y.mask)) report('TRANSITION_MASK',x.id,'Changing a mask is not implemented.');
     if(['a','b','c','d'].some(k=>Math.abs(x.transform[k]-y.transform[k])>1e-7)) report('TRANSITION_LINEAR_TRANSFORM',x.id,'A→B rotation, skew, or scale changes are not implemented.');
     track(x,'translationX',[x.transform.tx],[y.transform.tx]);track(x,'translationY',[x.transform.ty],[y.transform.ty]);
     track(x,'opacity',[x.opacity],[y.opacity]);

@@ -1,0 +1,4494 @@
+{
+  "provenance": {
+    "fileKey": "dKRxrva7njGnaezwZCp75G",
+    "node": "26:3",
+    "kind": "live-Figma-Plugin-API",
+    "note": "Captured 2026-12-25 from shapes made for this project. Geometry, paints and effects as returned by Figma. The cell “mask background blur” is left out here and painted white in the reference, because the exporter refuses it."
+  },
+  "snapshot": {
+    "id": "26:3",
+    "name": "Mask chart",
+    "type": "FRAME",
+    "width": 600,
+    "height": 500,
+    "relativeTransform": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "fills": [
+      {
+        "type": "SOLID",
+        "opacity": 1,
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+        }
+      }
+    ],
+    "fillGeometry": [
+      {
+        "windingRule": "NONZERO",
+        "data": "M0 0 L600 0 L600 500 L0 500 L0 0 Z"
+      }
+    ],
+    "clipsContent": true,
+    "children": [
+      {
+        "id": "26:4",
+        "name": "alpha ellipse",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:5",
+            "name": "below",
+            "type": "RECTANGLE",
+            "width": 90,
+            "height": 20,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                5
+              ],
+              [
+                0,
+                1,
+                5
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.6000000238418579,
+                  "g": 0.800000011920929,
+                  "b": 0.6000000238418579
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L90 0 L90 20 L0 20 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:6",
+            "name": "mask",
+            "type": "ELLIPSE",
+            "width": 80,
+            "height": 80,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M80 40 C80 62.0914 62.0914 80 40 80 C17.9086 80 0 62.0914 0 40 C0 17.9086 17.9086 0 40 0 C62.0914 0 80 17.9086 80 40 Z"
+              }
+            ],
+            "isMask": true,
+            "maskType": "ALPHA"
+          },
+          {
+            "id": "26:7",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 100 L0 100 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:8",
+            "name": "blue",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 50,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                30
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.20000000298023224,
+                  "b": 0.8999999761581421
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 50 L0 50 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:9",
+        "name": "alpha half fill",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            100
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:10",
+            "name": "below",
+            "type": "RECTANGLE",
+            "width": 90,
+            "height": 20,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                5
+              ],
+              [
+                0,
+                1,
+                5
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.6000000238418579,
+                  "g": 0.800000011920929,
+                  "b": 0.6000000238418579
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L90 0 L90 20 L0 20 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:11",
+            "name": "mask",
+            "type": "ELLIPSE",
+            "width": 80,
+            "height": 80,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 0.5,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M80 40 C80 62.0914 62.0914 80 40 80 C17.9086 80 0 62.0914 0 40 C0 17.9086 17.9086 0 40 0 C62.0914 0 80 17.9086 80 40 Z"
+              }
+            ],
+            "isMask": true,
+            "maskType": "ALPHA"
+          },
+          {
+            "id": "26:12",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 100 L0 100 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:13",
+            "name": "blue",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 50,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                30
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.20000000298023224,
+                  "b": 0.8999999761581421
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 50 L0 50 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:14",
+        "name": "alpha gradient",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            200
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:15",
+            "name": "mask",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 80,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [
+              {
+                "type": "GRADIENT_LINEAR",
+                "opacity": 1,
+                "gradientStops": [
+                  {
+                    "color": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0
+                    },
+                    "position": 0
+                  },
+                  {
+                    "color": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 1
+                    },
+                    "position": 1
+                  }
+                ],
+                "gradientTransform": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L80 0 L80 80 L0 80 L0 0 Z"
+              }
+            ],
+            "isMask": true,
+            "maskType": "ALPHA"
+          },
+          {
+            "id": "26:16",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 100 L0 100 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:17",
+            "name": "blue",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 50,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                30
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.20000000298023224,
+                  "b": 0.8999999761581421
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 50 L0 50 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:18",
+        "name": "alpha layer opacity",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            300
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:19",
+            "name": "mask",
+            "type": "ELLIPSE",
+            "width": 80,
+            "height": 80,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M80 40 C80 62.0914 62.0914 80 40 80 C17.9086 80 0 62.0914 0 40 C0 17.9086 17.9086 0 40 0 C62.0914 0 80 17.9086 80 40 Z"
+              }
+            ],
+            "opacity": 0.5,
+            "isMask": true,
+            "maskType": "ALPHA"
+          },
+          {
+            "id": "26:20",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 100 L0 100 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:21",
+            "name": "blue",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 50,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                30
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.20000000298023224,
+                  "b": 0.8999999761581421
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 50 L0 50 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:22",
+        "name": "vector half fill",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            400
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:23",
+            "name": "mask",
+            "type": "ELLIPSE",
+            "width": 80,
+            "height": 80,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 0.5,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M80 40 C80 62.0914 62.0914 80 40 80 C17.9086 80 0 62.0914 0 40 C0 17.9086 17.9086 0 40 0 C62.0914 0 80 17.9086 80 40 Z"
+              }
+            ],
+            "isMask": true,
+            "maskType": "VECTOR"
+          },
+          {
+            "id": "26:24",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 100 L0 100 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:25",
+            "name": "blue",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 50,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                30
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.20000000298023224,
+                  "b": 0.8999999761581421
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 50 L0 50 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:26",
+        "name": "vector layer opacity",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            500
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:27",
+            "name": "mask",
+            "type": "ELLIPSE",
+            "width": 80,
+            "height": 80,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M80 40 C80 62.0914 62.0914 80 40 80 C17.9086 80 0 62.0914 0 40 C0 17.9086 17.9086 0 40 0 C62.0914 0 80 17.9086 80 40 Z"
+              }
+            ],
+            "opacity": 0.5,
+            "isMask": true,
+            "maskType": "VECTOR"
+          },
+          {
+            "id": "26:28",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 100 L0 100 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:29",
+            "name": "blue",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 50,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                30
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.20000000298023224,
+                  "b": 0.8999999761581421
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 50 L0 50 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:30",
+        "name": "luminance ramp",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            100
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:31",
+            "name": "mask",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 80,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [
+              {
+                "type": "GRADIENT_LINEAR",
+                "opacity": 1,
+                "gradientStops": [
+                  {
+                    "color": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 1
+                    },
+                    "position": 0
+                  },
+                  {
+                    "color": {
+                      "r": 1,
+                      "g": 1,
+                      "b": 1,
+                      "a": 1
+                    },
+                    "position": 1
+                  }
+                ],
+                "gradientTransform": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L80 0 L80 80 L0 80 L0 0 Z"
+              }
+            ],
+            "isMask": true,
+            "maskType": "LUMINANCE"
+          },
+          {
+            "id": "26:32",
+            "name": "black",
+            "type": "RECTANGLE",
+            "width": 100,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:33",
+        "name": "luminance colours",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            100
+          ],
+          [
+            0,
+            1,
+            100
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:34",
+            "name": "mask",
+            "type": "FRAME",
+            "width": 100,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+              }
+            ],
+            "clipsContent": true,
+            "isMask": true,
+            "maskType": "LUMINANCE",
+            "children": [
+              {
+                "id": "26:35",
+                "name": "k0",
+                "type": "RECTANGLE",
+                "width": 20,
+                "height": 100,
+                "relativeTransform": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "opacity": 1,
+                    "color": {
+                      "r": 1,
+                      "g": 0,
+                      "b": 0
+                    }
+                  }
+                ],
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L20 0 L20 100 L0 100 L0 0 Z"
+                  }
+                ]
+              },
+              {
+                "id": "26:36",
+                "name": "k1",
+                "type": "RECTANGLE",
+                "width": 20,
+                "height": 100,
+                "relativeTransform": [
+                  [
+                    1,
+                    0,
+                    20
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "opacity": 1,
+                    "color": {
+                      "r": 0,
+                      "g": 1,
+                      "b": 0
+                    }
+                  }
+                ],
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L20 0 L20 100 L0 100 L0 0 Z"
+                  }
+                ]
+              },
+              {
+                "id": "26:37",
+                "name": "k2",
+                "type": "RECTANGLE",
+                "width": 20,
+                "height": 100,
+                "relativeTransform": [
+                  [
+                    1,
+                    0,
+                    40
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "opacity": 1,
+                    "color": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 1
+                    }
+                  }
+                ],
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L20 0 L20 100 L0 100 L0 0 Z"
+                  }
+                ]
+              },
+              {
+                "id": "26:38",
+                "name": "k3",
+                "type": "RECTANGLE",
+                "width": 20,
+                "height": 100,
+                "relativeTransform": [
+                  [
+                    1,
+                    0,
+                    60
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "opacity": 1,
+                    "color": {
+                      "r": 0.5,
+                      "g": 0.5,
+                      "b": 0.5
+                    }
+                  }
+                ],
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L20 0 L20 100 L0 100 L0 0 Z"
+                  }
+                ]
+              },
+              {
+                "id": "26:39",
+                "name": "k4",
+                "type": "RECTANGLE",
+                "width": 20,
+                "height": 100,
+                "relativeTransform": [
+                  [
+                    1,
+                    0,
+                    80
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "opacity": 1,
+                    "color": {
+                      "r": 1,
+                      "g": 1,
+                      "b": 1
+                    }
+                  }
+                ],
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L20 0 L20 100 L0 100 L0 0 Z"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "26:40",
+            "name": "black",
+            "type": "RECTANGLE",
+            "width": 100,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:41",
+        "name": "luminance half white",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            200
+          ],
+          [
+            0,
+            1,
+            100
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:42",
+            "name": "mask",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 80,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 0.5,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L80 0 L80 80 L0 80 L0 0 Z"
+              }
+            ],
+            "isMask": true,
+            "maskType": "LUMINANCE"
+          },
+          {
+            "id": "26:43",
+            "name": "black",
+            "type": "RECTANGLE",
+            "width": 100,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:44",
+        "name": "two masks",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            300
+          ],
+          [
+            0,
+            1,
+            100
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:45",
+            "name": "mask a",
+            "type": "ELLIPSE",
+            "width": 70,
+            "height": 70,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M70 35 C70 54.33 54.33 70 35 70 C15.67 70 0 54.33 0 35 C0 15.67 15.67 0 35 0 C54.33 0 70 15.67 70 35 Z"
+              }
+            ],
+            "isMask": true,
+            "maskType": "ALPHA"
+          },
+          {
+            "id": "26:46",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 100,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:47",
+            "name": "mask b",
+            "type": "ELLIPSE",
+            "width": 70,
+            "height": 70,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                30
+              ],
+              [
+                0,
+                1,
+                30
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M70 35 C70 54.33 54.33 70 35 70 C15.67 70 0 54.33 0 35 C0 15.67 15.67 0 35 0 C54.33 0 70 15.67 70 35 Z"
+              }
+            ],
+            "isMask": true,
+            "maskType": "ALPHA"
+          },
+          {
+            "id": "26:48",
+            "name": "blue",
+            "type": "RECTANGLE",
+            "width": 100,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 0.6000000238418579,
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.20000000298023224,
+                  "b": 0.8999999761581421
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:49",
+        "name": "hidden mask",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            400
+          ],
+          [
+            0,
+            1,
+            100
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:50",
+            "name": "mask",
+            "type": "ELLIPSE",
+            "width": 80,
+            "height": 80,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M80 40 C80 62.0914 62.0914 80 40 80 C17.9086 80 0 62.0914 0 40 C0 17.9086 17.9086 0 40 0 C62.0914 0 80 17.9086 80 40 Z"
+              }
+            ],
+            "visible": false,
+            "isMask": true,
+            "maskType": "ALPHA"
+          },
+          {
+            "id": "26:51",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 100 L0 100 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:52",
+            "name": "blue",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 50,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                30
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.20000000298023224,
+                  "b": 0.8999999761581421
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 50 L0 50 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:53",
+        "name": "stroked mask",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            500
+          ],
+          [
+            0,
+            1,
+            100
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:54",
+            "name": "mask",
+            "type": "ELLIPSE",
+            "width": 60,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                20
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 0.4000000059604645,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "strokeAlign": "CENTER",
+            "strokeGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M60 30 L55 30 C55 43.8071 43.8071 55 30 55 L30 60 L30 65 C49.33 65 65 49.33 65 30 L60 30 Z M30 60 L30 55 C16.1929 55 5 43.8071 5 30 L0 30 L-5 30 C-5 49.33 10.67 65 30 65 L30 60 Z M0 30 L5 30 C5 16.1929 16.1929 5 30 5 L30 0 L30 -5 C10.67 -5 -5 10.67 -5 30 L0 30 Z M30 0 L30 5 C43.8071 5 55 16.1929 55 30 L60 30 L65 30 C65 10.67 49.33 -5 30 -5 L30 0 Z"
+              }
+            ],
+            "isMask": true,
+            "maskType": "ALPHA"
+          },
+          {
+            "id": "26:55",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 100 L0 100 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:56",
+            "name": "blue",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 50,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                30
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.20000000298023224,
+                  "b": 0.8999999761581421
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 50 L0 50 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:57",
+        "name": "vector stroked",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            200
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:58",
+            "name": "mask",
+            "type": "ELLIPSE",
+            "width": 60,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                20
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "strokeAlign": "CENTER",
+            "strokeGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M60 30 L55 30 C55 43.8071 43.8071 55 30 55 L30 60 L30 65 C49.33 65 65 49.33 65 30 L60 30 Z M30 60 L30 55 C16.1929 55 5 43.8071 5 30 L0 30 L-5 30 C-5 49.33 10.67 65 30 65 L30 60 Z M0 30 L5 30 C5 16.1929 16.1929 5 30 5 L30 0 L30 -5 C10.67 -5 -5 10.67 -5 30 L0 30 Z M30 0 L30 5 C43.8071 5 55 16.1929 55 30 L60 30 L65 30 C65 10.67 49.33 -5 30 -5 L30 0 Z"
+              }
+            ],
+            "isMask": true,
+            "maskType": "VECTOR"
+          },
+          {
+            "id": "26:59",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 100 L0 100 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:60",
+            "name": "blue",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 50,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                30
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.20000000298023224,
+                  "b": 0.8999999761581421
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 50 L0 50 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:61",
+        "name": "mask with shadow",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            100
+          ],
+          [
+            0,
+            1,
+            200
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:62",
+            "name": "mask",
+            "type": "ELLIPSE",
+            "width": 50,
+            "height": 50,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                20
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M50 25 C50 38.8071 38.8071 50 25 50 C11.1929 50 0 38.8071 0 25 C0 11.1929 11.1929 0 25 0 C38.8071 0 50 11.1929 50 25 Z"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "visible": true,
+                "radius": 10,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0,
+                  "a": 1
+                },
+                "offset": {
+                  "x": 10,
+                  "y": 10
+                },
+                "spread": 0,
+                "blendMode": "NORMAL",
+                "showShadowBehindNode": true
+              }
+            ],
+            "isMask": true,
+            "maskType": "ALPHA"
+          },
+          {
+            "id": "26:63",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 100 L0 100 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:64",
+            "name": "blue",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 50,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                30
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.20000000298023224,
+                  "b": 0.8999999761581421
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 50 L0 50 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:65",
+        "name": "mask with blur",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            200
+          ],
+          [
+            0,
+            1,
+            200
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:66",
+            "name": "mask",
+            "type": "ELLIPSE",
+            "width": 60,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                20
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z"
+              }
+            ],
+            "effects": [
+              {
+                "type": "LAYER_BLUR",
+                "visible": true,
+                "radius": 16,
+                "blurType": "NORMAL"
+              }
+            ],
+            "isMask": true,
+            "maskType": "ALPHA"
+          },
+          {
+            "id": "26:67",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 100 L0 100 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:68",
+            "name": "blue",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 50,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                30
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.20000000298023224,
+                  "b": 0.8999999761581421
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 50 L0 50 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:69",
+        "name": "vector with blur",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            300
+          ],
+          [
+            0,
+            1,
+            200
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:70",
+            "name": "mask",
+            "type": "ELLIPSE",
+            "width": 60,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                20
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z"
+              }
+            ],
+            "effects": [
+              {
+                "type": "LAYER_BLUR",
+                "visible": true,
+                "radius": 16,
+                "blurType": "NORMAL"
+              }
+            ],
+            "isMask": true,
+            "maskType": "VECTOR"
+          },
+          {
+            "id": "26:71",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 100 L0 100 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:72",
+            "name": "blue",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 50,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                30
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.20000000298023224,
+                  "b": 0.8999999761581421
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 50 L0 50 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:73",
+        "name": "group mask",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            400
+          ],
+          [
+            0,
+            1,
+            200
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:76",
+            "name": "mask",
+            "type": "GROUP",
+            "width": 80,
+            "height": 80,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [],
+            "fillGeometry": [],
+            "isMask": true,
+            "maskType": "ALPHA",
+            "children": [
+              {
+                "id": "26:74",
+                "name": "a",
+                "type": "ELLIPSE",
+                "width": 50,
+                "height": 50,
+                "relativeTransform": [
+                  [
+                    1,
+                    0,
+                    10
+                  ],
+                  [
+                    0,
+                    1,
+                    10
+                  ]
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "opacity": 1,
+                    "color": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0
+                    }
+                  }
+                ],
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M50 25 C50 38.8071 38.8071 50 25 50 C11.1929 50 0 38.8071 0 25 C0 11.1929 11.1929 0 25 0 C38.8071 0 50 11.1929 50 25 Z"
+                  }
+                ]
+              },
+              {
+                "id": "26:75",
+                "name": "b",
+                "type": "ELLIPSE",
+                "width": 50,
+                "height": 50,
+                "relativeTransform": [
+                  [
+                    1,
+                    0,
+                    40
+                  ],
+                  [
+                    0,
+                    1,
+                    40
+                  ]
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "opacity": 0.5,
+                    "color": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0
+                    }
+                  }
+                ],
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M50 25 C50 38.8071 38.8071 50 25 50 C11.1929 50 0 38.8071 0 25 C0 11.1929 11.1929 0 25 0 C38.8071 0 50 11.1929 50 25 Z"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "26:77",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 100 L0 100 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:78",
+            "name": "blue",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 50,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                30
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.20000000298023224,
+                  "b": 0.8999999761581421
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 50 L0 50 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:79",
+        "name": "unfilled mask",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            500
+          ],
+          [
+            0,
+            1,
+            200
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:80",
+            "name": "mask",
+            "type": "ELLIPSE",
+            "width": 80,
+            "height": 80,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M80 40 C80 62.0914 62.0914 80 40 80 C17.9086 80 0 62.0914 0 40 C0 17.9086 17.9086 0 40 0 C62.0914 0 80 17.9086 80 40 Z"
+              }
+            ],
+            "isMask": true,
+            "maskType": "ALPHA"
+          },
+          {
+            "id": "26:81",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 100 L0 100 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:82",
+            "name": "blue",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 50,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                30
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.20000000298023224,
+                  "b": 0.8999999761581421
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 50 L0 50 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:83",
+        "name": "unfilled vector",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            300
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:84",
+            "name": "mask",
+            "type": "ELLIPSE",
+            "width": 80,
+            "height": 80,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M80 40 C80 62.0914 62.0914 80 40 80 C17.9086 80 0 62.0914 0 40 C0 17.9086 17.9086 0 40 0 C62.0914 0 80 17.9086 80 40 Z"
+              }
+            ],
+            "isMask": true,
+            "maskType": "VECTOR"
+          },
+          {
+            "id": "26:85",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 100 L0 100 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:86",
+            "name": "blue",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 50,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                30
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.20000000298023224,
+                  "b": 0.8999999761581421
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 50 L0 50 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:87",
+        "name": "shadow on parent",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            100
+          ],
+          [
+            0,
+            1,
+            300
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:88",
+            "name": "parent",
+            "type": "FRAME",
+            "width": 100,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "visible": true,
+                "radius": 10,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0,
+                  "a": 0.800000011920929
+                },
+                "offset": {
+                  "x": 8,
+                  "y": 12
+                },
+                "spread": 0,
+                "blendMode": "NORMAL",
+                "showShadowBehindNode": true
+              }
+            ],
+            "children": [
+              {
+                "id": "26:89",
+                "name": "mask",
+                "type": "ELLIPSE",
+                "width": 50,
+                "height": 50,
+                "relativeTransform": [
+                  [
+                    1,
+                    0,
+                    20
+                  ],
+                  [
+                    0,
+                    1,
+                    15
+                  ]
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "opacity": 1,
+                    "color": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0
+                    }
+                  }
+                ],
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M50 25 C50 38.8071 38.8071 50 25 50 C11.1929 50 0 38.8071 0 25 C0 11.1929 11.1929 0 25 0 C38.8071 0 50 11.1929 50 25 Z"
+                  }
+                ],
+                "isMask": true,
+                "maskType": "ALPHA"
+              },
+              {
+                "id": "26:90",
+                "name": "red",
+                "type": "RECTANGLE",
+                "width": 100,
+                "height": 100,
+                "relativeTransform": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "opacity": 1,
+                    "color": {
+                      "r": 0.8999999761581421,
+                      "g": 0.10000000149011612,
+                      "b": 0.10000000149011612
+                    }
+                  }
+                ],
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:91",
+        "name": "shadow inside",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            200
+          ],
+          [
+            0,
+            1,
+            300
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:92",
+            "name": "mask",
+            "type": "ELLIPSE",
+            "width": 80,
+            "height": 80,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M80 40 C80 62.0914 62.0914 80 40 80 C17.9086 80 0 62.0914 0 40 C0 17.9086 17.9086 0 40 0 C62.0914 0 80 17.9086 80 40 Z"
+              }
+            ],
+            "isMask": true,
+            "maskType": "ALPHA"
+          },
+          {
+            "id": "26:93",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 30,
+            "height": 30,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                30
+              ],
+              [
+                0,
+                1,
+                30
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L30 0 L30 30 L0 30 L0 0 Z"
+              }
+            ],
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "visible": true,
+                "radius": 10,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0,
+                  "a": 1
+                },
+                "offset": {
+                  "x": 10,
+                  "y": 10
+                },
+                "spread": 0,
+                "blendMode": "NORMAL",
+                "showShadowBehindNode": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:94",
+        "name": "half content",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            300
+          ],
+          [
+            0,
+            1,
+            300
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:95",
+            "name": "below",
+            "type": "RECTANGLE",
+            "width": 90,
+            "height": 20,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                5
+              ],
+              [
+                0,
+                1,
+                5
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.6000000238418579,
+                  "g": 0.800000011920929,
+                  "b": 0.6000000238418579
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L90 0 L90 20 L0 20 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:96",
+            "name": "mask",
+            "type": "ELLIPSE",
+            "width": 80,
+            "height": 80,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 0.699999988079071,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M80 40 C80 62.0914 62.0914 80 40 80 C17.9086 80 0 62.0914 0 40 C0 17.9086 17.9086 0 40 0 C62.0914 0 80 17.9086 80 40 Z"
+              }
+            ],
+            "isMask": true,
+            "maskType": "ALPHA"
+          },
+          {
+            "id": "26:97",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 100,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+              }
+            ],
+            "opacity": 0.5
+          },
+          {
+            "id": "26:98",
+            "name": "blue",
+            "type": "RECTANGLE",
+            "width": 50,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                50
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.20000000298023224,
+                  "b": 0.8999999761581421
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L50 0 L50 100 L0 100 L0 0 Z"
+              }
+            ],
+            "opacity": 0.5
+          }
+        ]
+      },
+      {
+        "id": "26:99",
+        "name": "masked group half",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            400
+          ],
+          [
+            0,
+            1,
+            300
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:102",
+            "name": "masked group",
+            "type": "GROUP",
+            "width": 80,
+            "height": 80,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [],
+            "fillGeometry": [],
+            "opacity": 0.5,
+            "children": [
+              {
+                "id": "26:100",
+                "name": "mask",
+                "type": "ELLIPSE",
+                "width": 80,
+                "height": 80,
+                "relativeTransform": [
+                  [
+                    1,
+                    0,
+                    10
+                  ],
+                  [
+                    0,
+                    1,
+                    10
+                  ]
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "opacity": 1,
+                    "color": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0
+                    }
+                  }
+                ],
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M80 40 C80 62.0914 62.0914 80 40 80 C17.9086 80 0 62.0914 0 40 C0 17.9086 17.9086 0 40 0 C62.0914 0 80 17.9086 80 40 Z"
+                  }
+                ],
+                "isMask": true,
+                "maskType": "ALPHA"
+              },
+              {
+                "id": "26:101",
+                "name": "red",
+                "type": "RECTANGLE",
+                "width": 100,
+                "height": 100,
+                "relativeTransform": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "opacity": 1,
+                    "color": {
+                      "r": 0.8999999761581421,
+                      "g": 0.10000000149011612,
+                      "b": 0.10000000149011612
+                    }
+                  }
+                ],
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:103",
+        "name": "rotated mask",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            500
+          ],
+          [
+            0,
+            1,
+            300
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:104",
+            "name": "mask",
+            "type": "RECTANGLE",
+            "width": 50,
+            "height": 50,
+            "relativeTransform": [
+              [
+                0.7071068286895752,
+                -0.7071068286895752,
+                50
+              ],
+              [
+                0.7071068286895752,
+                0.7071068286895752,
+                10
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 8 C0 3.58172 3.58172 0 8 0 L42 0 C46.4183 0 50 3.58172 50 8 L50 42 C50 46.4183 46.4183 50 42 50 L8 50 C3.58172 50 0 46.4183 0 42 L0 8 Z"
+              }
+            ],
+            "isMask": true,
+            "maskType": "ALPHA"
+          },
+          {
+            "id": "26:105",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 100 L0 100 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:106",
+            "name": "blue",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 50,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                30
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.20000000298023224,
+                  "b": 0.8999999761581421
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 50 L0 50 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:107",
+        "name": "clipping parent",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            400
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "clipsContent": true,
+        "children": [
+          {
+            "id": "26:108",
+            "name": "mask",
+            "type": "ELLIPSE",
+            "width": 90,
+            "height": 90,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                40
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M90 45 C90 69.8528 69.8528 90 45 90 C20.1472 90 0 69.8528 0 45 C0 20.1472 20.1472 0 45 0 C69.8528 0 90 20.1472 90 45 Z"
+              }
+            ],
+            "isMask": true,
+            "maskType": "ALPHA"
+          },
+          {
+            "id": "26:109",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 150,
+            "height": 150,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L150 0 L150 150 L0 150 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:110",
+        "name": "frame mask",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            100
+          ],
+          [
+            0,
+            1,
+            400
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:111",
+            "name": "mask",
+            "type": "FRAME",
+            "width": 60,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                20
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 0.5,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 16 C0 7.16344 7.16344 0 16 0 L44 0 C52.8366 0 60 7.16344 60 16 L60 44 C60 52.8366 52.8366 60 44 60 L16 60 C7.16344 60 0 52.8366 0 44 L0 16 Z"
+              }
+            ],
+            "clipsContent": true,
+            "isMask": true,
+            "maskType": "ALPHA",
+            "children": [
+              {
+                "id": "26:112",
+                "name": "inner",
+                "type": "ELLIPSE",
+                "width": 60,
+                "height": 60,
+                "relativeTransform": [
+                  [
+                    1,
+                    0,
+                    30
+                  ],
+                  [
+                    0,
+                    1,
+                    30
+                  ]
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "opacity": 1,
+                    "color": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0
+                    }
+                  }
+                ],
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "26:113",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 100 L0 100 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:114",
+            "name": "blue",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 50,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                30
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.20000000298023224,
+                  "b": 0.8999999761581421
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 50 L0 50 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:115",
+        "name": "vector frame mask",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            200
+          ],
+          [
+            0,
+            1,
+            400
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:116",
+            "name": "mask",
+            "type": "FRAME",
+            "width": 60,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                20
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 16 C0 7.16344 7.16344 0 16 0 L44 0 C52.8366 0 60 7.16344 60 16 L60 44 C60 52.8366 52.8366 60 44 60 L16 60 C7.16344 60 0 52.8366 0 44 L0 16 Z"
+              }
+            ],
+            "isMask": true,
+            "maskType": "VECTOR",
+            "children": [
+              {
+                "id": "26:117",
+                "name": "inner",
+                "type": "ELLIPSE",
+                "width": 60,
+                "height": 40,
+                "relativeTransform": [
+                  [
+                    1,
+                    0,
+                    30
+                  ],
+                  [
+                    0,
+                    1,
+                    30
+                  ]
+                ],
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "opacity": 1,
+                    "color": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0
+                    }
+                  }
+                ],
+                "fillGeometry": [
+                  {
+                    "windingRule": "NONZERO",
+                    "data": "M60 20 C60 31.0457 46.5685 40 30 40 C13.4315 40 0 31.0457 0 20 C0 8.9543 13.4315 0 30 0 C46.5685 0 60 8.9543 60 20 Z"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "26:118",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 100 L0 100 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:119",
+            "name": "blue",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 50,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                30
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.20000000298023224,
+                  "b": 0.8999999761581421
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 50 L0 50 L0 0 Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "26:120",
+        "name": "mask last",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            300
+          ],
+          [
+            0,
+            1,
+            400
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:121",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 100 L0 100 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:122",
+            "name": "blue",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 50,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                30
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.20000000298023224,
+                  "b": 0.8999999761581421
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 50 L0 50 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:123",
+            "name": "mask",
+            "type": "ELLIPSE",
+            "width": 80,
+            "height": 80,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0,
+                  "g": 0.6000000238418579,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M80 40 C80 62.0914 62.0914 80 40 80 C17.9086 80 0 62.0914 0 40 C0 17.9086 17.9086 0 40 0 C62.0914 0 80 17.9086 80 40 Z"
+              }
+            ],
+            "isMask": true,
+            "maskType": "ALPHA"
+          }
+        ]
+      },
+      {
+        "id": "26:129",
+        "name": "frosted inside",
+        "type": "FRAME",
+        "width": 100,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            500
+          ],
+          [
+            0,
+            1,
+            400
+          ]
+        ],
+        "fills": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L100 0 L100 100 L0 100 L0 0 Z"
+          }
+        ],
+        "children": [
+          {
+            "id": "26:130",
+            "name": "red",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 100,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.8999999761581421,
+                  "g": 0.10000000149011612,
+                  "b": 0.10000000149011612
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 100 L0 100 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:131",
+            "name": "blue",
+            "type": "RECTANGLE",
+            "width": 60,
+            "height": 50,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                30
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.20000000298023224,
+                  "b": 0.8999999761581421
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L60 0 L60 50 L0 50 L0 0 Z"
+              }
+            ]
+          },
+          {
+            "id": "26:132",
+            "name": "mask",
+            "type": "ELLIPSE",
+            "width": 80,
+            "height": 80,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M80 40 C80 62.0914 62.0914 80 40 80 C17.9086 80 0 62.0914 0 40 C0 17.9086 17.9086 0 40 0 C62.0914 0 80 17.9086 80 40 Z"
+              }
+            ],
+            "isMask": true,
+            "maskType": "ALPHA"
+          },
+          {
+            "id": "26:133",
+            "name": "frost",
+            "type": "RECTANGLE",
+            "width": 100,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 0.20000000298023224,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1
+                }
+              }
+            ],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L100 0 L100 60 L0 60 L0 0 Z"
+              }
+            ],
+            "effects": [
+              {
+                "type": "BACKGROUND_BLUR",
+                "visible": true,
+                "radius": 16,
+                "blurType": "NORMAL"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

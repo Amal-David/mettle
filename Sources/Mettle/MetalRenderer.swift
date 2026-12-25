@@ -60,7 +60,8 @@ private final class PreparedNode {
     let draws: [PreparedDraw]
     let clip: Mesh?
     let shadows: [PreparedShadow]
-    let children: [PreparedNode]
+    /// Children in paint order. Those in one run share a mask, if it has one.
+    let runs: [(mask: PreparedNode?, layers: [PreparedNode])]
     /// This layer or one inside it blurs what is behind it.
     let hasBackgroundBlur: Bool
     init(_ source: Node, device: MTLDevice, vertices: inout Int, tolerance: Double) throws {
@@ -82,7 +83,14 @@ private final class PreparedNode {
         self.draws = draws
         self.clip = try makeMesh(source.clip)
         self.shadows = try (source.shadows ?? []).map { PreparedShadow(source:$0,contour:try makeMesh($0.contour ?? [])) }
-        self.children = try source.children.map { try PreparedNode($0,device:device,vertices:&vertices,tolerance:tolerance) }
+        var runs: [(mask: PreparedNode?, layers: [PreparedNode])] = [], masked = 0
+        for child in source.children {
+            let node = try PreparedNode(child,device:device,vertices:&vertices,tolerance:tolerance)
+            if let mask = child.mask { runs.append((node,[])); masked = mask.layers; continue }
+            if masked == 0, runs.isEmpty || runs[runs.count-1].mask != nil { runs.append((nil,[])) }
+            runs[runs.count-1].layers.append(node); masked = max(0,masked-1)
+        }
+        self.runs = runs
         self.hasBackgroundBlur = source.hasBackgroundBlur
     }
 }
@@ -151,6 +159,8 @@ private enum Operation {
     case paint(Mesh, Uniforms, [GPUStop])
     case image(Mesh, Uniforms, MTLTexture)
     case composite(Surface, mask: Surface?, alpha: Float)
+    /// Turns a picture's brightness into coverage.
+    case luminance(Surface)
     case placed(Surface, mask: Surface?, Placement, MTLScissorRect)
     case frost(Surface, shape: Surface, FrostPlacement, MTLScissorRect)
     case shadow(Surface, mask: Surface?, ShadowUniforms, MTLScissorRect)
@@ -158,6 +168,7 @@ private enum Operation {
     var sources: [Surface] {
         switch self {
         case .paint, .image: return []
+        case .luminance(let source): return [source]
         case .composite(let source, let mask, _), .placed(let source, let mask, _, _), .shadow(let source, let mask, _, _): return [source]+(mask.map { [$0] } ?? [])
         case .frost(let blurred, let shape, _, _): return [blurred,shape]
         }
@@ -216,6 +227,8 @@ private final class FrameResources {
     var frosted: [(node: PreparedNode, area: Bounds)] = []
     /// Set if what lies past the canvas edge is unknown and must not count as a backdrop.
     var backdropLimit: Bounds?
+    /// Set while painting a vector mask, which ignores how transparent its paints are.
+    var opaquePaints = false
     /// Reusable sample storage for split passes. Not counted in the surface budget.
     var splitSamples: [MTLTexture] = []
     var width = 0
@@ -279,7 +292,7 @@ public final class MetalRenderer {
         self.compositePipeline = try pipeline("fm_fullscreen","fm_composite",samples:samples)
         self.resolvePipeline = rasterScale == 1 && !scene.root.hasBackgroundBlur ? nil : try pipeline("fm_fullscreen","fm_downsample",samples:1,blend:.none)
         self.shadowPipeline = scene.root.hasShadows ? try pipeline("fm_fullscreen","fm_shadow",samples:samples) : nil
-        self.placedPipeline = scene.root.hasBlur ? try pipeline("fm_fullscreen","fm_placed",samples:samples) : nil
+        self.placedPipeline = scene.root.hasBlur || scene.root.hasMask ? try pipeline("fm_fullscreen","fm_placed",samples:samples) : nil
         self.frostPipeline = scene.root.hasBackgroundBlur ? try pipeline("fm_fullscreen","fm_frost",samples:samples,blend:.replace) : nil
         self.textures = try ImageTexture.load(scene.images ?? [:],device:device,queue:queue)
         self.imagePipeline = textures.isEmpty ? nil : try pipeline("fm_vertex","fm_image",samples:samples)
@@ -437,6 +450,13 @@ public final class MetalRenderer {
                 e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:3)
                 // Sampled for the last time: later passes may overwrite it.
                 source.uses -= 1; mask?.uses -= 1
+            case .luminance(let source):
+                e.setRenderPipelineState(compositePipeline)
+                e.setFragmentTexture(source.color,index:0); e.setFragmentTexture(source.color,index:1)
+                var options = SIMD4<Float>(1,0,1,0)
+                e.setFragmentBytes(&options,length:MemoryLayout<SIMD4<Float>>.stride,index:0)
+                e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:3)
+                source.uses -= 1
             case .placed(let source, let mask, var u, let area):
                 guard let placedPipeline else { continue }
                 e.setRenderPipelineState(placedPipeline)
@@ -556,6 +576,7 @@ public final class MetalRenderer {
         try castShadows(of:node,parent:parent,time:time,into:surface,frame:frame,command:command,stats:&stats) { $0.kind == "drop" && !late($0) }
         try blurBackground(of:node,parent:parent,time:time,into:surface,frame:frame,command:command,stats:&stats)
         func drawRole(_ role:String) {
+            if frame.opaquePaints { return drawOpaque(role,of:node,state:state,world:world,into:surface,frame:frame) }
             for item in node.draws where item.source.role == role {
                 var paint = item.source.paint
                 if let color = state.colors["\(role):\(item.source.paintIndex)"] { paint.color = color; paint.opacity = 1 }
@@ -563,7 +584,7 @@ public final class MetalRenderer {
             }
         }
         drawRole("fills")
-        try renderChildren(of:node,world:world,into:surface,frame:frame,command:command,stats:&stats) { child, target, stats in
+        try renderChildren(of:node,world:world,time:time,into:surface,frame:frame,command:command,stats:&stats) { child, target, stats in
             try renderNode(child,parent:world,time:time,target:target,frame:frame,command:command,stats:&stats)
         }
         try castShadows(of:node,parent:parent,time:time,into:surface,frame:frame,command:command,stats:&stats) { $0.kind == "inner" }
@@ -698,7 +719,9 @@ public final class MetalRenderer {
             guard let cut = clip == nil ? shape : shape.intersection(clip!) else { return own }
             inner = cut
         }
-        return own+node.children.flatMap { frostedAreas(of:$0,parent:world,time:time,canvas:canvas,clip:inner) }
+        return node.runs.reduce(into:own) { areas, run in
+            for child in run.layers { areas += frostedAreas(of:child,parent:world,time:time,canvas:canvas,clip:inner) }
+        }
     }
     /// What `surface` shows so far, or nil if nothing. Painting continues on top of the copy.
     /// The result carries one use for the caller besides the one for `surface`.
@@ -723,7 +746,17 @@ public final class MetalRenderer {
         if state.opacity <= 0 { return nil }
         let world = parent*state.transform
         var children: Bounds?
-        for child in node.children { if let b = bounds(of:child,parent:world,time:time,effectScale:effectScale) { children = b.union(children) } }
+        for run in node.runs {
+            var limit: Bounds?
+            if let mask = run.mask {
+                guard let cover = bounds(of:mask,parent:world,time:time,effectScale:effectScale) else { continue }
+                limit = cover
+            }
+            for child in run.layers {
+                guard let whole = bounds(of:child,parent:world,time:time,effectScale:effectScale), let seen = limit == nil ? whole : whole.intersection(limit!) else { continue }
+                children = seen.union(children)
+            }
+        }
         if !node.source.clip.isEmpty { children = node.clip.flatMap { children?.intersection($0.bounds.transformed(world)) } }
         var result = node.draws.reduce(children) { $1.mesh.bounds.transformed(world*$1.source.transform).union($0) }
         guard let scale = effectScale else { return result }
@@ -742,27 +775,35 @@ public final class MetalRenderer {
         let state = node.source.evaluate(at:time)
         if state.opacity <= 0 { return }
         let world = parent*state.transform
-        func drawRole(_ role: String) {
-            for item in node.draws where item.source.role == role {
-                let paint = item.source.paint
-                let alpha = state.colors["\(role):\(item.source.paintIndex)"]?.a
-                    ?? paint.opacity*(paint.kind == "solid" || paint.kind == "image" ? paint.color.a : paint.stops.map(\.color.a).max() ?? 0)
-                if alpha > 0 { draw(item.mesh,paint:paint.kind == "image" ? paint : Paint(),size:item.source.size,world:world*item.source.transform,silhouette:true,into:target) }
-            }
-        }
-        drawRole("fills")
-        try renderChildren(of:node,world:world,into:target,frame:frame,command:command,stats:&stats) { child, target, stats in
+        drawOpaque("fills",of:node,state:state,world:world,into:target,frame:frame)
+        try renderChildren(of:node,world:world,time:time,into:target,frame:frame,command:command,stats:&stats) { child, target, stats in
             try renderSilhouette(child,parent:world,time:time,target:target,frame:frame,command:command,stats:&stats)
         }
-        drawRole("strokes")
+        drawOpaque("strokes",of:node,state:state,world:world,into:target,frame:frame)
     }
-    private func renderChildren(of node: PreparedNode, world: Affine, into surface: Surface, frame: FrameResources, command: MTLCommandBuffer,
+    /// Vector masks also fill the transparent parts of pictures, as Figma does. Shadows do not.
+    private func drawOpaque(_ role: String, of node: PreparedNode, state: NodeState, world: Affine, into target: Surface, frame: FrameResources) {
+        for item in node.draws where item.source.role == role {
+            let paint = item.source.paint
+            let alpha = state.colors["\(role):\(item.source.paintIndex)"]?.a
+                ?? paint.opacity*(paint.kind == "solid" || paint.kind == "image" ? paint.color.a : paint.stops.map(\.color.a).max() ?? 0)
+            if alpha > 0 { draw(item.mesh,paint:paint.kind == "image" && !frame.opaquePaints ? paint : Paint(color:RGBA(0,0,0)),size:item.source.size,world:world*item.source.transform,silhouette:true,into:target) }
+        }
+    }
+    private func renderChildren(of node: PreparedNode, world: Affine, time: Double, into surface: Surface, frame: FrameResources, command: MTLCommandBuffer,
                                 stats: inout RenderStatistics, render: (PreparedNode, Surface, inout RenderStatistics) throws -> Void) throws {
+        func renderRuns(_ target: Surface) throws {
+            for run in node.runs {
+                if let mask = run.mask {
+                    try renderMasked(run.layers,by:mask,world:world,time:time,into:target,frame:frame,command:command,stats:&stats,render:render)
+                } else { for child in run.layers { try render(child,target,&stats) } }
+            }
+        }
         if let clip = node.clip, node.hasBackgroundBlur {
             let clipArea = clip.bounds.transformed(world)
             // The usual screen frame clips at the canvas edge, where the final copy cuts anyway.
             if surface === frame.open.first?.surface, clip.isRectangle, world.b == 0, world.c == 0, clipArea.grown(1e-6,1e-6).contains(frame.canvas) {
-                for child in node.children { try render(child,surface,&stats) }
+                try renderRuns(surface)
                 return
             }
             guard let area = clipArea.intersection(surface.bounds) else { return }
@@ -771,15 +812,15 @@ public final class MetalRenderer {
             try finish(mask,frame:frame,command:command,stats:&stats)
             let children = try acquire(frame,parent:surface,covering:area,command:command,stats:&stats)
             frame.open.append(OpenSurface(surface:children,mask:mask,clip:(clip.bounds,.scale(1/surface.scale,1/surface.scale)*world))); defer { frame.open.removeLast() }
-            for child in node.children { try render(child,children,&stats) }
+            try renderRuns(children)
             try close(children,into:surface,frame:frame,command:command,stats:&stats) { layer, _ in
                 mask.uses += 1
                 return .placed(layer,mask:mask,Placement(place:place(layer,in:surface),mode:SIMD4(1,0,0,0)),scissor(area,in:surface))
             }
             mask.uses -= 1
-        } else if let clip = node.clip, !node.children.isEmpty {
+        } else if let clip = node.clip, !node.runs.isEmpty {
             let children = try acquire(frame,parent:surface,command:command,stats:&stats)
-            for child in node.children { try render(child,children,&stats) }
+            try renderRuns(children)
             try finish(children,frame:frame,command:command,stats:&stats)
             let mask = try acquire(frame,parent:surface,command:command,stats:&stats)
             draw(clip,paint:Paint(),size:node.source.size,world:world,into:mask)
@@ -788,8 +829,39 @@ public final class MetalRenderer {
         } else if node.source.clip.isEmpty {
             // An explicitly supplied clip that tessellates to zero area clips
             // every child. It is different from a node with no clip at all.
-            for child in node.children { try render(child,surface,&stats) }
+            try renderRuns(surface)
         }
+    }
+    private func renderMasked(_ layers: [PreparedNode], by mask: PreparedNode, world: Affine, time: Double, into surface: Surface, frame: FrameResources,
+                              command: MTLCommandBuffer, stats: inout RenderStatistics, render: (PreparedNode, Surface, inout RenderStatistics) throws -> Void) throws {
+        guard !layers.isEmpty, let area = bounds(of:mask,parent:world,time:time,effectScale:frame.scale)?.intersection(surface.bounds) else { return }
+        func drawMask(_ stats: inout RenderStatistics) throws -> Surface {
+            let cover = try acquire(frame,parent:surface,covering:area,command:command,stats:&stats)
+            do {
+                let opaque = frame.opaquePaints
+                defer { frame.opaquePaints = opaque }
+                frame.opaquePaints = opaque || mask.source.mask?.kind == "vector"
+                try render(mask,cover,&stats)
+            }
+            try finish(cover,frame:frame,command:command,stats:&stats)
+            guard mask.source.mask?.kind == "luminance" else { return cover }
+            let brightness = try acquire(frame,parent:surface,covering:area,command:command,stats:&stats)
+            brightness.record(.luminance(cover))
+            try finish(brightness,frame:frame,command:command,stats:&stats)
+            return brightness
+        }
+        // Frosted layers read the mask while they are drawn. Otherwise it is drawn once the layers are
+        // finished, so that it can reuse their textures.
+        var cover = layers.contains(where:\.hasBackgroundBlur) ? try drawMask(&stats) : nil
+        let content = try acquire(frame,parent:surface,covering:area,command:command,stats:&stats)
+        frame.open.append(OpenSurface(surface:content,mask:cover)); defer { frame.open.removeLast() }
+        for layer in layers { try render(layer,content,&stats) }
+        try close(content,into:surface,frame:frame,command:command,stats:&stats) { layer, stats in
+            let drawn = try cover ?? drawMask(&stats)
+            cover = drawn; drawn.uses += 1
+            return .placed(layer,mask:drawn,Placement(place:place(layer,in:surface),mode:SIMD4(1,0,0,0)),scissor(area,in:surface))
+        }
+        cover?.uses -= 1
     }
     /// Casts the shadows `chosen` picks, which must all be of one kind.
     private func castShadows(of node: PreparedNode, parent: Affine, time: Double, into surface: Surface, frame: FrameResources,

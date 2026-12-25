@@ -74,6 +74,14 @@ public struct Shadow: Codable, Equatable, Sendable {
         self.hiddenBehindLayer = hiddenBehindLayer; self.contour = contour
     }
 }
+/// Makes a layer a mask: it paints nothing, and hides the next `layers` siblings wherever it does not
+/// cover them. "alpha" covers with the layer's finished picture, "vector" with the same picture as if
+/// every paint were opaque, "luminance" with the picture's brightness.
+public struct Mask: Codable, Equatable, Sendable {
+    public var kind: String
+    public var layers: Int
+    public init(kind: String = "alpha", layers: Int) { self.kind = kind; self.layers = layers }
+}
 public struct Node: Codable, Sendable {
     public var id: String
     public var name: String
@@ -92,12 +100,14 @@ public struct Node: Codable, Sendable {
     /// Radius that blurs what is already painted behind this layer, wherever the layer paints
     /// anything. Requires format version 5.
     public var backgroundBlur: Double?
+    /// Requires format version 6.
+    public var mask: Mask?
     public init(id: String, name: String = "", transform: Affine = .identity,
                 size: Point = Point(100,100), opacity: Double = 1, origin: Point = Point(),
                 draws: [Draw] = [], clip: [VectorPath] = [], bindings: [MettleBinding] = [], children: [Node] = [],
-                shadows: [Shadow]? = nil, blur: Double? = nil, backgroundBlur: Double? = nil) {
+                shadows: [Shadow]? = nil, blur: Double? = nil, backgroundBlur: Double? = nil, mask: Mask? = nil) {
         self.id = id; self.name = name; self.transform = transform; self.size = size; self.opacity = opacity
-        self.origin = origin; self.draws = draws; self.clip = clip; self.bindings = bindings; self.children = children; self.shadows = shadows; self.blur = blur; self.backgroundBlur = backgroundBlur
+        self.origin = origin; self.draws = draws; self.clip = clip; self.bindings = bindings; self.children = children; self.shadows = shadows; self.blur = blur; self.backgroundBlur = backgroundBlur; self.mask = mask
     }
 }
 public struct MettleScene: Codable, Sendable {
@@ -132,7 +142,7 @@ public struct SceneDocument: Codable, Sendable {
     public var scenes: [MettleScene]
     public var diagnostics: [Diagnostic]
     public init(scenes: [MettleScene], diagnostics: [Diagnostic] = []) {
-        self.format = "figma-metal"; self.version = scenes.contains { $0.root.hasBlur } ? 5 : scenes.contains { $0.images != nil } ? 4 : scenes.contains { $0.root.hasShadows } ? 3 : 2; self.scenes = scenes; self.diagnostics = diagnostics
+        self.format = "figma-metal"; self.version = scenes.contains { $0.root.hasMask } ? 6 : scenes.contains { $0.root.hasBlur } ? 5 : scenes.contains { $0.images != nil } ? 4 : scenes.contains { $0.root.hasShadows } ? 3 : 2; self.scenes = scenes; self.diagnostics = diagnostics
     }
     public static func load(url: URL, allowPartial: Bool = false) throws -> SceneDocument {
         let values = try url.resourceValues(forKeys: [.fileSizeKey])
@@ -158,7 +168,7 @@ public struct SceneDocument: Codable, Sendable {
         return document
     }
     public func validate(allowPartial: Bool = false) throws {
-        guard format == "figma-metal", (1...5).contains(version) else { throw SceneError.unsupported("Document format/version") }
+        guard format == "figma-metal", (1...6).contains(version) else { throw SceneError.unsupported("Document format/version") }
         guard !scenes.isEmpty, scenes.count <= 64 else { throw SceneError.invalid("Expected 1...64 scenes") }
         if !allowPartial, let issue = diagnostics.first(where: {$0.severity == "error"}) {
             throw SceneError.unsupported("\(issue.code) at \(issue.nodeID): \(issue.message)")
@@ -176,6 +186,7 @@ public struct SceneDocument: Codable, Sendable {
                   images.values.reduce(0, { $0+$1.width*$1.height }) <= 64*1024*1024 else {
                 throw SceneError.invalid("A scene may have up to 1024 images, 4096 pixels on a side and 64 megapixels in total")
             }
+            guard scene.root.mask == nil else { throw SceneError.invalid("The root has nothing to mask") }
             var ids = Set<String>(); var count = 0
             try validateNode(scene.root, images: images, depth: 0, ids: &ids, count: &count)
         }
@@ -207,6 +218,14 @@ public struct SceneDocument: Codable, Sendable {
         for blur in [node.blur,node.backgroundBlur].compactMap({ $0 }) {
             guard blur == 0 || version >= 5 else { throw SceneError.invalid("Blur requires scene format version 5") }
             guard blur.isFinite, (0...4096).contains(blur) else { throw SceneError.invalid("Blur at \(node.id)") }
+        }
+        for (index,child) in node.children.enumerated() {
+            guard let mask = child.mask else { continue }
+            guard version >= 6 else { throw SceneError.invalid("Masks require scene format version 6") }
+            guard ["alpha","vector","luminance"].contains(mask.kind), (0..<node.children.count-index).contains(mask.layers),
+                  node.children[(index+1)...].prefix(mask.layers).allSatisfy({ $0.mask == nil }), !child.hasBackgroundBlur else {
+                throw SceneError.invalid("Mask at \(child.id)")
+            }
         }
         for draw in node.draws {
             guard draw.transform.isFinite, draw.size.x.isFinite, draw.size.y.isFinite,

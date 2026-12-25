@@ -34,6 +34,13 @@ Background blur also follows `fixtures/blur`. A frosted layer reads the picture 
 
 A clipped or faded parent is drawn into its own texture, so the renderer first flattens the open parents' pictures to get what the panel sees. Pictures are blurred at 16 bits per channel, at a reduced size for wide blurs.
 
+Masks follow rules measured from Figma renders in `fixtures/masks`. A mask paints nothing itself and covers the layers painted after it, up to the next mask; a hidden mask still ends the one before. The exporter resolves this into `mask: {kind, layers}` on the mask's node, where `layers` counts the siblings that follow it. The renderer draws the mask and those layers into two textures the size of the mask, then multiplies them. The mask is drawn last unless a frosted layer needs it earlier, so it can reuse textures.
+
+- `alpha` uses the mask's finished picture, effects and opacity included.
+- `vector` uses the same picture as if every visible paint were opaque, transparent gradient stops and transparent parts of photos included. Layer opacity, shadows and blur still count. Those paints are black, so a luminance mask inside a vector mask hides everything it covers.
+- `luminance` uses `sqrt(0.299 r² + 0.587 g² + 0.114 b²)` of the premultiplied colour, times alpha.
+- A shadow on a parent is cast by the masked outline as if the mask were opaque.
+
 Image fills follow rules measured from Figma renders in `fixtures/images`. A scene keeps each original PNG or JPEG once in `images`; a paint names one and carries a single matrix from the layer's unit box to the picture's unit box, which the exporter works out for every scale mode. ImageIO decodes the files when the renderer is created, into premultiplied textures with mipmaps. Enlarged pictures blend neighbouring pixels across one output pixel only; reduced ones use mipmaps with a half-level bias. For shadows, any pixel that is not fully transparent counts as opaque.
 
 Two frame-resource slots each have their own completion fence, preventing CPU reuse of that slot before its submitted GPU work finishes. The slot cursor advances only after a successful submission. Each slot pools offscreen textures by explicit dimensions, including single-sample rendering. The renderer exposes explicit-time rendering for regression tests and screenshots, and completed command-buffer timing for offscreen benchmarks. Asynchronous renders do not report a measured GPU duration. It is single-caller-thread code, not a concurrently mutable actor.
@@ -50,7 +57,7 @@ This pass fixed reversed paint order, translation offset semantics, unsupported-
 
 1. **Real Figma corpus:** Export representative user files, capture reference timestamps, classify all diagnostics, and establish end-to-end pixel differences before claiming source fidelity. Verify text/stroke outline coordinate systems and nonidentity gradient transforms first.
 2. **Motion fidelity:** Preserve authoritative per-node pivots, exact source easing, prototype interruption/state behavior, timeline cohorts and explicit unsupported cases. Add analytic spring parameters only when exposed, not guessed from a name.
-3. **Effect passes:** Shadows, image fills, layer blur and background blur are done. Add supported blend modes, each with isolated source fixtures and goldens. WGSL/Figma shader adaptation is a separate future compiler/host project; no adapter is implemented here.
+3. **Effect passes:** Shadows, image fills, layer blur, background blur and masks are done. Add supported blend modes, each with isolated source fixtures and goldens. WGSL/Figma shader adaptation is a separate future compiler/host project; no adapter is implemented here.
 4. **Native interactions:** Add a state-machine/event layer, transform-aware hit testing and application input bindings without coupling them to rasterization. Keep accessibility semantics in native controls.
 5. **Optimization:** Tight offscreen bounds, scissor intersections, batching, persistent uniforms, pipeline caches, tessellation caching and GPU captures. Establish stable color correctness before aggressive batching.
 6. **Packaging:** Versioned backward compatibility, resource manifests, a production fuzzing suite, installable binaries and code-signing workflows. Signed binary distribution is not implemented.

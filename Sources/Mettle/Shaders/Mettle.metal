@@ -92,8 +92,11 @@ fragment float4 fm_composite(VertexOut in [[stage_in]],
                             texture2d<float> mask [[texture(1)]],
                             constant float4 &options [[buffer(0)]]) {
     uint2 p = uint2(in.position.xy);
+    float4 color = source.read(p);
+    // Figma's brightness for luminance masks, measured. It counts transparency twice.
+    if (options.z > 0.5) return float4(sqrt(dot(color.rgb * color.rgb, float3(0.299, 0.587, 0.114))) * color.a);
     float coverage = options.y > 0.5 ? mask.read(p).a : 1.0;
-    return source.read(p) * (coverage * options.x);
+    return color * (coverage * options.x);
 }
 
 struct Placement {

@@ -20,7 +20,11 @@ The October Community pass adds replayable source bundles, verified descendant p
 | Normal/pass-through node blend | Ordinary source-over path; advanced backdrop behavior unverified. |
 | Other blend modes | Error. |
 | Frame clipsContent | Native child clipping using source fill geometry. |
-| Sibling masks | Error. |
+| Masks | Alpha, vector and luminance masks on any supported layer, group or frame, nested or animated. Compared with three Figma frames in `fixtures/masks`. |
+| Background blur on a mask or inside one | Error. Layers the mask covers can have one. |
+| Luminance mask inside a layer that has a shadow, or a background blur and no fill of its own | Error; Figma drops the shadow. |
+| Alpha or luminance mask with an opaque photo that leaves part of its layer empty | Error; Figma masks with the empty part too. |
+| Mask that differs between two Smart Animate states | Error if its type or the number of layers it covers changes. |
 | Opacity | Native group isolation, including overlapping children. |
 | Drop and inner shadows | Supported: offset, blur, color, stacking, “show behind transparent areas”. Compared with three Figma frames in `fixtures/shadows`. |
 | Shadow spread | Filled rectangles, full ellipses and frames that clip content. Error on other shapes, with corner smoothing, or with an inner shadow and a center/outside stroke. |

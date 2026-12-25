@@ -112,7 +112,7 @@ async function visit(node,depth,options) {
   const out={id:node.id,name:node.name,type:node.type,...geometrySnapshot(node),
     visible:node.visible,opacity:read(node,'opacity',1),blendMode:read(node,'blendMode','NORMAL'),
     strokes:capturePaints(node,'strokes'),strokeGeometry:read(node,'strokeGeometry',[]),strokeAlign:read(node,'strokeAlign','CENTER'),
-    effects:read(node,'effects',[]),isMask:read(node,'isMask',false),clipsContent:read(node,'clipsContent',false),
+    effects:read(node,'effects',[]),isMask:read(node,'isMask',false),maskType:read(node,'maskType',null),clipsContent:read(node,'clipsContent',false),
     layoutMode:read(node,'layoutMode','NONE'),itemReverseZIndex:read(node,'itemReverseZIndex',false),
     animations:options.includeMotion===false?{}:read(node,'animations',{}),
     manualKeyframeTracks:options.includeMotion===false?{}:read(node,'manualKeyframeTracks',{}),
