@@ -24,14 +24,14 @@ final class MotionStyleTests: XCTestCase {
         let enter=Track([Keyframe(0,[-24]),Keyframe(0.8,[0])],operation:"offset",timelineOffset:0.2)
         let exit=Track([Keyframe(0,[0]),Keyframe(0.4,[24])],operation:"offset",timelineOffset:1.5)
         var node=Node(id:"card",transform:.translation(40,40))
-        node.bindings=[Binding("translationX",base:[0],tracks:[enter,exit])]
+        node.bindings=[MettleBinding("translationX",base:[0],tracks:[enter,exit])]
         for (time,x) in [(0.0,16.0),(0.6,28.0),(1.2,40.0),(1.7,52.0),(2.0,64.0)] {
             XCTAssertEqual(node.evaluate(at:time).transform.tx,x,accuracy:1e-9)
         }
     }
     func testPlacedOpacityScaleComposesWithSourceOpacity() {
         let track=Track([Keyframe(0,[0]),Keyframe(1,[1])],operation:"scale",timelineOffset:0.4)
-        let binding=Binding("opacity",base:[0.8],tracks:[track])
+        let binding=MettleBinding("opacity",base:[0.8],tracks:[track])
         XCTAssertEqual(binding.sample(0),[0]);XCTAssertEqual(binding.sample(0.9)[0],0.4,accuracy:1e-10)
     }
     func testBackEasingOvershootsWithoutClampingGeometry() {
@@ -46,17 +46,17 @@ final class MotionStyleTests: XCTestCase {
         XCTAssertNil(t.timelineOffset);XCTAssertEqual(t.sample(0.5),[5])
     }
     func testVersionTwoRoundTripsPlacedTracksAndVersionOneStillLoads() throws {
-        var n=Node(id:"x");n.bindings=[Binding("opacity",base:[1],tracks:[Track([Keyframe(0,[1])],timelineOffset:0.2)])]
-        var d=SceneDocument(scenes:[Scene(width:100,height:100,duration:1,root:n)])
+        var n=Node(id:"x");n.bindings=[MettleBinding("opacity",base:[1],tracks:[Track([Keyframe(0,[1])],timelineOffset:0.2)])]
+        var d=SceneDocument(scenes:[MettleScene(width:100,height:100,duration:1,root:n)])
         XCTAssertEqual(d.version,2);let round=try SceneDocument.decode(JSONEncoder().encode(d));XCTAssertEqual(round.scenes[0].root.bindings[0].tracks[0].timelineOffset,0.2)
         d.version=1;XCTAssertThrowsError(try d.validate())
         d.scenes[0].root.bindings[0].tracks[0].timelineOffset=nil;XCTAssertNoThrow(try SceneDocument.decode(JSONEncoder().encode(d)))
     }
     func testInvalidStyleOffsetsAndOutOfRangeEndpointsAreRejected() {
         for offset in [-1.0,Double.infinity,Double.nan,86401.0] {
-            XCTAssertThrowsError(try Binding("opacity",base:[1],tracks:[Track([Keyframe(0,[1])],timelineOffset:offset)]).validate())
+            XCTAssertThrowsError(try MettleBinding("opacity",base:[1],tracks:[Track([Keyframe(0,[1])],timelineOffset:offset)]).validate())
         }
-        XCTAssertThrowsError(try Binding("opacity",base:[1],tracks:[Track([Keyframe(10,[1])],timelineOffset:86400)]).validate())
+        XCTAssertThrowsError(try MettleBinding("opacity",base:[1],tracks:[Track([Keyframe(10,[1])],timelineOffset:86400)]).validate())
     }
     func testNonfiniteSampleIsNotUsed() {
         XCTAssertNil(Track([Keyframe(0,[1])],timelineOffset:0.2).sample(.nan))
@@ -82,8 +82,8 @@ final class MotionStyleTests: XCTestCase {
                            Keyframe(0.25, [1])])
         let bubble = Node(id: "bubble", transform: .translation(24, 12), size: Point(60, 40),
                           origin: Point(0, 40), bindings: [
-                            Binding("scaleX", base: [1], tracks: [scale]),
-                            Binding("scaleY", base: [1], tracks: [scale])
+                            MettleBinding("scaleX", base: [1], tracks: [scale]),
+                            MettleBinding("scaleY", base: [1], tracks: [scale])
                           ])
         for time in [0.0, 0.08, 0.17, 0.25] {
             let anchor = bubble.evaluate(at: time).transform.apply(Point(0, 40))

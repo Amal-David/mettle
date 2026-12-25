@@ -1,0 +1,1682 @@
+{
+  "format": "figma-metal",
+  "version": 5,
+  "scenes": [
+    {
+      "name": "Backdrop combos",
+      "width": 480,
+      "height": 240,
+      "duration": 0,
+      "loop": "once",
+      "root": {
+        "id": "20:2",
+        "name": "Backdrop combos",
+        "transform": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "tx": 0,
+          "ty": 0
+        },
+        "size": {
+          "x": 480,
+          "y": 240
+        },
+        "opacity": 1,
+        "origin": {
+          "x": 240,
+          "y": 120
+        },
+        "draws": [
+          {
+            "paths": [
+              {
+                "data": "M0 0 L480 0 L480 240 L0 240 L0 0 Z",
+                "windingRule": "NONZERO"
+              }
+            ],
+            "paint": {
+              "kind": "solid",
+              "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 1
+              },
+              "opacity": 1,
+              "transform": {
+                "a": 1,
+                "b": 0,
+                "c": 0,
+                "d": 1,
+                "tx": 0,
+                "ty": 0
+              },
+              "stops": []
+            },
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 0,
+              "ty": 0
+            },
+            "size": {
+              "x": 480,
+              "y": 240
+            },
+            "paintIndex": 0,
+            "role": "fills"
+          }
+        ],
+        "clip": [
+          {
+            "data": "M0 0 L480 0 L480 240 L0 240 L0 0 Z",
+            "windingRule": "NONZERO"
+          }
+        ],
+        "bindings": [],
+        "children": [
+          {
+            "id": "20:3",
+            "name": "ink",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 10,
+              "ty": 10
+            },
+            "size": {
+              "x": 70,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 35,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.05000000074505806,
+                    "g": 0.10000000149011612,
+                    "b": 0.4000000059604645,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 70,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "20:4",
+            "name": "bar",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 10,
+              "ty": 55
+            },
+            "size": {
+              "x": 140,
+              "y": 10
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 70,
+              "y": 5
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 1,
+                    "g": 0.3499999940395355,
+                    "b": 0,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 140,
+                  "y": 10
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "20:5",
+            "name": "ink",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 170,
+              "ty": 10
+            },
+            "size": {
+              "x": 70,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 35,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.05000000074505806,
+                    "g": 0.10000000149011612,
+                    "b": 0.4000000059604645,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 70,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "20:6",
+            "name": "bar",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 170,
+              "ty": 55
+            },
+            "size": {
+              "x": 140,
+              "y": 10
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 70,
+              "y": 5
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 1,
+                    "g": 0.3499999940395355,
+                    "b": 0,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 140,
+                  "y": 10
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "20:7",
+            "name": "ink",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 330,
+              "ty": 10
+            },
+            "size": {
+              "x": 70,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 35,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.05000000074505806,
+                    "g": 0.10000000149011612,
+                    "b": 0.4000000059604645,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 70,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "20:8",
+            "name": "bar",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 330,
+              "ty": 55
+            },
+            "size": {
+              "x": 140,
+              "y": 10
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 70,
+              "y": 5
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 1,
+                    "g": 0.3499999940395355,
+                    "b": 0,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 140,
+                  "y": 10
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "20:9",
+            "name": "ink",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 10,
+              "ty": 130
+            },
+            "size": {
+              "x": 70,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 35,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.05000000074505806,
+                    "g": 0.10000000149011612,
+                    "b": 0.4000000059604645,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 70,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "20:10",
+            "name": "bar",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 10,
+              "ty": 175
+            },
+            "size": {
+              "x": 140,
+              "y": 10
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 70,
+              "y": 5
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 1,
+                    "g": 0.3499999940395355,
+                    "b": 0,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 140,
+                  "y": 10
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "20:11",
+            "name": "ink",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 170,
+              "ty": 130
+            },
+            "size": {
+              "x": 70,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 35,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.05000000074505806,
+                    "g": 0.10000000149011612,
+                    "b": 0.4000000059604645,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 70,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "20:12",
+            "name": "bar",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 170,
+              "ty": 175
+            },
+            "size": {
+              "x": 140,
+              "y": 10
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 70,
+              "y": 5
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 1,
+                    "g": 0.3499999940395355,
+                    "b": 0,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 140,
+                  "y": 10
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "20:13",
+            "name": "ink",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 330,
+              "ty": 130
+            },
+            "size": {
+              "x": 70,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 35,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.05000000074505806,
+                    "g": 0.10000000149011612,
+                    "b": 0.4000000059604645,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 70,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "20:14",
+            "name": "bar",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 330,
+              "ty": 175
+            },
+            "size": {
+              "x": 140,
+              "y": 10
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 70,
+              "y": 5
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 1,
+                    "g": 0.3499999940395355,
+                    "b": 0,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 140,
+                  "y": 10
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "20:15",
+            "name": "both blurs",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 35,
+              "ty": 30
+            },
+            "size": {
+              "x": 90,
+              "y": 60
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 45,
+              "y": 30
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0 L90 0 L90 60 L0 60 L0 0 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 1,
+                    "g": 1,
+                    "b": 1,
+                    "a": 1
+                  },
+                  "opacity": 0.20000000298023224,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 90,
+                  "y": 60
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": [],
+            "blur": 6,
+            "backgroundBlur": 20
+          },
+          {
+            "id": "20:16",
+            "name": "rotated clip",
+            "transform": {
+              "a": 0.9659258723258972,
+              "b": -0.2588190734386444,
+              "c": 0.2588190734386444,
+              "d": 0.9659258723258972,
+              "tx": 185,
+              "ty": 20
+            },
+            "size": {
+              "x": 110,
+              "y": 80
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 55,
+              "y": 40
+            },
+            "draws": [],
+            "clip": [
+              {
+                "data": "M0 0 L110 0 L110 80 L0 80 L0 0 Z",
+                "windingRule": "NONZERO"
+              }
+            ],
+            "bindings": [],
+            "children": [
+              {
+                "id": "20:17",
+                "name": "panel",
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": -10,
+                  "ty": 20
+                },
+                "size": {
+                  "x": 130,
+                  "y": 40.000003814697266
+                },
+                "opacity": 1,
+                "origin": {
+                  "x": 65,
+                  "y": 20.000001907348633
+                },
+                "draws": [
+                  {
+                    "paths": [
+                      {
+                        "data": "M0 0 L130 0 L130 40 L0 40 L0 0 Z",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "paint": {
+                      "kind": "solid",
+                      "color": {
+                        "r": 1,
+                        "g": 1,
+                        "b": 1,
+                        "a": 1
+                      },
+                      "opacity": 0.20000000298023224,
+                      "transform": {
+                        "a": 1,
+                        "b": 0,
+                        "c": 0,
+                        "d": 1,
+                        "tx": 0,
+                        "ty": 0
+                      },
+                      "stops": []
+                    },
+                    "transform": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "d": 1,
+                      "tx": 0,
+                      "ty": 0
+                    },
+                    "size": {
+                      "x": 130,
+                      "y": 40.000003814697266
+                    },
+                    "paintIndex": 0,
+                    "role": "fills"
+                  }
+                ],
+                "clip": [],
+                "bindings": [],
+                "children": [],
+                "backgroundBlur": 16
+              }
+            ]
+          },
+          {
+            "id": "20:18",
+            "name": "thin pill",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 345,
+              "ty": 50
+            },
+            "size": {
+              "x": 110,
+              "y": 8
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 55,
+              "y": 4
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 4 C0 1.79086 1.79086 0 4 0 L106 0 C108.209 0 110 1.79086 110 4 L110 4 C110 6.20914 108.209 8 106 8 L4 8 C1.79086 8 0 6.20914 0 4 L0 4 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 1,
+                    "g": 1,
+                    "b": 1,
+                    "a": 1
+                  },
+                  "opacity": 0.20000000298023224,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 110,
+                  "y": 8
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": [],
+            "backgroundBlur": 30
+          },
+          {
+            "id": "20:19",
+            "name": "small chip",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 380,
+              "ty": 80
+            },
+            "size": {
+              "x": 24,
+              "y": 24
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 12,
+              "y": 12
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 12 C0 5.37258 5.37258 0 12 0 L12 0 C18.6274 0 24 5.37258 24 12 L24 12 C24 18.6274 18.6274 24 12 24 L12 24 C5.37258 24 0 18.6274 0 12 L0 12 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 1,
+                    "g": 1,
+                    "b": 1,
+                    "a": 1
+                  },
+                  "opacity": 0.20000000298023224,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 24,
+                  "y": 24
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": [],
+            "backgroundBlur": 40
+          },
+          {
+            "id": "20:20",
+            "name": "faded with two",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 25,
+              "ty": 140
+            },
+            "size": {
+              "x": 110,
+              "y": 80
+            },
+            "opacity": 0.6000000238418579,
+            "origin": {
+              "x": 55,
+              "y": 40
+            },
+            "draws": [],
+            "clip": [],
+            "bindings": [],
+            "children": [
+              {
+                "id": "20:21",
+                "name": "one",
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 10,
+                  "ty": 5
+                },
+                "size": {
+                  "x": 60,
+                  "y": 50
+                },
+                "opacity": 1,
+                "origin": {
+                  "x": 30,
+                  "y": 25
+                },
+                "draws": [
+                  {
+                    "paths": [
+                      {
+                        "data": "M0 0 L60 0 L60 50 L0 50 L0 0 Z",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "paint": {
+                      "kind": "solid",
+                      "color": {
+                        "r": 1,
+                        "g": 0,
+                        "b": 0,
+                        "a": 1
+                      },
+                      "opacity": 0.20000000298023224,
+                      "transform": {
+                        "a": 1,
+                        "b": 0,
+                        "c": 0,
+                        "d": 1,
+                        "tx": 0,
+                        "ty": 0
+                      },
+                      "stops": []
+                    },
+                    "transform": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "d": 1,
+                      "tx": 0,
+                      "ty": 0
+                    },
+                    "size": {
+                      "x": 60,
+                      "y": 50
+                    },
+                    "paintIndex": 0,
+                    "role": "fills"
+                  }
+                ],
+                "clip": [],
+                "bindings": [],
+                "children": [],
+                "backgroundBlur": 12
+              }
+            ]
+          },
+          {
+            "id": "20:22",
+            "name": "overlap in clip",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 185,
+              "ty": 140
+            },
+            "size": {
+              "x": 110,
+              "y": 80
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 55,
+              "y": 40
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0 L110 0 L110 80 L0 80 L0 0 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 1,
+                    "g": 1,
+                    "b": 1,
+                    "a": 1
+                  },
+                  "opacity": 0.20000000298023224,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 110,
+                  "y": 80
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [
+              {
+                "data": "M0 0 L110 0 L110 80 L0 80 L0 0 Z",
+                "windingRule": "NONZERO"
+              }
+            ],
+            "bindings": [],
+            "children": [
+              {
+                "id": "20:23",
+                "name": "one",
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": -10,
+                  "ty": 5
+                },
+                "size": {
+                  "x": 80,
+                  "y": 50
+                },
+                "opacity": 1,
+                "origin": {
+                  "x": 40,
+                  "y": 25
+                },
+                "draws": [
+                  {
+                    "paths": [
+                      {
+                        "data": "M0 0 L80 0 L80 50 L0 50 L0 0 Z",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "paint": {
+                      "kind": "solid",
+                      "color": {
+                        "r": 1,
+                        "g": 0,
+                        "b": 0,
+                        "a": 1
+                      },
+                      "opacity": 0.20000000298023224,
+                      "transform": {
+                        "a": 1,
+                        "b": 0,
+                        "c": 0,
+                        "d": 1,
+                        "tx": 0,
+                        "ty": 0
+                      },
+                      "stops": []
+                    },
+                    "transform": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "d": 1,
+                      "tx": 0,
+                      "ty": 0
+                    },
+                    "size": {
+                      "x": 80,
+                      "y": 50
+                    },
+                    "paintIndex": 0,
+                    "role": "fills"
+                  }
+                ],
+                "clip": [],
+                "bindings": [],
+                "children": [],
+                "backgroundBlur": 12
+              },
+              {
+                "id": "20:24",
+                "name": "two",
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 40,
+                  "ty": 25
+                },
+                "size": {
+                  "x": 90,
+                  "y": 45
+                },
+                "opacity": 1,
+                "origin": {
+                  "x": 45,
+                  "y": 22.5
+                },
+                "draws": [
+                  {
+                    "paths": [
+                      {
+                        "data": "M0 0 L90 0 L90 45 L0 45 L0 0 Z",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "paint": {
+                      "kind": "solid",
+                      "color": {
+                        "r": 0,
+                        "g": 1,
+                        "b": 0,
+                        "a": 1
+                      },
+                      "opacity": 0.20000000298023224,
+                      "transform": {
+                        "a": 1,
+                        "b": 0,
+                        "c": 0,
+                        "d": 1,
+                        "tx": 0,
+                        "ty": 0
+                      },
+                      "stops": []
+                    },
+                    "transform": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "d": 1,
+                      "tx": 0,
+                      "ty": 0
+                    },
+                    "size": {
+                      "x": 90,
+                      "y": 45
+                    },
+                    "paintIndex": 0,
+                    "role": "fills"
+                  }
+                ],
+                "clip": [],
+                "bindings": [],
+                "children": [],
+                "backgroundBlur": 12
+              }
+            ]
+          },
+          {
+            "id": "20:25",
+            "name": "blurred pair",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 345,
+              "ty": 140
+            },
+            "size": {
+              "x": 110,
+              "y": 80
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 55,
+              "y": 40
+            },
+            "draws": [],
+            "clip": [],
+            "bindings": [],
+            "children": [
+              {
+                "id": "20:26",
+                "name": "one",
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 5,
+                  "ty": 5
+                },
+                "size": {
+                  "x": 60,
+                  "y": 50
+                },
+                "opacity": 1,
+                "origin": {
+                  "x": 30,
+                  "y": 25
+                },
+                "draws": [
+                  {
+                    "paths": [
+                      {
+                        "data": "M0 0 L60 0 L60 50 L0 50 L0 0 Z",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "paint": {
+                      "kind": "solid",
+                      "color": {
+                        "r": 1,
+                        "g": 0,
+                        "b": 0,
+                        "a": 1
+                      },
+                      "opacity": 0.20000000298023224,
+                      "transform": {
+                        "a": 1,
+                        "b": 0,
+                        "c": 0,
+                        "d": 1,
+                        "tx": 0,
+                        "ty": 0
+                      },
+                      "stops": []
+                    },
+                    "transform": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "d": 1,
+                      "tx": 0,
+                      "ty": 0
+                    },
+                    "size": {
+                      "x": 60,
+                      "y": 50
+                    },
+                    "paintIndex": 0,
+                    "role": "fills"
+                  }
+                ],
+                "clip": [],
+                "bindings": [],
+                "children": [],
+                "backgroundBlur": 12
+              }
+            ],
+            "blur": 4
+          },
+          {
+            "id": "20:27",
+            "name": "over blurred pair",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 385,
+              "ty": 165
+            },
+            "size": {
+              "x": 70,
+              "y": 55
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 35,
+              "y": 27.5
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0 L70 0 L70 55 L0 55 L0 0 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0,
+                    "g": 1,
+                    "b": 0,
+                    "a": 1
+                  },
+                  "opacity": 0.20000000298023224,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 70,
+                  "y": 55
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": [],
+            "backgroundBlur": 12
+          }
+        ]
+      }
+    }
+  ],
+  "diagnostics": [],
+  "sourceMotion": {},
+  "motionSupport": {
+    "checkedAt": "2026-09-30",
+    "customStyles": "resolved-supported-tracks",
+    "easingVariables": "resolved-for-consumer-at-export",
+    "backEasing": "source-cubic-required",
+    "textAnimation": "whole-node-only; per-character/word not supported",
+    "audioTimeline": "not-supported; no published capture contract verified",
+    "lottie": "alternative-export; not a Mettle input or dependency"
+  },
+  "exporter": {
+    "name": "Mettle",
+    "version": "0.3.0",
+    "source": "Figma Plugin API"
+  },
+  "provenance": {
+    "fileKey": "dKRxrva7njGnaezwZCp75G",
+    "node": "20:2",
+    "kind": "live-Figma-Plugin-API",
+    "note": "Captured 2026-12-25 from shapes made for this project. Geometry, paints and effects as returned by Figma."
+  }
+}

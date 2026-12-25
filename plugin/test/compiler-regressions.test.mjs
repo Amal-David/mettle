@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {compileScene,compileTransition} from '../src/compiler.mjs';
+import {compileScene,compileTransition,affine,multiply,IDENTITY} from '../src/compiler.mjs';
 
 const shape=(id='a')=>({id,name:id,type:'RECTANGLE',width:40,height:20,visible:true,opacity:1,
   relativeTransform:[[1,0,10],[0,1,20]],fills:[{type:'SOLID',color:{r:1,g:0,b:0}}],
@@ -120,4 +120,42 @@ test('invalid or implicit content viewports cannot silently change framing',()=>
   for(const viewport of [null,'content',{},[],{x:0,y:0,width:0,height:1},{x:NaN,y:0,width:1,height:1},{x:0,y:0,width:1,height:Infinity},{x:0,y:0,width:16385,height:1}]) {
     assert.throws(()=>compileScene(shape(),{viewport}),/Viewport/);
   }
+});
+
+// Figma measures relativeTransform from the nearest containing FRAME, not from a
+// parent GROUP, so nesting it unchanged would apply every group transform twice.
+const absolute=(node,id,parent=IDENTITY)=>{
+  const world=multiply(parent,node.transform);
+  if(node.id===id) return world;
+  for(const child of node.children) {const found=absolute(child,id,world);if(found) return found;}
+  return null;
+};
+const group=(id,relativeTransform,children)=>({...shape(id),type:'GROUP',relativeTransform,fills:[],fillGeometry:[],children});
+const near=(actual,expected)=>{for(const key of Object.keys(expected)) assert.ok(Math.abs(actual[key]-expected[key])<1e-9,`${key}: ${actual[key]} != ${expected[key]}`);};
+
+test('nested and rotated groups keep each child at its frame-relative position',()=>{
+  const leaf={...shape('leaf'),relativeTransform:[[0,-1,150],[1,0,60]]};
+  const inner=group('inner',[[0,-1,150],[1,0,50]],[leaf]);
+  const outer=group('outer',[[1,0,120],[0,1,40]],[inner]);
+  const document=compileScene({...shape('frame'),type:'FRAME',children:[outer]});
+  assert.equal(errors(document).length,0);
+  for(const node of [outer,inner,leaf]) near(absolute(document.scenes[0].root,node.id),affine(node.relativeTransform));
+});
+
+test('a selected group exports its children relative to the group origin',()=>{
+  const document=compileScene(group('root',[[1,0,120],[0,1,40]],[{...shape('leaf'),relativeTransform:[[1,0,130],[0,1,45]]}]));
+  near(absolute(document.scenes[0].root,'leaf'),{...IDENTITY,tx:10,ty:5});
+});
+
+test('a collapsed group is reported instead of aborting the export',()=>{
+  const document=compileScene({...shape('frame'),type:'FRAME',children:[group('flat',[[0,0,5],[0,1,5]],[shape('leaf')])]});
+  assert.ok(errors(document).some(d=>d.code==='GROUP_TRANSFORM'&&d.nodeID==='flat'));
+});
+
+test('each easing drives the segment that arrives at its keyframe',()=>{
+  // Live file "Mettle renderer scratch", layer 1:3: Figma's CSS for these keys is step-end, then ease-out.
+  const binding=resolved(manual('a',[0,150,300]));
+  binding.tracks[0].keyframes=binding.tracks[0].keyframes.map((k,i)=>({...k,easing:{type:['LINEAR','HOLD','EASE_OUT'][i]}}));
+  const [track]=compileScene({...shape(),animations:{TRANSLATION_X:binding}}).scenes[0].root.bindings[0].tracks;
+  assert.deepEqual(track.keyframes.slice(0,2).map(k=>k.easing.kind),['hold','cubic']);
 });

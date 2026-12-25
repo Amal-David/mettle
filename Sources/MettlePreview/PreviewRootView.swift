@@ -298,7 +298,7 @@ public struct PreviewRootView: View {
                     detail("SOURCE", session.exampleID == nil ? "Local Mettle export" : session.sourceDescription)
                 }
                 Divider()
-                Text("Change the animation in Figma, save over the export, then reload here to keep your place in the timeline.")
+                Text("Change the animation in Figma, then save over the export. The preview reloads it and keeps your place in the timeline.")
                     .font(.system(size: 11)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 if let diagnostics = session.document?.diagnostics, !diagnostics.isEmpty {
                     DisclosureGroup("Export notes (\(diagnostics.count))") {

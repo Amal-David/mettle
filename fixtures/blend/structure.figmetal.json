@@ -1,0 +1,3359 @@
+{
+  "format": "figma-metal",
+  "version": 7,
+  "scenes": [
+    {
+      "name": "Blend structure",
+      "width": 500,
+      "height": 400,
+      "duration": 0,
+      "loop": "once",
+      "root": {
+        "id": "34:2",
+        "name": "Blend structure",
+        "transform": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "tx": 0,
+          "ty": 0
+        },
+        "size": {
+          "x": 500,
+          "y": 400
+        },
+        "opacity": 1,
+        "origin": {
+          "x": 250,
+          "y": 200
+        },
+        "draws": [
+          {
+            "paths": [
+              {
+                "data": "M0 0L500 0L500 400L0 400L0 0Z",
+                "windingRule": "NONZERO"
+              }
+            ],
+            "paint": {
+              "kind": "solid",
+              "color": {
+                "r": 0.9,
+                "g": 0.9,
+                "b": 0.8,
+                "a": 1
+              },
+              "opacity": 1,
+              "transform": {
+                "a": 1,
+                "b": 0,
+                "c": 0,
+                "d": 1,
+                "tx": 0,
+                "ty": 0
+              },
+              "stops": []
+            },
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 0,
+              "ty": 0
+            },
+            "size": {
+              "x": 500,
+              "y": 400
+            },
+            "paintIndex": 0,
+            "role": "fills"
+          }
+        ],
+        "clip": [
+          {
+            "data": "M0 0L500 0L500 400L0 400L0 0Z",
+            "windingRule": "NONZERO"
+          }
+        ],
+        "bindings": [],
+        "children": [
+          {
+            "id": "34:3",
+            "name": "Rectangle",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 0,
+              "ty": 0
+            },
+            "size": {
+              "x": 60,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0L60 0L60 100L0 100L0 0Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.9,
+                    "g": 0.5,
+                    "b": 0.2,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "34:4",
+            "name": "Ellipse",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 20,
+              "ty": 20
+            },
+            "size": {
+              "x": 60,
+              "y": 60
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 30
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.7,
+                    "g": 0.3,
+                    "b": 0.5,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 60
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              },
+              {
+                "paths": [
+                  {
+                    "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.3,
+                    "g": 0.6,
+                    "b": 0.8,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": [],
+                  "blend": "multiply"
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 60
+                },
+                "paintIndex": 1,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "34:5",
+            "name": "Rectangle",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 100,
+              "ty": 0
+            },
+            "size": {
+              "x": 60,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0L60 0L60 100L0 100L0 0Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.9,
+                    "g": 0.5,
+                    "b": 0.2,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "34:6",
+            "name": "Ellipse",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 120,
+              "ty": 20
+            },
+            "size": {
+              "x": 60,
+              "y": 60
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 30
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.3,
+                    "g": 0.6,
+                    "b": 0.8,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": [],
+                  "blend": "multiply"
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 60
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "34:7",
+            "name": "Rectangle",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 200,
+              "ty": 0
+            },
+            "size": {
+              "x": 60,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0L60 0L60 100L0 100L0 0Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.9,
+                    "g": 0.5,
+                    "b": 0.2,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "34:8",
+            "name": "Ellipse",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 220,
+              "ty": 20
+            },
+            "size": {
+              "x": 60,
+              "y": 60
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 30
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.7,
+                    "g": 0.3,
+                    "b": 0.5,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 60
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              },
+              {
+                "paths": [
+                  {
+                    "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.3,
+                    "g": 0.6,
+                    "b": 0.8,
+                    "a": 1
+                  },
+                  "opacity": 0.5,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 60
+                },
+                "paintIndex": 1,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": [],
+            "blend": "multiply"
+          },
+          {
+            "id": "34:9",
+            "name": "Rectangle",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 300,
+              "ty": 0
+            },
+            "size": {
+              "x": 60,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0L60 0L60 100L0 100L0 0Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.9,
+                    "g": 0.5,
+                    "b": 0.2,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "34:10",
+            "name": "Ellipse",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 320,
+              "ty": 20
+            },
+            "size": {
+              "x": 60,
+              "y": 60
+            },
+            "opacity": 0.5,
+            "origin": {
+              "x": 30,
+              "y": 30
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.3,
+                    "g": 0.6,
+                    "b": 0.8,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 60
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": [],
+            "blend": "multiply"
+          },
+          {
+            "id": "34:11",
+            "name": "Rectangle",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 400,
+              "ty": 0
+            },
+            "size": {
+              "x": 60,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0L60 0L60 100L0 100L0 0Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.9,
+                    "g": 0.5,
+                    "b": 0.2,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "34:12",
+            "name": "Ellipse",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 415,
+              "ty": 15
+            },
+            "size": {
+              "x": 60,
+              "y": 60
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 30
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.3,
+                    "g": 0.6,
+                    "b": 0.8,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 60
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": [],
+            "shadows": [
+              {
+                "kind": "drop",
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.10000000149011612,
+                  "b": 0.5,
+                  "a": 0.699999988079071
+                },
+                "offset": {
+                  "x": 6,
+                  "y": 6
+                },
+                "radius": 8
+              }
+            ],
+            "blend": "multiply"
+          },
+          {
+            "id": "34:13",
+            "name": "Rectangle",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 0,
+              "ty": 100
+            },
+            "size": {
+              "x": 60,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0L60 0L60 100L0 100L0 0Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.9,
+                    "g": 0.5,
+                    "b": 0.2,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "34:14",
+            "name": "box",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 10,
+              "ty": 110
+            },
+            "size": {
+              "x": 80,
+              "y": 80
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 40,
+              "y": 40
+            },
+            "draws": [],
+            "clip": [],
+            "bindings": [],
+            "children": [
+              {
+                "id": "34:15",
+                "name": "Ellipse",
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 10,
+                  "ty": 10
+                },
+                "size": {
+                  "x": 60,
+                  "y": 60
+                },
+                "opacity": 1,
+                "origin": {
+                  "x": 30,
+                  "y": 30
+                },
+                "draws": [
+                  {
+                    "paths": [
+                      {
+                        "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "paint": {
+                      "kind": "solid",
+                      "color": {
+                        "r": 0.3,
+                        "g": 0.6,
+                        "b": 0.8,
+                        "a": 1
+                      },
+                      "opacity": 1,
+                      "transform": {
+                        "a": 1,
+                        "b": 0,
+                        "c": 0,
+                        "d": 1,
+                        "tx": 0,
+                        "ty": 0
+                      },
+                      "stops": []
+                    },
+                    "transform": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "d": 1,
+                      "tx": 0,
+                      "ty": 0
+                    },
+                    "size": {
+                      "x": 60,
+                      "y": 60
+                    },
+                    "paintIndex": 0,
+                    "role": "fills"
+                  }
+                ],
+                "clip": [],
+                "bindings": [],
+                "children": [],
+                "blend": "multiply"
+              }
+            ]
+          },
+          {
+            "id": "34:16",
+            "name": "Rectangle",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 100,
+              "ty": 100
+            },
+            "size": {
+              "x": 60,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0L60 0L60 100L0 100L0 0Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.9,
+                    "g": 0.5,
+                    "b": 0.2,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "34:17",
+            "name": "box",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 110,
+              "ty": 110
+            },
+            "size": {
+              "x": 80,
+              "y": 80
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 40,
+              "y": 40
+            },
+            "draws": [],
+            "clip": [
+              {
+                "data": "M0 30 C0 13.4315 13.4315 0 30 0 L50 0 C66.5685 0 80 13.4315 80 30 L80 50 C80 66.5685 66.5685 80 50 80 L30 80 C13.4315 80 0 66.5685 0 50 L0 30 Z",
+                "windingRule": "NONZERO"
+              }
+            ],
+            "bindings": [],
+            "children": [
+              {
+                "id": "34:18",
+                "name": "Ellipse",
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 20,
+                  "ty": 20
+                },
+                "size": {
+                  "x": 60,
+                  "y": 60
+                },
+                "opacity": 1,
+                "origin": {
+                  "x": 30,
+                  "y": 30
+                },
+                "draws": [
+                  {
+                    "paths": [
+                      {
+                        "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "paint": {
+                      "kind": "solid",
+                      "color": {
+                        "r": 0.3,
+                        "g": 0.6,
+                        "b": 0.8,
+                        "a": 1
+                      },
+                      "opacity": 1,
+                      "transform": {
+                        "a": 1,
+                        "b": 0,
+                        "c": 0,
+                        "d": 1,
+                        "tx": 0,
+                        "ty": 0
+                      },
+                      "stops": []
+                    },
+                    "transform": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "d": 1,
+                      "tx": 0,
+                      "ty": 0
+                    },
+                    "size": {
+                      "x": 60,
+                      "y": 60
+                    },
+                    "paintIndex": 0,
+                    "role": "fills"
+                  }
+                ],
+                "clip": [],
+                "bindings": [],
+                "children": [],
+                "blend": "multiply"
+              }
+            ]
+          },
+          {
+            "id": "34:19",
+            "name": "Rectangle",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 200,
+              "ty": 100
+            },
+            "size": {
+              "x": 60,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0L60 0L60 100L0 100L0 0Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.9,
+                    "g": 0.5,
+                    "b": 0.2,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "34:20",
+            "name": "box",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 210,
+              "ty": 110
+            },
+            "size": {
+              "x": 80,
+              "y": 80
+            },
+            "opacity": 0.5,
+            "origin": {
+              "x": 40,
+              "y": 40
+            },
+            "draws": [],
+            "clip": [],
+            "bindings": [],
+            "children": [
+              {
+                "id": "34:21",
+                "name": "Ellipse",
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 10,
+                  "ty": 10
+                },
+                "size": {
+                  "x": 60,
+                  "y": 60
+                },
+                "opacity": 1,
+                "origin": {
+                  "x": 30,
+                  "y": 30
+                },
+                "draws": [
+                  {
+                    "paths": [
+                      {
+                        "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "paint": {
+                      "kind": "solid",
+                      "color": {
+                        "r": 0.3,
+                        "g": 0.6,
+                        "b": 0.8,
+                        "a": 1
+                      },
+                      "opacity": 1,
+                      "transform": {
+                        "a": 1,
+                        "b": 0,
+                        "c": 0,
+                        "d": 1,
+                        "tx": 0,
+                        "ty": 0
+                      },
+                      "stops": []
+                    },
+                    "transform": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "d": 1,
+                      "tx": 0,
+                      "ty": 0
+                    },
+                    "size": {
+                      "x": 60,
+                      "y": 60
+                    },
+                    "paintIndex": 0,
+                    "role": "fills"
+                  }
+                ],
+                "clip": [],
+                "bindings": [],
+                "children": [],
+                "blend": "multiply"
+              }
+            ]
+          },
+          {
+            "id": "34:22",
+            "name": "Rectangle",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 300,
+              "ty": 100
+            },
+            "size": {
+              "x": 60,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0L60 0L60 100L0 100L0 0Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.9,
+                    "g": 0.5,
+                    "b": 0.2,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "34:23",
+            "name": "box",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 310,
+              "ty": 110
+            },
+            "size": {
+              "x": 80,
+              "y": 80
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 40,
+              "y": 40
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0L80 0L80 80L0 80L0 0Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.7,
+                    "g": 0.3,
+                    "b": 0.5,
+                    "a": 1
+                  },
+                  "opacity": 0.5,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 80,
+                  "y": 80
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": [
+              {
+                "id": "34:24",
+                "name": "Ellipse",
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 10,
+                  "ty": 10
+                },
+                "size": {
+                  "x": 60,
+                  "y": 60
+                },
+                "opacity": 1,
+                "origin": {
+                  "x": 30,
+                  "y": 30
+                },
+                "draws": [
+                  {
+                    "paths": [
+                      {
+                        "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "paint": {
+                      "kind": "solid",
+                      "color": {
+                        "r": 0.3,
+                        "g": 0.6,
+                        "b": 0.8,
+                        "a": 1
+                      },
+                      "opacity": 1,
+                      "transform": {
+                        "a": 1,
+                        "b": 0,
+                        "c": 0,
+                        "d": 1,
+                        "tx": 0,
+                        "ty": 0
+                      },
+                      "stops": []
+                    },
+                    "transform": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "d": 1,
+                      "tx": 0,
+                      "ty": 0
+                    },
+                    "size": {
+                      "x": 60,
+                      "y": 60
+                    },
+                    "paintIndex": 0,
+                    "role": "fills"
+                  }
+                ],
+                "clip": [],
+                "bindings": [],
+                "children": [],
+                "blend": "multiply"
+              }
+            ]
+          },
+          {
+            "id": "34:25",
+            "name": "Rectangle",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 400,
+              "ty": 100
+            },
+            "size": {
+              "x": 60,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0L60 0L60 100L0 100L0 0Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.9,
+                    "g": 0.5,
+                    "b": 0.2,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "34:26",
+            "name": "box",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 410,
+              "ty": 110
+            },
+            "size": {
+              "x": 80,
+              "y": 80
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 40,
+              "y": 40
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 30 C0 13.4315 13.4315 0 30 0 L50 0 C66.5685 0 80 13.4315 80 30 L80 50 C80 66.5685 66.5685 80 50 80 L30 80 C13.4315 80 0 66.5685 0 50 L0 30 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.7,
+                    "g": 0.3,
+                    "b": 0.5,
+                    "a": 1
+                  },
+                  "opacity": 0.5,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 80,
+                  "y": 80
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [
+              {
+                "data": "M0 30 C0 13.4315 13.4315 0 30 0 L50 0 C66.5685 0 80 13.4315 80 30 L80 50 C80 66.5685 66.5685 80 50 80 L30 80 C13.4315 80 0 66.5685 0 50 L0 30 Z",
+                "windingRule": "NONZERO"
+              }
+            ],
+            "bindings": [],
+            "children": [
+              {
+                "id": "34:27",
+                "name": "Ellipse",
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 20,
+                  "ty": 20
+                },
+                "size": {
+                  "x": 60,
+                  "y": 60
+                },
+                "opacity": 1,
+                "origin": {
+                  "x": 30,
+                  "y": 30
+                },
+                "draws": [
+                  {
+                    "paths": [
+                      {
+                        "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "paint": {
+                      "kind": "solid",
+                      "color": {
+                        "r": 0.3,
+                        "g": 0.6,
+                        "b": 0.8,
+                        "a": 1
+                      },
+                      "opacity": 1,
+                      "transform": {
+                        "a": 1,
+                        "b": 0,
+                        "c": 0,
+                        "d": 1,
+                        "tx": 0,
+                        "ty": 0
+                      },
+                      "stops": []
+                    },
+                    "transform": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "d": 1,
+                      "tx": 0,
+                      "ty": 0
+                    },
+                    "size": {
+                      "x": 60,
+                      "y": 60
+                    },
+                    "paintIndex": 0,
+                    "role": "fills"
+                  }
+                ],
+                "clip": [],
+                "bindings": [],
+                "children": [],
+                "blend": "multiply"
+              }
+            ]
+          },
+          {
+            "id": "34:28",
+            "name": "Rectangle",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 0,
+              "ty": 200
+            },
+            "size": {
+              "x": 60,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0L60 0L60 100L0 100L0 0Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.9,
+                    "g": 0.5,
+                    "b": 0.2,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "34:29",
+            "name": "box",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 10,
+              "ty": 210
+            },
+            "size": {
+              "x": 80,
+              "y": 80
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 40,
+              "y": 40
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0L80 0L80 80L0 80L0 0Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.7,
+                    "g": 0.3,
+                    "b": 0.5,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 80,
+                  "y": 80
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": [
+              {
+                "id": "34:30",
+                "name": "Ellipse",
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 10,
+                  "ty": 10
+                },
+                "size": {
+                  "x": 60,
+                  "y": 60
+                },
+                "opacity": 1,
+                "origin": {
+                  "x": 30,
+                  "y": 30
+                },
+                "draws": [
+                  {
+                    "paths": [
+                      {
+                        "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "paint": {
+                      "kind": "solid",
+                      "color": {
+                        "r": 0.3,
+                        "g": 0.6,
+                        "b": 0.8,
+                        "a": 1
+                      },
+                      "opacity": 1,
+                      "transform": {
+                        "a": 1,
+                        "b": 0,
+                        "c": 0,
+                        "d": 1,
+                        "tx": 0,
+                        "ty": 0
+                      },
+                      "stops": []
+                    },
+                    "transform": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "d": 1,
+                      "tx": 0,
+                      "ty": 0
+                    },
+                    "size": {
+                      "x": 60,
+                      "y": 60
+                    },
+                    "paintIndex": 0,
+                    "role": "fills"
+                  }
+                ],
+                "clip": [],
+                "bindings": [],
+                "children": []
+              }
+            ],
+            "blend": "multiply"
+          },
+          {
+            "id": "34:31",
+            "name": "Rectangle",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 100,
+              "ty": 200
+            },
+            "size": {
+              "x": 60,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0L60 0L60 100L0 100L0 0Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.9,
+                    "g": 0.5,
+                    "b": 0.2,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "34:32",
+            "name": "box",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 110,
+              "ty": 210
+            },
+            "size": {
+              "x": 80,
+              "y": 80
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 40,
+              "y": 40
+            },
+            "draws": [],
+            "clip": [],
+            "bindings": [],
+            "children": [
+              {
+                "id": "34:33",
+                "name": "Rectangle",
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 80,
+                  "y": 40
+                },
+                "opacity": 1,
+                "origin": {
+                  "x": 40,
+                  "y": 20
+                },
+                "draws": [
+                  {
+                    "paths": [
+                      {
+                        "data": "M0 0L80 0L80 40L0 40L0 0Z",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "paint": {
+                      "kind": "solid",
+                      "color": {
+                        "r": 0.851,
+                        "g": 0.851,
+                        "b": 0.851,
+                        "a": 1
+                      },
+                      "opacity": 1,
+                      "transform": {
+                        "a": 1,
+                        "b": 0,
+                        "c": 0,
+                        "d": 1,
+                        "tx": 0,
+                        "ty": 0
+                      },
+                      "stops": []
+                    },
+                    "transform": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "d": 1,
+                      "tx": 0,
+                      "ty": 0
+                    },
+                    "size": {
+                      "x": 80,
+                      "y": 40
+                    },
+                    "paintIndex": 0,
+                    "role": "fills"
+                  }
+                ],
+                "clip": [],
+                "bindings": [],
+                "children": [],
+                "mask": {
+                  "kind": "alpha",
+                  "layers": 1
+                }
+              },
+              {
+                "id": "34:34",
+                "name": "Ellipse",
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 10,
+                  "ty": 10
+                },
+                "size": {
+                  "x": 60,
+                  "y": 60
+                },
+                "opacity": 1,
+                "origin": {
+                  "x": 30,
+                  "y": 30
+                },
+                "draws": [
+                  {
+                    "paths": [
+                      {
+                        "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "paint": {
+                      "kind": "solid",
+                      "color": {
+                        "r": 0.3,
+                        "g": 0.6,
+                        "b": 0.8,
+                        "a": 1
+                      },
+                      "opacity": 1,
+                      "transform": {
+                        "a": 1,
+                        "b": 0,
+                        "c": 0,
+                        "d": 1,
+                        "tx": 0,
+                        "ty": 0
+                      },
+                      "stops": []
+                    },
+                    "transform": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "d": 1,
+                      "tx": 0,
+                      "ty": 0
+                    },
+                    "size": {
+                      "x": 60,
+                      "y": 60
+                    },
+                    "paintIndex": 0,
+                    "role": "fills"
+                  }
+                ],
+                "clip": [],
+                "bindings": [],
+                "children": [],
+                "blend": "multiply"
+              }
+            ]
+          },
+          {
+            "id": "34:35",
+            "name": "Rectangle",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 200,
+              "ty": 200
+            },
+            "size": {
+              "x": 60,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0L60 0L60 100L0 100L0 0Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.9,
+                    "g": 0.5,
+                    "b": 0.2,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "34:36",
+            "name": "box",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 210,
+              "ty": 210
+            },
+            "size": {
+              "x": 80,
+              "y": 80
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 40,
+              "y": 40
+            },
+            "draws": [],
+            "clip": [],
+            "bindings": [],
+            "children": [
+              {
+                "id": "34:37",
+                "name": "Ellipse",
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 10,
+                  "ty": 10
+                },
+                "size": {
+                  "x": 60,
+                  "y": 60
+                },
+                "opacity": 1,
+                "origin": {
+                  "x": 30,
+                  "y": 30
+                },
+                "draws": [
+                  {
+                    "paths": [
+                      {
+                        "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "paint": {
+                      "kind": "solid",
+                      "color": {
+                        "r": 0.3,
+                        "g": 0.6,
+                        "b": 0.8,
+                        "a": 1
+                      },
+                      "opacity": 1,
+                      "transform": {
+                        "a": 1,
+                        "b": 0,
+                        "c": 0,
+                        "d": 1,
+                        "tx": 0,
+                        "ty": 0
+                      },
+                      "stops": []
+                    },
+                    "transform": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "d": 1,
+                      "tx": 0,
+                      "ty": 0
+                    },
+                    "size": {
+                      "x": 60,
+                      "y": 60
+                    },
+                    "paintIndex": 0,
+                    "role": "fills"
+                  }
+                ],
+                "clip": [],
+                "bindings": [],
+                "children": [],
+                "mask": {
+                  "kind": "alpha",
+                  "layers": 1
+                }
+              },
+              {
+                "id": "34:38",
+                "name": "Rectangle",
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 80,
+                  "y": 40
+                },
+                "opacity": 1,
+                "origin": {
+                  "x": 40,
+                  "y": 20
+                },
+                "draws": [
+                  {
+                    "paths": [
+                      {
+                        "data": "M0 0L80 0L80 40L0 40L0 0Z",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "paint": {
+                      "kind": "solid",
+                      "color": {
+                        "r": 0.7,
+                        "g": 0.3,
+                        "b": 0.5,
+                        "a": 1
+                      },
+                      "opacity": 1,
+                      "transform": {
+                        "a": 1,
+                        "b": 0,
+                        "c": 0,
+                        "d": 1,
+                        "tx": 0,
+                        "ty": 0
+                      },
+                      "stops": []
+                    },
+                    "transform": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "d": 1,
+                      "tx": 0,
+                      "ty": 0
+                    },
+                    "size": {
+                      "x": 80,
+                      "y": 40
+                    },
+                    "paintIndex": 0,
+                    "role": "fills"
+                  }
+                ],
+                "clip": [],
+                "bindings": [],
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "34:39",
+            "name": "Rectangle",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 300,
+              "ty": 200
+            },
+            "size": {
+              "x": 60,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0L60 0L60 100L0 100L0 0Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.9,
+                    "g": 0.5,
+                    "b": 0.2,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "34:40",
+            "name": "Ellipse",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 320,
+              "ty": 220
+            },
+            "size": {
+              "x": 60,
+              "y": 60
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 30
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.3,
+                    "g": 0.6,
+                    "b": 0.8,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 60
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": [],
+            "blur": 10,
+            "blend": "multiply"
+          },
+          {
+            "id": "34:41",
+            "name": "Rectangle",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 400,
+              "ty": 200
+            },
+            "size": {
+              "x": 60,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0L60 0L60 100L0 100L0 0Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.9,
+                    "g": 0.5,
+                    "b": 0.2,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "34:42",
+            "name": "box",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 410,
+              "ty": 210
+            },
+            "size": {
+              "x": 80,
+              "y": 80
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 40,
+              "y": 40
+            },
+            "draws": [],
+            "clip": [],
+            "bindings": [],
+            "children": [
+              {
+                "id": "34:43",
+                "name": "Ellipse",
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 10,
+                  "ty": 10
+                },
+                "size": {
+                  "x": 60,
+                  "y": 60
+                },
+                "opacity": 1,
+                "origin": {
+                  "x": 30,
+                  "y": 30
+                },
+                "draws": [
+                  {
+                    "paths": [
+                      {
+                        "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "paint": {
+                      "kind": "solid",
+                      "color": {
+                        "r": 0.3,
+                        "g": 0.6,
+                        "b": 0.8,
+                        "a": 1
+                      },
+                      "opacity": 1,
+                      "transform": {
+                        "a": 1,
+                        "b": 0,
+                        "c": 0,
+                        "d": 1,
+                        "tx": 0,
+                        "ty": 0
+                      },
+                      "stops": []
+                    },
+                    "transform": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "d": 1,
+                      "tx": 0,
+                      "ty": 0
+                    },
+                    "size": {
+                      "x": 60,
+                      "y": 60
+                    },
+                    "paintIndex": 0,
+                    "role": "fills"
+                  }
+                ],
+                "clip": [],
+                "bindings": [],
+                "children": [],
+                "blend": "multiply"
+              }
+            ],
+            "shadows": [
+              {
+                "kind": "drop",
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.10000000149011612,
+                  "b": 0.5,
+                  "a": 0.699999988079071
+                },
+                "offset": {
+                  "x": 6,
+                  "y": 6
+                },
+                "radius": 8
+              }
+            ]
+          },
+          {
+            "id": "34:44",
+            "name": "Rectangle",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 0,
+              "ty": 300
+            },
+            "size": {
+              "x": 60,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0L60 0L60 100L0 100L0 0Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.9,
+                    "g": 0.5,
+                    "b": 0.2,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "34:45",
+            "name": "box",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 10,
+              "ty": 310
+            },
+            "size": {
+              "x": 80,
+              "y": 80
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 40,
+              "y": 40
+            },
+            "draws": [],
+            "clip": [],
+            "bindings": [],
+            "children": [
+              {
+                "id": "34:46",
+                "name": "Ellipse",
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 10,
+                  "ty": 10
+                },
+                "size": {
+                  "x": 60,
+                  "y": 60
+                },
+                "opacity": 1,
+                "origin": {
+                  "x": 30,
+                  "y": 30
+                },
+                "draws": [
+                  {
+                    "paths": [
+                      {
+                        "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "paint": {
+                      "kind": "solid",
+                      "color": {
+                        "r": 0.3,
+                        "g": 0.6,
+                        "b": 0.8,
+                        "a": 1
+                      },
+                      "opacity": 1,
+                      "transform": {
+                        "a": 1,
+                        "b": 0,
+                        "c": 0,
+                        "d": 1,
+                        "tx": 0,
+                        "ty": 0
+                      },
+                      "stops": []
+                    },
+                    "transform": {
+                      "a": 1,
+                      "b": 0,
+                      "c": 0,
+                      "d": 1,
+                      "tx": 0,
+                      "ty": 0
+                    },
+                    "size": {
+                      "x": 60,
+                      "y": 60
+                    },
+                    "paintIndex": 0,
+                    "role": "fills"
+                  }
+                ],
+                "clip": [],
+                "bindings": [],
+                "children": [],
+                "blend": "multiply"
+              }
+            ],
+            "blur": 4
+          },
+          {
+            "id": "34:49",
+            "name": "Rectangle",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 200,
+              "ty": 300
+            },
+            "size": {
+              "x": 60,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0L60 0L60 100L0 100L0 0Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.9,
+                    "g": 0.5,
+                    "b": 0.2,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "34:50",
+            "name": "Ellipse",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 220,
+              "ty": 320
+            },
+            "size": {
+              "x": 60,
+              "y": 60
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 30
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.3,
+                    "g": 0.6,
+                    "b": 0.8,
+                    "a": 1
+                  },
+                  "opacity": 0.4,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 60
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": [],
+            "backgroundBlur": 10,
+            "blend": "multiply"
+          },
+          {
+            "id": "34:51",
+            "name": "Rectangle",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 300,
+              "ty": 300
+            },
+            "size": {
+              "x": 60,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0L60 0L60 100L0 100L0 0Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.9,
+                    "g": 0.5,
+                    "b": 0.2,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "34:52",
+            "name": "Ellipse",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 315,
+              "ty": 315
+            },
+            "size": {
+              "x": 60,
+              "y": 60
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 30
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.3,
+                    "g": 0.6,
+                    "b": 0.8,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 60
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": [],
+            "shadows": [
+              {
+                "kind": "drop",
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.10000000149011612,
+                  "b": 0.5,
+                  "a": 0.699999988079071
+                },
+                "offset": {
+                  "x": 6,
+                  "y": 6
+                },
+                "radius": 8,
+                "blend": "multiply"
+              }
+            ]
+          },
+          {
+            "id": "34:53",
+            "name": "Rectangle",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 400,
+              "ty": 300
+            },
+            "size": {
+              "x": 60,
+              "y": 100
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 50
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M0 0L60 0L60 100L0 100L0 0Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.9,
+                    "g": 0.5,
+                    "b": 0.2,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 100
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": []
+          },
+          {
+            "id": "34:54",
+            "name": "Ellipse",
+            "transform": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "tx": 415,
+              "ty": 315
+            },
+            "size": {
+              "x": 60,
+              "y": 60
+            },
+            "opacity": 1,
+            "origin": {
+              "x": 30,
+              "y": 30
+            },
+            "draws": [
+              {
+                "paths": [
+                  {
+                    "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "paint": {
+                  "kind": "solid",
+                  "color": {
+                    "r": 0.3,
+                    "g": 0.6,
+                    "b": 0.8,
+                    "a": 1
+                  },
+                  "opacity": 1,
+                  "transform": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1,
+                    "tx": 0,
+                    "ty": 0
+                  },
+                  "stops": []
+                },
+                "transform": {
+                  "a": 1,
+                  "b": 0,
+                  "c": 0,
+                  "d": 1,
+                  "tx": 0,
+                  "ty": 0
+                },
+                "size": {
+                  "x": 60,
+                  "y": 60
+                },
+                "paintIndex": 0,
+                "role": "fills"
+              }
+            ],
+            "clip": [],
+            "bindings": [],
+            "children": [],
+            "shadows": [
+              {
+                "kind": "inner",
+                "color": {
+                  "r": 0.10000000149011612,
+                  "g": 0.10000000149011612,
+                  "b": 0.5,
+                  "a": 0.699999988079071
+                },
+                "offset": {
+                  "x": 6,
+                  "y": 6
+                },
+                "radius": 8,
+                "blend": "multiply"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "diagnostics": [],
+  "sourceMotion": {},
+  "motionSupport": {
+    "checkedAt": "2026-09-30",
+    "customStyles": "resolved-supported-tracks",
+    "easingVariables": "resolved-for-consumer-at-export",
+    "backEasing": "source-cubic-required",
+    "textAnimation": "whole-node-only; per-character/word not supported",
+    "audioTimeline": "not-supported; no published capture contract verified",
+    "lottie": "alternative-export; not a Mettle input or dependency"
+  },
+  "exporter": {
+    "name": "Mettle",
+    "version": "0.3.0",
+    "source": "Figma Plugin API"
+  },
+  "provenance": {
+    "fileKey": "dKRxrva7njGnaezwZCp75G",
+    "node": "34:2",
+    "kind": "live-Figma-Plugin-API",
+    "note": "Captured 2026-12-25 from shapes made for this project. Geometry, paints and effects as returned by Figma. The cell with a multiplied stroke is left out and painted over in the reference."
+  }
+}

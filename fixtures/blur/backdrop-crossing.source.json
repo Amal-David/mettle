@@ -1,0 +1,405 @@
+{
+  "provenance": {
+    "fileKey": "dKRxrva7njGnaezwZCp75G",
+    "node": "21:2",
+    "kind": "live-Figma-Plugin-API",
+    "note": "Captured 2026-12-25 from shapes made for this project. Geometry, paints and effects as returned by Figma."
+  },
+  "snapshot": {
+    "id": "21:2",
+    "name": "Crossing probe",
+    "type": "FRAME",
+    "visible": true,
+    "opacity": 1,
+    "blendMode": "PASS_THROUGH",
+    "width": 320,
+    "height": 160,
+    "relativeTransform": [
+      [
+        1,
+        0,
+        2920
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "effects": [],
+    "clipsContent": true,
+    "fills": [
+      {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 0
+        }
+      }
+    ],
+    "strokes": [],
+    "fillGeometry": [
+      {
+        "windingRule": "NONZERO",
+        "data": "M0 0 L320 0 L320 160 L0 160 L0 0 Z"
+      }
+    ],
+    "strokeGeometry": [],
+    "children": [
+      {
+        "id": "21:3",
+        "name": "flush left",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 60,
+        "height": 70,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L60 0 L60 70 L0 70 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "21:4",
+        "name": "past left",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 120,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            -60
+          ],
+          [
+            0,
+            1,
+            80
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0,
+              "g": 0.20000000298023224,
+              "b": 1
+            }
+          }
+        ],
+        "strokes": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L120 0 L120 80 L0 80 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "21:5",
+        "name": "past right",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 120,
+        "height": 160,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            260
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L120 0 L120 160 L0 160 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "21:6",
+        "name": "over flush",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 90,
+        "height": 50,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            -50
+          ],
+          [
+            0,
+            1,
+            10
+          ]
+        ],
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 24,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0.10000000149011612,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            }
+          }
+        ],
+        "strokes": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L90 0 L90 50 L0 50 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "21:7",
+        "name": "over past",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 90,
+        "height": 50,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            -50
+          ],
+          [
+            0,
+            1,
+            100
+          ]
+        ],
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 24,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0.10000000149011612,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            }
+          }
+        ],
+        "strokes": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L90 0 L90 50 L0 50 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "21:8",
+        "name": "over right",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 90,
+        "height": 50,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            280
+          ],
+          [
+            0,
+            1,
+            20
+          ]
+        ],
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 24,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0.10000000149011612,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            }
+          }
+        ],
+        "strokes": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L90 0 L90 50 L0 50 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "21:9",
+        "name": "over bottom",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 60,
+        "height": 90,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            120
+          ],
+          [
+            0,
+            1,
+            120
+          ]
+        ],
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 24,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0.10000000149011612,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            }
+          }
+        ],
+        "strokes": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L60 0 L60 90 L0 90 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      }
+    ]
+  }
+}

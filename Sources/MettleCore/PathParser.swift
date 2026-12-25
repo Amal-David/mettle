@@ -3,13 +3,13 @@ import Foundation
 /// Parses actual Figma/SVG path commands. No raster tracing, and no guessed geometry.
 /// Figma emits M/L/Q/C/Z; H/V/S/T and relative forms are also accepted. Arcs are explicitly rejected.
 public struct PathParser {
+    private static let tokenPattern = try! NSRegularExpression(pattern: "[a-zA-Z]|[-+]?(?:[0-9]+\\.?[0-9]*|\\.[0-9]+)(?:[eE][-+]?[0-9]+)?")
     public var tolerance: Double
     public var pointLimit: Int
     public init(tolerance: Double = 0.2, pointLimit: Int = 8192) { self.tolerance = max(0.001,tolerance); self.pointLimit = pointLimit }
     public func parse(_ source: String) throws -> [[Point]] {
-        let regex = try NSRegularExpression(pattern: "[a-zA-Z]|[-+]?(?:[0-9]+\\.?[0-9]*|\\.[0-9]+)(?:[eE][-+]?[0-9]+)?")
         let ns = source as NSString
-        let matches = regex.matches(in: source, range: NSRange(location: 0, length: ns.length))
+        let matches = Self.tokenPattern.matches(in: source, range: NSRange(location: 0, length: ns.length))
         guard matches.count <= 200000 else { throw SceneError.invalid("Path token budget exceeded") }
         var tokens: [String] = []; var end = 0
         let separators = CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: ","))

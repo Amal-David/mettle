@@ -58,7 +58,7 @@ test('a user selection made during asynchronous capture survives and invalidates
   assert.equal(run.figma.currentPage.selection[0],run.later);
   const result=run.messages.find(message=>message.type==='result');assert.equal(result.source.nodes[0].id,run.captured.id);
   const final=run.messages.filter(message=>message.type==='selection').at(-1);
-  assert.equal(final.reason,'selection');assert.equal(final.nodes[0].id,run.later.id);
+  assert.equal(final.nodes[0].id,run.later.id);
   assert.ok(run.messages.indexOf(final)>run.messages.indexOf(result));
   assert.equal(run.messages.at(-1).type,'ready');
 });

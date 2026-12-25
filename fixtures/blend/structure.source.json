@@ -1,0 +1,2023 @@
+{
+  "provenance": {
+    "fileKey": "dKRxrva7njGnaezwZCp75G",
+    "node": "34:2",
+    "kind": "live-Figma-Plugin-API",
+    "note": "Captured 2026-12-25 from shapes made for this project. Geometry, paints and effects as returned by Figma. The cell with a multiplied stroke is left out and painted over in the reference."
+  },
+  "snapshot": {
+    "id": "34:2",
+    "name": "Blend structure",
+    "type": "FRAME",
+    "width": 500,
+    "height": 400,
+    "relativeTransform": [
+      [
+        1,
+        0,
+        700
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "fills": [
+      {
+        "type": "SOLID",
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+          "r": 0.9,
+          "g": 0.9,
+          "b": 0.8
+        }
+      }
+    ],
+    "blendMode": "PASS_THROUGH",
+    "clipsContent": true,
+    "children": [
+      {
+        "id": "34:3",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 60,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L60 0L60 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:4",
+        "name": "Ellipse",
+        "type": "ELLIPSE",
+        "width": 60,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            20
+          ],
+          [
+            0,
+            1,
+            20
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.7,
+              "g": 0.3,
+              "b": 0.5
+            }
+          },
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "MULTIPLY",
+            "color": {
+              "r": 0.3,
+              "g": 0.6,
+              "b": 0.8
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+            "windingRule": "NONZERO"
+          }
+        ]
+      },
+      {
+        "id": "34:5",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 60,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            100
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L60 0L60 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:6",
+        "name": "Ellipse",
+        "type": "ELLIPSE",
+        "width": 60,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            120
+          ],
+          [
+            0,
+            1,
+            20
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "MULTIPLY",
+            "color": {
+              "r": 0.3,
+              "g": 0.6,
+              "b": 0.8
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+            "windingRule": "NONZERO"
+          }
+        ]
+      },
+      {
+        "id": "34:7",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 60,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            200
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L60 0L60 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:8",
+        "name": "Ellipse",
+        "type": "ELLIPSE",
+        "width": 60,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            220
+          ],
+          [
+            0,
+            1,
+            20
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.7,
+              "g": 0.3,
+              "b": 0.5
+            }
+          },
+          {
+            "type": "SOLID",
+            "opacity": 0.5,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.3,
+              "g": 0.6,
+              "b": 0.8
+            }
+          }
+        ],
+        "blendMode": "MULTIPLY",
+        "fillGeometry": [
+          {
+            "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+            "windingRule": "NONZERO"
+          }
+        ]
+      },
+      {
+        "id": "34:9",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 60,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            300
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L60 0L60 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:10",
+        "name": "Ellipse",
+        "type": "ELLIPSE",
+        "width": 60,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            320
+          ],
+          [
+            0,
+            1,
+            20
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.3,
+              "g": 0.6,
+              "b": 0.8
+            }
+          }
+        ],
+        "blendMode": "MULTIPLY",
+        "opacity": 0.5,
+        "fillGeometry": [
+          {
+            "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+            "windingRule": "NONZERO"
+          }
+        ]
+      },
+      {
+        "id": "34:11",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 60,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            400
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L60 0L60 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:12",
+        "name": "Ellipse",
+        "type": "ELLIPSE",
+        "width": 60,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            415
+          ],
+          [
+            0,
+            1,
+            15
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.3,
+              "g": 0.6,
+              "b": 0.8
+            }
+          }
+        ],
+        "blendMode": "MULTIPLY",
+        "fillGeometry": [
+          {
+            "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+            "windingRule": "NONZERO"
+          }
+        ],
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "visible": true,
+            "radius": 8,
+            "color": {
+              "r": 0.10000000149011612,
+              "g": 0.10000000149011612,
+              "b": 0.5,
+              "a": 0.699999988079071
+            },
+            "offset": {
+              "x": 6,
+              "y": 6
+            },
+            "spread": 0,
+            "blendMode": "NORMAL",
+            "showShadowBehindNode": true
+          }
+        ]
+      },
+      {
+        "id": "34:13",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 60,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            100
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L60 0L60 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:14",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            10
+          ],
+          [
+            0,
+            1,
+            110
+          ]
+        ],
+        "fills": [],
+        "blendMode": "PASS_THROUGH",
+        "children": [
+          {
+            "id": "34:15",
+            "name": "Ellipse",
+            "type": "ELLIPSE",
+            "width": 60,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "MULTIPLY",
+            "fillGeometry": [
+              {
+                "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                "windingRule": "NONZERO"
+              }
+            ]
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 80L0 80L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:16",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 60,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            100
+          ],
+          [
+            0,
+            1,
+            100
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L60 0L60 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:17",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            110
+          ],
+          [
+            0,
+            1,
+            110
+          ]
+        ],
+        "fills": [],
+        "blendMode": "PASS_THROUGH",
+        "clipsContent": true,
+        "fillGeometry": [
+          {
+            "data": "M0 30 C0 13.4315 13.4315 0 30 0 L50 0 C66.5685 0 80 13.4315 80 30 L80 50 C80 66.5685 66.5685 80 50 80 L30 80 C13.4315 80 0 66.5685 0 50 L0 30 Z",
+            "windingRule": "NONZERO"
+          }
+        ],
+        "children": [
+          {
+            "id": "34:18",
+            "name": "Ellipse",
+            "type": "ELLIPSE",
+            "width": 60,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                20
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "MULTIPLY",
+            "fillGeometry": [
+              {
+                "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                "windingRule": "NONZERO"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "34:19",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 60,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            200
+          ],
+          [
+            0,
+            1,
+            100
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L60 0L60 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:20",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            210
+          ],
+          [
+            0,
+            1,
+            110
+          ]
+        ],
+        "fills": [],
+        "blendMode": "PASS_THROUGH",
+        "opacity": 0.5,
+        "children": [
+          {
+            "id": "34:21",
+            "name": "Ellipse",
+            "type": "ELLIPSE",
+            "width": 60,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "MULTIPLY",
+            "fillGeometry": [
+              {
+                "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                "windingRule": "NONZERO"
+              }
+            ]
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 80L0 80L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:22",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 60,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            300
+          ],
+          [
+            0,
+            1,
+            100
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L60 0L60 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:23",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            310
+          ],
+          [
+            0,
+            1,
+            110
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 0.5,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.7,
+              "g": 0.3,
+              "b": 0.5
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "children": [
+          {
+            "id": "34:24",
+            "name": "Ellipse",
+            "type": "ELLIPSE",
+            "width": 60,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "MULTIPLY",
+            "fillGeometry": [
+              {
+                "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                "windingRule": "NONZERO"
+              }
+            ]
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 80L0 80L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:25",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 60,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            400
+          ],
+          [
+            0,
+            1,
+            100
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L60 0L60 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:26",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            410
+          ],
+          [
+            0,
+            1,
+            110
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 0.5,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.7,
+              "g": 0.3,
+              "b": 0.5
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "clipsContent": true,
+        "fillGeometry": [
+          {
+            "data": "M0 30 C0 13.4315 13.4315 0 30 0 L50 0 C66.5685 0 80 13.4315 80 30 L80 50 C80 66.5685 66.5685 80 50 80 L30 80 C13.4315 80 0 66.5685 0 50 L0 30 Z",
+            "windingRule": "NONZERO"
+          }
+        ],
+        "children": [
+          {
+            "id": "34:27",
+            "name": "Ellipse",
+            "type": "ELLIPSE",
+            "width": 60,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                20
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "MULTIPLY",
+            "fillGeometry": [
+              {
+                "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                "windingRule": "NONZERO"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "34:28",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 60,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            200
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L60 0L60 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:29",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            10
+          ],
+          [
+            0,
+            1,
+            210
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.7,
+              "g": 0.3,
+              "b": 0.5
+            }
+          }
+        ],
+        "blendMode": "MULTIPLY",
+        "children": [
+          {
+            "id": "34:30",
+            "name": "Ellipse",
+            "type": "ELLIPSE",
+            "width": 60,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "PASS_THROUGH",
+            "fillGeometry": [
+              {
+                "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                "windingRule": "NONZERO"
+              }
+            ]
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 80L0 80L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:31",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 60,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            100
+          ],
+          [
+            0,
+            1,
+            200
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L60 0L60 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:32",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            110
+          ],
+          [
+            0,
+            1,
+            210
+          ]
+        ],
+        "fills": [],
+        "blendMode": "PASS_THROUGH",
+        "children": [
+          {
+            "id": "34:33",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 40,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.851,
+                  "g": 0.851,
+                  "b": 0.851
+                }
+              }
+            ],
+            "blendMode": "PASS_THROUGH",
+            "isMask": true,
+            "maskType": "ALPHA",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 40L0 40L0 0Z"
+              }
+            ]
+          },
+          {
+            "id": "34:34",
+            "name": "Ellipse",
+            "type": "ELLIPSE",
+            "width": 60,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "MULTIPLY",
+            "fillGeometry": [
+              {
+                "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                "windingRule": "NONZERO"
+              }
+            ]
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 80L0 80L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:35",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 60,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            200
+          ],
+          [
+            0,
+            1,
+            200
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L60 0L60 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:36",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            210
+          ],
+          [
+            0,
+            1,
+            210
+          ]
+        ],
+        "fills": [],
+        "blendMode": "PASS_THROUGH",
+        "children": [
+          {
+            "id": "34:37",
+            "name": "Ellipse",
+            "type": "ELLIPSE",
+            "width": 60,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "MULTIPLY",
+            "isMask": true,
+            "maskType": "ALPHA",
+            "fillGeometry": [
+              {
+                "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                "windingRule": "NONZERO"
+              }
+            ]
+          },
+          {
+            "id": "34:38",
+            "name": "Rectangle",
+            "type": "RECTANGLE",
+            "width": 80,
+            "height": 40,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.7,
+                  "g": 0.3,
+                  "b": 0.5
+                }
+              }
+            ],
+            "blendMode": "PASS_THROUGH",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0L80 0L80 40L0 40L0 0Z"
+              }
+            ]
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 80L0 80L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:39",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 60,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            300
+          ],
+          [
+            0,
+            1,
+            200
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L60 0L60 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:40",
+        "name": "Ellipse",
+        "type": "ELLIPSE",
+        "width": 60,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            320
+          ],
+          [
+            0,
+            1,
+            220
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.3,
+              "g": 0.6,
+              "b": 0.8
+            }
+          }
+        ],
+        "blendMode": "MULTIPLY",
+        "fillGeometry": [
+          {
+            "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+            "windingRule": "NONZERO"
+          }
+        ],
+        "effects": [
+          {
+            "type": "LAYER_BLUR",
+            "visible": true,
+            "radius": 10,
+            "blurType": "NORMAL"
+          }
+        ]
+      },
+      {
+        "id": "34:41",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 60,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            400
+          ],
+          [
+            0,
+            1,
+            200
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L60 0L60 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:42",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            410
+          ],
+          [
+            0,
+            1,
+            210
+          ]
+        ],
+        "fills": [],
+        "blendMode": "PASS_THROUGH",
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "visible": true,
+            "radius": 8,
+            "color": {
+              "r": 0.10000000149011612,
+              "g": 0.10000000149011612,
+              "b": 0.5,
+              "a": 0.699999988079071
+            },
+            "offset": {
+              "x": 6,
+              "y": 6
+            },
+            "spread": 0,
+            "blendMode": "NORMAL",
+            "showShadowBehindNode": true
+          }
+        ],
+        "children": [
+          {
+            "id": "34:43",
+            "name": "Ellipse",
+            "type": "ELLIPSE",
+            "width": 60,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "MULTIPLY",
+            "fillGeometry": [
+              {
+                "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                "windingRule": "NONZERO"
+              }
+            ]
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 80L0 80L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:44",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 60,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            300
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L60 0L60 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:45",
+        "name": "box",
+        "type": "FRAME",
+        "width": 80,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            10
+          ],
+          [
+            0,
+            1,
+            310
+          ]
+        ],
+        "fills": [],
+        "blendMode": "PASS_THROUGH",
+        "effects": [
+          {
+            "type": "LAYER_BLUR",
+            "visible": true,
+            "radius": 4,
+            "blurType": "NORMAL"
+          }
+        ],
+        "children": [
+          {
+            "id": "34:46",
+            "name": "Ellipse",
+            "type": "ELLIPSE",
+            "width": 60,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.3,
+                  "g": 0.6,
+                  "b": 0.8
+                }
+              }
+            ],
+            "blendMode": "MULTIPLY",
+            "fillGeometry": [
+              {
+                "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+                "windingRule": "NONZERO"
+              }
+            ]
+          }
+        ],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L80 0L80 80L0 80L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:49",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 60,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            200
+          ],
+          [
+            0,
+            1,
+            300
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L60 0L60 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:50",
+        "name": "Ellipse",
+        "type": "ELLIPSE",
+        "width": 60,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            220
+          ],
+          [
+            0,
+            1,
+            320
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 0.4,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.3,
+              "g": 0.6,
+              "b": 0.8
+            }
+          }
+        ],
+        "blendMode": "MULTIPLY",
+        "fillGeometry": [
+          {
+            "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+            "windingRule": "NONZERO"
+          }
+        ],
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 10,
+            "blurType": "NORMAL"
+          }
+        ]
+      },
+      {
+        "id": "34:51",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 60,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            300
+          ],
+          [
+            0,
+            1,
+            300
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L60 0L60 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:52",
+        "name": "Ellipse",
+        "type": "ELLIPSE",
+        "width": 60,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            315
+          ],
+          [
+            0,
+            1,
+            315
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.3,
+              "g": 0.6,
+              "b": 0.8
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+            "windingRule": "NONZERO"
+          }
+        ],
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "visible": true,
+            "radius": 8,
+            "color": {
+              "r": 0.10000000149011612,
+              "g": 0.10000000149011612,
+              "b": 0.5,
+              "a": 0.699999988079071
+            },
+            "offset": {
+              "x": 6,
+              "y": 6
+            },
+            "spread": 0,
+            "blendMode": "MULTIPLY",
+            "showShadowBehindNode": true
+          }
+        ]
+      },
+      {
+        "id": "34:53",
+        "name": "Rectangle",
+        "type": "RECTANGLE",
+        "width": 60,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            400
+          ],
+          [
+            0,
+            1,
+            300
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9,
+              "g": 0.5,
+              "b": 0.2
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0L60 0L60 100L0 100L0 0Z"
+          }
+        ]
+      },
+      {
+        "id": "34:54",
+        "name": "Ellipse",
+        "type": "ELLIPSE",
+        "width": 60,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            415
+          ],
+          [
+            0,
+            1,
+            315
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.3,
+              "g": 0.6,
+              "b": 0.8
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "fillGeometry": [
+          {
+            "data": "M60 30 C60 46.5685 46.5685 60 30 60 C13.4315 60 0 46.5685 0 30 C0 13.4315 13.4315 0 30 0 C46.5685 0 60 13.4315 60 30 Z",
+            "windingRule": "NONZERO"
+          }
+        ],
+        "effects": [
+          {
+            "type": "INNER_SHADOW",
+            "visible": true,
+            "radius": 8,
+            "color": {
+              "r": 0.10000000149011612,
+              "g": 0.10000000149011612,
+              "b": 0.5,
+              "a": 0.699999988079071
+            },
+            "offset": {
+              "x": 6,
+              "y": 6
+            },
+            "spread": 0,
+            "blendMode": "MULTIPLY"
+          }
+        ]
+      }
+    ],
+    "fillGeometry": [
+      {
+        "windingRule": "NONZERO",
+        "data": "M0 0L500 0L500 400L0 400L0 0Z"
+      }
+    ]
+  }
+}

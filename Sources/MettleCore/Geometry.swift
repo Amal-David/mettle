@@ -48,7 +48,7 @@ public struct RGBA: Codable, Equatable, Sendable {
     public static let white = RGBA(1,1,1)
 }
 
-public enum SceneError: Error, CustomStringConvertible {
+public enum SceneError: LocalizedError, CustomStringConvertible {
     case invalid(String)
     case unsupported(String)
     case gpu(String)
@@ -57,4 +57,5 @@ public enum SceneError: Error, CustomStringConvertible {
         case .unsupported(let s): return "Unsupported feature: \(s)"
         case .gpu(let s): return "Metal: \(s)" }
     }
+    public var errorDescription: String? { description }
 }

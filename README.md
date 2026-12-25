@@ -51,7 +51,7 @@ python3 scripts/compare_corpus.py --check-sources
 
 **v0.3 adds resolved custom/composite styles, separate style-local timing, additive slide tracks, exact Back easing curves, and consumer-mode easing/timing token resolution.** Missing styles or unresolved variables block export instead of becoming static artwork.
 
-Exports now use schema **version 2**; update the plugin and Swift runtime together. Older version-1 scenes still load. Native Figma Lottie export remains a separate route—Mettle does not import it or depend on it. The newly announced audio and per-character text animation features are **not yet supported**; the inspected API does not provide a verified capture contract for them. Whole-text transforms/opacity are not the same as per-character animation.
+Exports now use schema **version 2**; update the plugin and Swift runtime together. Scenes with shadows use **version 3**, scenes with images **version 4**, scenes with layer or background blur **version 5** and scenes with masks **version 6**, which older runtimes refuse instead of dropping them. Older version-1 scenes still load. Native Figma Lottie export remains a separate route—Mettle does not import it or depend on it. The newly announced audio and per-character text animation features are **not yet supported**; the inspected API does not provide a verified capture contract for them. Whole-text transforms/opacity are not the same as per-character animation.
 
 **Historical validation:** the September update recorded 140 tests on the development M4 Pro, Metal API Validation, and an iOS simulator library build. Its 21-frame style probe was compared against Figma video. Those results describe the earlier controlled fixture, not the new Community corpus or the current changes.
 
@@ -90,7 +90,7 @@ cd mettle
 swift run -c release mettle preview
 ```
 
-Use **Open animation…** or drag in your `.figmetal.json`. After editing in Figma and saving over the export, use **Reload Export** (⇧⌘R) to keep the current playhead position. The player has playback, restart, speed/repeat, zoom/background and PNG export controls. `demo` remains an alias. To inspect the deliberately simple live-Figma regression fixture:
+Use **Open animation…** or drag in your `.figmetal.json`. After editing in Figma, save over the export: the preview reloads it and keeps the playhead position. **Reload Export** (⇧⌘R) does the same on demand. The player has playback, restart, speed/repeat, zoom/background and PNG export controls. `demo` remains an alias. To inspect the deliberately simple live-Figma regression fixture:
 
 ```bash
 swift run -c release mettle preview fixtures/live/motion.figmetal.json
@@ -127,30 +127,27 @@ The `.figmetal.json` extension and `figma-metal` format signature are retained f
 
 ## Use it in SwiftUI
 
-Add this repository as a Swift Package dependency and link the **`Mettle`** product. Until there is a stable release, use `main` or pin a reviewed commit. Add the exported JSON to your app's resources and create the renderer once rather than in each `body` evaluation.
+Add this repository as a Swift Package dependency and link the **`Mettle`** product. Until there is a stable release, use `main` or pin a reviewed commit. Add the exported JSON to your app's resources, then show it by name:
 
 ```swift
 import SwiftUI
 import Mettle
 
 struct AnimationScreen: View {
-    private let renderer: MetalRenderer
-
-    init(sceneURL: URL) throws {
-        let document = try SceneDocument.load(url: sceneURL)
-        renderer = try MetalRenderer(scene: document.scenes[0], rasterScale: 2)
-    }
-
     var body: some View {
-        MettleView(renderer: renderer)
-            .aspectRatio(renderer.scene.width / renderer.scene.height,
-                         contentMode: .fit)
+        MettleAnimation("hero", onComplete: { print("finished") })   // hero.figmetal.json
             .accessibilityLabel("Animated illustration")
     }
 }
 ```
 
-Pass `time:` for deterministic seeking or leave it `nil` for playback. The view respects Reduce Motion and inactive scene phases. Keep labels, focus, buttons, and navigation in native SwiftUI/UIKit controls; the vector canvas is not an accessible UI framework. Use each renderer from one thread.
+`MettleAnimation` loads off the main thread, keeps the canvas's aspect ratio and owns its renderer, so parent updates do not restart playback. It takes `isPlaying`, `speed` and `rasterScale` (2 is High quality), or `fileURL:` instead of a name. Give it a new `.id` to replay.
+
+To seek, or to share a renderer you create yourself, use `MettleView(renderer:time:)`. Create that `MetalRenderer` once and store it, for example in `@State`; building it in a view's `init` restarts the animation on every parent update. `MettleView` also takes `reducedMotionTime` and `preferredFramesPerSecond` (default 60; iPhone apps need `CADisableMinimumFrameDurationOnPhone` for 120).
+
+Drawing stops when a play-once scene ends, and `onComplete` fires once. Under Reduce Motion a play-once scene shows its last frame and a repeating one its first. An explicit `time:` is always honored. Inactive scene phases pause playback.
+
+Keep labels, focus, buttons, and navigation in native SwiftUI/UIKit controls; the vector canvas is not an accessible UI framework. Use each renderer from one thread.
 
 ## What works, and what does not
 
@@ -158,12 +155,17 @@ Pass `time:` for deterministic seeking or leave it `nil` for playback. The view 
 | :--- | :--- |
 | Geometry | Bézier paths, concave fills, nonzero/even-odd holes, source corner geometry, bounded self-intersections. Cached GPU meshes. |
 | Paint | Solid fills, linear/radial gradients, paint alpha, verified ordinary paint stacking. |
+| Images | PNG and JPEG fills with Fill, Fit, Crop and Tile, quarter turns, transparency and paint opacity. Each picture is stored once in the exported file. |
+| Shadows | Drop and inner shadows with offset, blur and color on any supported layer, stacked in order; spread on filled rectangles, full ellipses and clipped frames. |
+| Blur | Even layer blur and background blur (frosted panels) on any supported layer, group or frame. |
+| Masks | Alpha, vector and luminance masks, on shapes, photos, groups and frames, nested or animated. |
+| Blend modes | All of Figma's modes, on layers, groups, fills, strokes and shadows. |
 | Composition | Nested affine transforms, rounded frame clipping, isolated group opacity, transparent output, up to 4× MSAA. |
 | Animation | Translation, rotation, scale, opacity, and solid-color tracks; linear/hold/cubic Bézier easing; deterministic evaluation and looping. **Source rotation/scale pivot parity remains unverified.** |
 | Text and strokes | Uniform glyph paths exposed by Figma; temporary-copy outline fallback. Text is not editable, searchable, or intrinsically accessible in the runtime. |
 | Tools | Figma exporter with replayable source/report/reference export, Swift Package, SwiftUI view, reloadable macOS preview, validator, exact-time PNG/sequence export, benchmark, source and pixel comparison harnesses. |
 
-**Not implemented:** arbitrary Figma shaders, blur/shadows, image/video/pattern paints, advanced blending, sibling masks, path morph/trim, spring easing, changing text/layout, independent nested timelines, general prototype events, or hit testing. Some regional-paint cases are rejected. [Full compatibility notes →](docs/COMPATIBILITY.md)
+**Not implemented:** arbitrary Figma shaders, progressive blur, frosted panels inside a see-through parent that has its own artwork, animated shadows, image adjustments, images on strokes, animated GIFs, video/pattern paints, path morph/trim, spring easing, changing text/layout, independent nested timelines, general prototype events, or hit testing. Some regional-paint cases are rejected. [Full compatibility notes →](docs/COMPATIBILITY.md)
 
 The current checks cover the exporter/host, Swift core/playback, adversarial comparison measurements, actual Metal tests and independent source endpoints. The [Community verification report](docs/COMMUNITY_VERIFICATION.md) records the observed virtualized Mac device and limits. [Historical v0.3 evidence →](docs/MOTION_2026_09.md)
 
@@ -234,7 +236,7 @@ Only open **trusted exports**. File/geometry/allocation limits are safeguards, n
 
 The most useful contribution is a small failing design plus an independent reference, followed by a regression test. Please do not replace Figma goldens with Mettle output to make a test pass. See [CONTRIBUTING.md](CONTRIBUTING.md), the [architecture notes](docs/ARCHITECTURE.md), and [security guidance](SECURITY.md).
 
-Next validation work: production-file coverage, text/edge antialiasing, source rotation/scale pivots, physical-device playback, then additional effects. Nothing in that list is a shipped feature.
+Next validation work: production-file coverage, text/edge antialiasing, source rotation/scale pivots and physical-device playback. Nothing in that list is a shipped feature.
 
 ## License
 

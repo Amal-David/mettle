@@ -50,7 +50,7 @@ On the installed Mac checkout:
 ```bash
 cd /path/to/mettle
 ./scripts/verify_live.sh
-open artifacts/phase2/index.html
+open "$(ls -td artifacts/live/run-* | head -1)/index.html"
 ```
 
 The HTML report contains reference/native images, amplified differences, per-region measurements and representative motion pairs. `artifacts/phase2/comparison.json` records every frame. `full-verification.log`, `ios-build.log` and `benchmark.json` retain run evidence. The script counts actual reference frames rather than assuming a video excludes its endpoint. It fails if independent references are missing; it never substitutes native renders as goldens.

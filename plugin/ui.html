@@ -3,8 +3,8 @@
 :root{color-scheme:light dark}*{box-sizing:border-box}body{font:12px Inter,system-ui,sans-serif;margin:0;padding:24px;background:var(--figma-color-bg,#fff);color:var(--figma-color-text,#18221f)}
 h1{font-size:26px;letter-spacing:-.8px;margin:0}h2{font-size:13px;margin:0}p{line-height:1.5;color:var(--figma-color-text-secondary,#66726c);margin:8px 0 18px}label{display:block;font-weight:500;margin:14px 0 6px}
 select,input[type=number]{width:100%;padding:9px;border:1px solid var(--figma-color-border,#ddd);border-radius:6px;background:var(--figma-color-bg,#fff);color:inherit;font:inherit}button{padding:10px 12px;border:1px solid var(--figma-color-border,#ddd);border-radius:7px;font:inherit;cursor:pointer;background:var(--figma-color-bg-secondary,#f5f7f5);color:inherit}button:disabled{opacity:.45;cursor:default}
-.primary{width:100%;background:#226d5d;color:white;border-color:#226d5d;font-weight:600;margin-top:18px}.row{display:flex;gap:12px}.row>div{flex:1;min-width:0}.check{display:flex;align-items:center;gap:7px;font-weight:400}.eyebrow{font:10px ui-monospace,monospace;letter-spacing:1px;color:#348371;margin-bottom:8px}.selection{border:1px solid var(--figma-color-border,#ddd);border-radius:8px;padding:12px;line-height:1.5;white-space:pre-wrap}.caption{font-size:11px;color:var(--figma-color-text-secondary,#66726c);line-height:1.5;margin-top:6px}details{margin-top:14px}summary{cursor:pointer;font-size:11px;color:var(--figma-color-text-secondary,#66726c)}
-.status{margin-top:18px;padding-top:16px;border-top:1px solid var(--figma-color-border,#ddd)}.status h2{line-height:1.5}.error{color:var(--figma-color-text-danger,#b42318)}.warning{color:var(--figma-color-text-warning,#946600)}#report{max-height:190px;overflow:auto;margin:10px 0}.issue{border-left:2px solid var(--figma-color-border,#ddd);padding:7px 10px;margin:8px 0;line-height:1.5;font-size:11px}.issue.error{border-color:#b42318}.issue.warning{border-color:#bd8e23}.issue button{border:0;padding:0;background:transparent;font:10px ui-monospace,monospace;text-decoration:underline;color:inherit;margin-bottom:3px;max-width:100%;overflow-wrap:anywhere}.issue p{color:inherit;margin:0}.actions{display:flex;gap:8px;flex-wrap:wrap}.minor{font-size:11px}.download{background:#226d5d;color:white;border-color:#226d5d}.footer{margin-top:20px;font-size:10px;color:var(--figma-color-text-secondary,#66726c);line-height:1.5}[hidden]{display:none!important}
+.primary{width:100%;background:#226d5d;color:white;border-color:#226d5d;font-weight:600;margin-top:18px}.row{display:flex;gap:12px}.row>div{flex:1;min-width:0}.check{display:flex;align-items:center;gap:7px;font-weight:400}.eyebrow{font:10px ui-monospace,monospace;letter-spacing:1px;color:var(--figma-color-text-secondary,#66726c);margin-bottom:8px}.selection{border:1px solid var(--figma-color-border,#ddd);border-radius:8px;padding:12px;line-height:1.5;white-space:pre-wrap}.caption{font-size:11px;color:var(--figma-color-text-secondary,#66726c);line-height:1.5;margin-top:6px}details{margin-top:14px}summary{cursor:pointer;font-size:11px;color:var(--figma-color-text-secondary,#66726c)}
+.status{margin-top:18px;padding-top:16px;border-top:1px solid var(--figma-color-border,#ddd)}.status h2{line-height:1.5}.error{color:var(--figma-color-text-danger,#b42318)}.warning{color:var(--figma-color-text-warning,#946600)}#report{margin:10px 0}#report h3{font-size:11px;margin:14px 0 4px}.issue{border-left:2px solid var(--figma-color-border,#ddd);padding:7px 10px;margin:8px 0;line-height:1.5;font-size:11px}.issue.error{border-color:#b42318}.issue.warning{border-color:#bd8e23}.issue button{border:0;padding:0;background:transparent;font:inherit;font-weight:600;text-decoration:underline;color:inherit;margin:0 8px 3px 0;max-width:100%;overflow-wrap:anywhere;text-align:left}.issue p{color:inherit;margin:0 0 3px}.issue .fix{color:var(--figma-color-text,#18221f)}.issue code{font:10px ui-monospace,monospace;color:var(--figma-color-text-secondary,#66726c)}.actions{display:flex;gap:8px;flex-wrap:wrap}.minor{font-size:11px}.download{background:#226d5d;color:white;border-color:#226d5d}.footer{margin-top:20px;font-size:10px;color:var(--figma-color-text-secondary,#66726c);line-height:1.5}[hidden]{display:none!important}
 </style></head><body>
 <div class="eyebrow">FIGMA → METAL</div><h1>Mettle</h1>
 <p>Inspect a selection, resolve compatibility issues, then open the export in Mettle Preview.</p>
@@ -29,22 +29,24 @@ select,input[type=number]{width:100%;padding:9px;border:1px solid var(--figma-co
   <div class="caption">Incomplete scenes still require an explicit override in the command-line validator. The regular preview rejects them.</div>
 </details>
 <button class="primary" id="export">Inspect selection</button>
-<section class="status" id="results" hidden aria-live="polite">
-  <h2 id="headline"></h2><div id="stats" class="caption"></div><div id="report"></div>
-  <div class="actions"><button class="download" id="download" hidden>Save animation</button><button id="source" hidden>Save source capture</button><button id="save-report" hidden>Save report</button></div>
+<section class="status" id="results" hidden>
+  <h2 id="headline" role="status"></h2><div id="stats" class="caption"></div><div id="report"></div>
+  <div class="actions"><button id="again" hidden>Inspect again</button><button class="download" id="download" hidden>Save animation</button><button id="source" hidden>Save source capture</button><button id="save-report" hidden>Save report</button></div>
   <div class="actions" id="references" style="margin-top:8px"></div>
   <div class="caption" id="next"></div>
 </section>
 <details class="footer"><summary>Developer fixture</summary><p>Create a small pair of test frames in this file to check your installation.</p><button id="create" class="minor">Create A/B test frames</button></details>
 <div class="footer">Experimental · paths and paints stay vectors. Source captures let you reproduce conversion failures without re-opening Figma.</div>
 <script>
-const $=id=>document.getElementById(id);let result=null,signature='',working=false;
+const $=id=>document.getElementById(id);let result=null,working=false,lastExport=null;
 const send=message=>parent.postMessage({pluginMessage:message},'*');
 function invalidate(){result=null;$('results').hidden=true;}
-function setBusy(value){working=value;for(const id of ['export','create','mode','start','loop','duration','origin','partial','referenceBounds'])$(id).disabled=value;$('export').textContent=value?'Reading source…':'Inspect selection';}
+function setBusy(value){working=value;for(const id of ['export','create','mode','start','loop','duration','origin','partial','referenceBounds'])$(id).disabled=value;$('again').disabled=value;$('export').textContent=value?'Reading source…':'Inspect selection';}
 function syncMode(){const transition=$('mode').value==='transition';$('transition-options').hidden=!transition;$('loop').disabled=$('mode').value==='static'||working;$('referenceBounds').disabled=$('mode').value==='motion'||working;if($('mode').value==='motion')$('referenceBounds').checked=false;$('mode-help').textContent=transition?'Select the start and end states. Mettle exports a bounded transition from the source interaction.':$('mode').value==='static'?'Exports source geometry without reading animation APIs.':'Reads the selection’s actual Motion tracks. A static layer will be identified as static.';invalidate();}
 for(const id of ['mode','start','loop','duration','origin','partial','referenceBounds'])$(id).onchange=()=>{if(id==='mode')syncMode();else invalidate();};
-$('export').onclick=()=>{invalidate();setBusy(true);send({type:'export',mode:$('mode').value,startNodeID:$('start').value,loop:$('mode').value==='static'?'once':$('loop').value,origin:$('origin').value,duration:Number($('duration').value),allowPartial:$('partial').checked,referenceBounds:$('referenceBounds').checked});};
+function inspect(request){lastExport=request;invalidate();setBusy(true);send(request);}
+$('export').onclick=()=>inspect({type:'export',mode:$('mode').value,startNodeID:$('start').value,loop:$('mode').value==='static'?'once':$('loop').value,origin:$('origin').value,duration:Number($('duration').value),allowPartial:$('partial').checked,referenceBounds:$('referenceBounds').checked});
+$('again').onclick=()=>inspect({...lastExport,nodeIDs:result.source.nodes.map(node=>node.id)});
 $('create').onclick=()=>{invalidate();setBusy(true);send({type:'create-test'});};
 function saveBlob(blob,filename){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}
 function save(value,filename){saveBlob(new Blob([JSON.stringify(value,null,2)+'\n'],{type:'application/json'}),filename);}
@@ -54,16 +56,16 @@ $('save-report').onclick=()=>{if(result)save({provenance:result.document.provena
 window.onmessage=event=>{
   const message=event.data.pluginMessage;if(!message)return;
   if(message.type==='selection'){
-    const next=JSON.stringify(message.nodes);if(next!==signature){signature=next;if(message.reason==='reveal'&&result){$('next').textContent='Showing the captured export while its source layer is selected. Inspect selection to capture a new export.';}else invalidate();}
     $('selection').textContent=message.nodes.length?message.nodes.map((node,i)=>`${i+1}. ${node.name} · ${node.type.toLowerCase()}`).join('\n'):'Select a frame or component in Figma.';
     const previous=$('start').value;$('start').replaceChildren(new Option('Follow the source interaction','auto'));
     for(const node of message.nodes)$('start').add(new Option(node.name,node.id));
     if([...$('start').options].some(option=>option.value===previous))$('start').value=previous;
   }
+  if(message.type==='progress')$('export').textContent=`Reading ${message.layers} layers…`;
   if(message.type==='ready'){setBusy(false);$('loop').disabled=$('mode').value==='static';$('referenceBounds').disabled=$('mode').value==='motion';}
   if(message.type==='failure'||message.type==='notice'){
     result=null;$('results').hidden=false;$('headline').textContent=message.message??message.text;$('headline').className=message.type==='failure'?'error':'';
-    $('stats').textContent='';$('report').replaceChildren();$('references').replaceChildren();$('next').textContent='';for(const id of ['download','source','save-report'])$(id).hidden=true;
+    $('stats').textContent='';$('report').replaceChildren();$('references').replaceChildren();$('next').textContent='';for(const id of ['download','source','save-report','again'])$(id).hidden=true;
   }
   if(message.type==='result'){
     result=message;const s=message.summary;$('results').hidden=false;
@@ -71,10 +73,19 @@ window.onmessage=event=>{
     $('headline').className=message.blocked?'error':s.errors||s.warnings?'warning':'';
     $('stats').textContent=`${s.nodes} layers · ${s.bindings} motion bindings · ${s.duration.toFixed(3)} seconds · ${s.errors} errors · ${s.warnings} warnings`;
     $('report').replaceChildren();
-    for(const issue of message.document.diagnostics){const item=document.createElement('div');item.className='issue '+issue.severity;const link=document.createElement('button');link.textContent=issue.code+' · '+issue.nodeID;link.onclick=()=>send({type:'reveal-node',nodeID:issue.nodeID});const p=document.createElement('p');p.textContent=issue.message;item.append(link,p);$('report').append(item);}
+    const headings={error:'Must fix',warning:'Check against Figma',info:'Good to know'};let severity='';
+    for(const issue of message.issues){
+      if(issue.severity!==severity){severity=issue.severity;const heading=document.createElement('h3');heading.textContent=headings[severity]??severity;$('report').append(heading);}
+      const item=document.createElement('div');item.className='issue '+issue.severity;
+      for(const layer of issue.layers.slice(0,8)){const link=document.createElement('button');link.textContent=layer.name;link.title='Select this layer in Figma';link.onclick=()=>send({type:'reveal-node',nodeID:layer.id});item.append(link);}
+      if(issue.layers.length>8)item.append(`and ${issue.layers.length-8} more`);
+      for(const [className,text] of [['',issue.message],['fix',issue.fix]])if(text){const p=document.createElement('p');p.className=className;p.textContent=text;item.append(p);}
+      const code=document.createElement('code');code.textContent=issue.code;item.append(code);$('report').append(item);
+    }
+    $('again').textContent=`Inspect ${message.source.nodes.map(node=>`“${node.name}”`).join(' and ')} again`;$('again').hidden=false;
     $('download').hidden=message.blocked;$('download').textContent=s.bindings?'Save animation':'Save static scene';$('source').hidden=false;$('save-report').hidden=false;
     $('references').replaceChildren();for(const frame of message.referenceFrames??[]){const button=document.createElement('button');button.textContent='Save Figma reference · '+frame.name;button.onclick=()=>saveBlob(new Blob([new Uint8Array(frame.bytes)],{type:'image/png'}),frame.fileName);$('references').append(button);}
-    $('next').textContent=message.blocked?'Select an issue to reveal its source layer. Save the capture and report to reproduce this conversion.':s.errors?'This incomplete scene is for command-line debugging with --allow-partial. Fix the source errors before opening it in Mettle Preview.':'Open the .figmetal.json in Mettle Preview. Keep the source capture alongside it for repeatable comparisons.';
+    $('next').textContent=message.blocked?'Choose a layer name to select it in Figma, fix it, then inspect again. This list stays until you do.':s.errors?'This incomplete scene is for command-line debugging with --allow-partial. Fix the source errors before opening it in Mettle Preview.':'Open the .figmetal.json in Mettle Preview. Keep the source capture alongside it for repeatable comparisons.';
   }
 };
 syncMode();send({type:'selection'});

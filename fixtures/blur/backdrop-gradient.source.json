@@ -1,0 +1,356 @@
+{
+  "provenance": {
+    "fileKey": "dKRxrva7njGnaezwZCp75G",
+    "node": "24:2",
+    "kind": "live-Figma-Plugin-API",
+    "note": "Captured 2026-12-25 from shapes made for this project. Geometry, paints and effects as returned by Figma."
+  },
+  "snapshot": {
+    "id": "24:2",
+    "name": "Gradient edge probe",
+    "type": "FRAME",
+    "visible": true,
+    "blendMode": "NORMAL",
+    "width": 320,
+    "height": 160,
+    "opacity": 1,
+    "relativeTransform": [
+      [
+        1,
+        0,
+        1000
+      ],
+      [
+        0,
+        1,
+        200
+      ]
+    ],
+    "fills": [
+      {
+        "type": "GRADIENT_LINEAR",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "gradientStops": [
+          {
+            "color": {
+              "r": 1,
+              "g": 0,
+              "b": 0,
+              "a": 1
+            },
+            "position": 0
+          },
+          {
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 1,
+              "a": 1
+            },
+            "position": 1
+          }
+        ],
+        "gradientTransform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ],
+    "strokes": [],
+    "fillGeometry": [
+      {
+        "windingRule": "NONZERO",
+        "data": "M0 0 L320 0 L320 160 L0 160 L0 0 Z"
+      }
+    ],
+    "effects": [],
+    "clipsContent": true,
+    "children": [
+      {
+        "id": "24:3",
+        "name": "past left",
+        "type": "RECTANGLE",
+        "visible": true,
+        "blendMode": "NORMAL",
+        "width": 80,
+        "height": 50,
+        "opacity": 1,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            -30
+          ],
+          [
+            0,
+            1,
+            20
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0.10000000149011612,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            }
+          }
+        ],
+        "strokes": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L80 0 L80 50 L0 50 L0 0 Z"
+          }
+        ],
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 20,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": false,
+        "children": []
+      },
+      {
+        "id": "24:4",
+        "name": "bar",
+        "type": "RECTANGLE",
+        "visible": true,
+        "blendMode": "NORMAL",
+        "width": 20,
+        "height": 160,
+        "opacity": 1,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            140
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L20 0 L20 160 L0 160 L0 0 Z"
+          }
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "children": []
+      },
+      {
+        "id": "24:7",
+        "name": "frosted group",
+        "type": "GROUP",
+        "visible": true,
+        "blendMode": "NORMAL",
+        "width": 80,
+        "height": 70,
+        "opacity": 1,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            110
+          ],
+          [
+            0,
+            1,
+            20
+          ]
+        ],
+        "fills": [],
+        "strokes": [],
+        "fillGeometry": [],
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 20,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": false,
+        "children": [
+          {
+            "id": "24:5",
+            "name": "chip a",
+            "type": "RECTANGLE",
+            "visible": true,
+            "blendMode": "NORMAL",
+            "width": 40,
+            "height": 30,
+            "opacity": 1,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                110
+              ],
+              [
+                0,
+                1,
+                20
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "opacity": 0.20000000298023224,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1
+                }
+              }
+            ],
+            "strokes": [],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L40 0 L40 30 L0 30 L0 0 Z"
+              }
+            ],
+            "effects": [],
+            "clipsContent": false,
+            "children": []
+          },
+          {
+            "id": "24:6",
+            "name": "chip b",
+            "type": "RECTANGLE",
+            "visible": true,
+            "blendMode": "NORMAL",
+            "width": 40,
+            "height": 30,
+            "opacity": 1,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                150
+              ],
+              [
+                0,
+                1,
+                60
+              ]
+            ],
+            "fills": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "opacity": 0.20000000298023224,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1
+                }
+              }
+            ],
+            "strokes": [],
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L40 0 L40 30 L0 30 L0 0 Z"
+              }
+            ],
+            "effects": [],
+            "clipsContent": false,
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "24:8",
+        "name": "past right",
+        "type": "RECTANGLE",
+        "visible": true,
+        "blendMode": "NORMAL",
+        "width": 80,
+        "height": 50,
+        "opacity": 1,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            270
+          ],
+          [
+            0,
+            1,
+            20
+          ]
+        ],
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0.10000000149011612,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            }
+          }
+        ],
+        "strokes": [],
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L80 0 L80 50 L0 50 L0 0 Z"
+          }
+        ],
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 20,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": false,
+        "children": []
+      }
+    ]
+  }
+}

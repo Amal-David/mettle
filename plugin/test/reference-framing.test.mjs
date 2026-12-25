@@ -86,16 +86,14 @@ test('reference capture rejects differently framed states, Motion mode and overs
   assert.match(oversized.messages.find(message=>message.type==='failure').message,/32 MiB/);
 });
 
-test('ordinary export avoids PNG APIs and deliberate diagnostic reveal has a distinct selection reason',async()=>{
+test('ordinary export avoids PNG APIs and revealing a diagnostic selects its source layer',async()=>{
   const a=scene('A'),target=scene('Issue');a.exportAsync=async()=>{throw new Error('Reference export was not requested');};
-  const {figma,messages,listeners}=host([a]);
+  const {figma,messages}=host([a]);
   await figma.ui.onmessage({type:'export',mode:'static'});
   const result=messages.find(message=>message.type==='result');assert.ok(result);
   assert.equal(result.referenceFrames.length,0);
   assert.ok(result.document.diagnostics.some(issue=>issue.code==='CONTENT_OUTSIDE_CANVAS'));
   figma.getNodeByIdAsync=async()=>target;figma.viewport={scrollAndZoomIntoView(){}};
   await figma.ui.onmessage({type:'reveal-node',nodeID:target.id});
-  assert.equal(messages.at(-2).reason,'reveal');assert.equal(figma.currentPage.selection[0],target);
-  listeners.selectionchange({type:'selectionchange'});
-  assert.equal(messages.at(-1).reason,'selection');
+  assert.equal(figma.currentPage.selection[0],target);
 });

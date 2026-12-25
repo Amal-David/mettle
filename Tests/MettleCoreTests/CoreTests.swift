@@ -14,7 +14,7 @@ final class CoreTests: XCTestCase {
     func shape(id:String="a") -> Node {
         Node(id:id,size:Point(10,10),draws:[Draw(paths:[VectorPath(rect)],paint:Paint(),size:Point(10,10))])
     }
-    func document(_ root:Node?=nil)->SceneDocument { SceneDocument(scenes:[Scene(width:100,height:100,root:root ?? shape())]) }
+    func document(_ root:Node?=nil)->SceneDocument { SceneDocument(scenes:[MettleScene(width:100,height:100,root:root ?? shape())]) }
 
     func testAffineCompositionIsParentTimesChild() {
         let m = Affine.translation(10,20) * .scale(2,3)
@@ -48,31 +48,31 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(t.sample(-1),[2]);XCTAssertEqual(t.sample(4),[4])
     }
     func testTrackOperationsStayInSourceOrder() throws {
-        let b = Binding("translationX",base:[1],tracks:[Track([Keyframe(0,[3])]),Track([Keyframe(0,[2])],operation:"offset"),Track([Keyframe(0,[4])],operation:"scale")])
+        let b = MettleBinding("translationX",base:[1],tracks:[Track([Keyframe(0,[3])]),Track([Keyframe(0,[2])],operation:"offset"),Track([Keyframe(0,[4])],operation:"scale")])
         try b.validate();XCTAssertEqual(b.sample(0),[20])
     }
     func testLoopAndPingPongTime() {
-        var scene = Scene(width:10,height:10,duration:2,loop:"loop",root:shape())
+        var scene = MettleScene(width:10,height:10,duration:2,loop:"loop",root:shape())
         XCTAssertEqual(scene.localTime(2),0);XCTAssertEqual(scene.localTime(2.5),0.5);XCTAssertEqual(scene.localTime(-1),0)
         scene.loop = "pingPong";XCTAssertEqual(scene.localTime(2),2);XCTAssertEqual(scene.localTime(3),1);XCTAssertEqual(scene.localTime(4),0)
         scene.loop = "once";XCTAssertEqual(scene.localTime(9),2)
     }
     func testSourceTranslationDoesNotDoubleApplyBase() {
         var n = shape();n.transform = .translation(100,40)
-        n.bindings = [Binding("translationX",base:[100],tracks:[Track([Keyframe(0,[100]),Keyframe(1,[140])])])]
+        n.bindings = [MettleBinding("translationX",base:[100],tracks:[Track([Keyframe(0,[100]),Keyframe(1,[140])])])]
         XCTAssertEqual(n.evaluate(at:0).transform.tx,100)
         XCTAssertEqual(n.evaluate(at:0.5).transform.tx,120)
     }
     func testRotationPreservesExplicitPivot() {
         var n = shape();n.origin = Point(5,5)
-        n.bindings = [Binding("rotation",base:[0],tracks:[Track([Keyframe(0,[0]),Keyframe(1,[90])])])]
+        n.bindings = [MettleBinding("rotation",base:[0],tracks:[Track([Keyframe(0,[0]),Keyframe(1,[90])])])]
         let state = n.evaluate(at:1)
         let center = state.transform.apply(Point(5,5)), corner = state.transform.apply(Point(10,5))
         XCTAssertEqual(center.x,5,accuracy:1e-9);XCTAssertEqual(center.y,5,accuracy:1e-9)
         XCTAssertEqual(corner.x,5,accuracy:1e-9);XCTAssertEqual(corner.y,0,accuracy:1e-9)
     }
     func testSeekIsDeterministic() {
-        var n = shape();n.bindings = [Binding("opacity",base:[1],tracks:[Track([Keyframe(0,[0]),Keyframe(1,[1])])])]
+        var n = shape();n.bindings = [MettleBinding("opacity",base:[1],tracks:[Track([Keyframe(0,[0]),Keyframe(1,[1])])])]
         let first=n.evaluate(at:0.25);_ = n.evaluate(at:0.99);_ = n.evaluate(at:0)
         XCTAssertEqual(first.opacity,n.evaluate(at:0.25).opacity)
     }
@@ -136,7 +136,7 @@ final class CoreTests: XCTestCase {
         XCTAssertThrowsError(try d.validate());try d.validate(allowPartial:true)
     }
     func testUnknownMotionFieldAndDuplicateTimes() {
-        XCTAssertThrowsError(try Binding("width",base:[1],tracks:[]).validate())
-        XCTAssertThrowsError(try Binding("opacity",base:[1],tracks:[Track([Keyframe(0,[0]),Keyframe(0,[1])])]).validate())
+        XCTAssertThrowsError(try MettleBinding("width",base:[1],tracks:[]).validate())
+        XCTAssertThrowsError(try MettleBinding("opacity",base:[1],tracks:[Track([Keyframe(0,[0]),Keyframe(0,[1])])]).validate())
     }
 }

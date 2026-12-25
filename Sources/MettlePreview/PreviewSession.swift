@@ -49,7 +49,11 @@ public final class PreviewSession: ObservableObject {
     private var timer: Timer?
     private var inheritedRepetition = PlaybackClock.Repetition.once
     private var lastRenderFailure: String?
-    public var scene: Scene? {
+    private struct FileStamp: Equatable { let modified: Date; let size: Int }
+    private var loadedStamp: FileStamp?
+    private var pendingStamp: FileStamp?
+    private var watcher: Timer?
+    public var scene: MettleScene? {
         guard let document, document.scenes.indices.contains(selectedScene) else { return nil }
         return document.scenes[selectedScene]
     }
@@ -62,23 +66,36 @@ public final class PreviewSession: ObservableObject {
         return sourceURL?.lastPathComponent ?? "Open a Mettle export to get started."
     }
     public var hasMotion: Bool {
-        func containsTracks(_ n: Node) -> Bool { !n.bindings.isEmpty || n.children.contains(where: containsTracks) }
-        return scene.map { $0.duration > 0 && containsTracks($0.root) } ?? false
+        scene.map { $0.duration > 0 && $0.root.hasMotion } ?? false
     }
     public var duration: Double { playback.duration }
     public var repeatEnabled: Bool { playback.repetition != .once }
     public var qualityName: String { rasterScale == 2 ? "High quality" : "Standard" }
     public init(examples: [PreviewExample]) { self.examples = examples }
-    deinit { timer?.invalidate() }
+    deinit { timer?.invalidate(); watcher?.invalidate() }
 
     /// Kept synchronous for deterministic model/GPU integration tests. UI opens use
     /// `open`, below, so expensive tessellation cannot freeze the file picker.
     public func loadSynchronously(url: URL, sceneIndex: Int = 0, exampleID: String? = nil,
                                   initialTime: Double = 0) throws {
         request = UUID(); isLoading = false
+        let stamp = Self.stamp(of: url)
         let prepared = try Self.prepare(url: url, sceneIndex: sceneIndex, rasterScale: rasterScale)
         install(prepared.0, renderer: prepared.1, url: url, sceneIndex: sceneIndex,
-                exampleID: exampleID, initialTime: initialTime)
+                exampleID: exampleID, initialTime: initialTime, stamp: stamp)
+    }
+    private static func stamp(of url: URL) -> FileStamp? {
+        guard let values = try? FileManager.default.attributesOfItem(atPath: url.path),
+              let modified = values[.modificationDate] as? Date, let size = values[.size] as? Int else { return nil }
+        return FileStamp(modified: modified, size: size)
+    }
+    /// Reloads when the export is saved again. Polling follows atomic saves, which replace
+    /// the file, and waiting for two equal readings avoids opening a half-written one.
+    func checkForChanges() {
+        guard let url = sourceURL, !isLoading, let stamp = Self.stamp(of: url), stamp != loadedStamp else { pendingStamp = nil; return }
+        guard stamp == pendingStamp else { pendingStamp = stamp; return }
+        pendingStamp = nil; loadedStamp = stamp
+        reload(resume: playback.isPlaying)
     }
     private static func prepare(url: URL, sceneIndex: Int, rasterScale: Int) throws -> (SceneDocument, MetalRenderer) {
         guard url.isFileURL else { throw SceneError.invalid("Only local exported files are supported.") }
@@ -88,7 +105,7 @@ public final class PreviewSession: ObservableObject {
         guard document.scenes.indices.contains(sceneIndex) else { throw SceneError.invalid("Scene index is out of range.") }
         return (document, try makeRenderer(scene: document.scenes[sceneIndex], rasterScale: rasterScale))
     }
-    private static func makeRenderer(scene: Scene, rasterScale: Int) throws -> MetalRenderer {
+    private static func makeRenderer(scene: MettleScene, rasterScale: Int) throws -> MetalRenderer {
         var displayScene = scene
         // The transport owns repeat/ping-pong. The renderer must show the exact
         // endpoint when scrubbing, even if the source scene loops.
@@ -96,18 +113,26 @@ public final class PreviewSession: ObservableObject {
         return try MetalRenderer(scene: displayScene, rasterScale: rasterScale)
     }
     private func install(_ document: SceneDocument, renderer: MetalRenderer, url: URL,
-                         sceneIndex: Int, exampleID: String?, initialTime: Double) {
+                         sceneIndex: Int, exampleID: String?, initialTime: Double, stamp: FileStamp?) {
         stopTimer()
+        let isReload = url == sourceURL && sceneIndex == selectedScene, speed = playback.speed
+        loadedStamp = stamp; pendingStamp = nil
+        if watcher == nil {
+            let timer = Timer(timeInterval: 0.5, repeats: true) { [weak self] _ in self?.checkForChanges() }
+            watcher = timer; RunLoop.main.add(timer, forMode: .common)
+        }
         self.document = document; self.renderer = renderer; self.sourceURL = url
         self.rasterScale = renderer.rasterScale; lastRenderFailure = nil
         self.selectedScene = sceneIndex; self.exampleID = exampleID
+        let chosenRepetition = isReload && playback.repetition != inheritedRepetition ? playback.repetition : nil
         inheritedRepetition = PlaybackClock.Repetition(rawValue: document.scenes[sceneIndex].loop) ?? .once
-        playback = PlaybackClock(duration: document.scenes[sceneIndex].duration, repetition: inheritedRepetition)
+        playback = PlaybackClock(duration: document.scenes[sceneIndex].duration, repetition: chosenRepetition ?? inheritedRepetition)
         playback.seek(to: initialTime)
-        status = ""; issue = nil; zoom = "Fit"; referencesVisible = false
+        if isReload { playback.setSpeed(speed, at: ProcessInfo.processInfo.systemUptime) } else { zoom = "Fit"; referencesVisible = false }
+        status = isReload ? "Reloaded" : ""; issue = nil
     }
-    public func open(_ url: URL, sceneIndex: Int = 0, exampleID: String? = nil, initialTime: Double = 0) {
-        pause(); let token = UUID(); request = token
+    public func open(_ url: URL, sceneIndex: Int = 0, exampleID: String? = nil, initialTime: Double = 0, resume: Bool = false) {
+        pause(); let stamp = Self.stamp(of: url), token = UUID(); request = token
         let quality = rasterScale
         isLoading = true; loadingName = url.lastPathComponent
         worker.async { [weak self] in
@@ -117,10 +142,11 @@ public final class PreviewSession: ObservableObject {
                 switch result {
                 case .success(let value):
                     self.install(value.0, renderer: value.1, url: url, sceneIndex: sceneIndex,
-                                 exampleID: exampleID, initialTime: initialTime)
+                                 exampleID: exampleID, initialTime: initialTime, stamp: stamp)
                 case .failure(let error): self.showOpenError(error)
                 }
                 self.isLoading = false
+                if resume, case .success = result { self.togglePlayback() }
             }
         }
     }
@@ -154,16 +180,17 @@ public final class PreviewSession: ObservableObject {
         }
     }
     public func openExample(_ example: PreviewExample) { open(example.url, exampleID: example.id) }
-    public func reload() {
+    public func reload() { reload(resume: false) }
+    private func reload(resume: Bool) {
         guard let url = sourceURL, !isLoading else { return }
-        open(url, sceneIndex: selectedScene, exampleID: exampleID, initialTime: playback.position)
+        open(url, sceneIndex: selectedScene, exampleID: exampleID, initialTime: playback.position, resume: resume)
     }
     public func chooseScene(_ index: Int) {
         guard let url = sourceURL, !isLoading, index != selectedScene else { return }
         open(url, sceneIndex: index, exampleID: exampleID)
     }
     public func close() {
-        request = UUID(); isLoading = false; pause()
+        request = UUID(); isLoading = false; pause(); watcher?.invalidate(); watcher = nil
         document = nil; renderer = nil; sourceURL = nil; exampleID = nil
         selectedScene = 0; playback = PlaybackClock(); status = ""; issue = nil; referencesVisible = false; lastRenderFailure = nil
     }

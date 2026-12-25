@@ -1,5 +1,5 @@
 import XCTest
-import Mettle
+@testable import Mettle
 #if canImport(Metal)
 import Metal
 
@@ -9,7 +9,7 @@ final class MetalTests: XCTestCase {
     }
     func render(_ root:Node,time:Double=0)->[UInt8] {
         do {
-            let renderer=try MetalRenderer(scene:Scene(width:64,height:64,duration:1,root:root))
+            let renderer=try MetalRenderer(scene:MettleScene(width:64,height:64,duration:1,root:root))
             return Array(try renderer.pixels(width:64,height:64,time:time))
         } catch { XCTFail("\(error)");return [] }
     }
@@ -51,7 +51,7 @@ final class MetalTests: XCTestCase {
     }
     func testTimelineMovesSourceGeometry() {
         var n=rectangle("moving",0,0,16,16,RGBA(1,0,0))
-        n.bindings=[Binding("translationX",base:[0],tracks:[Track([Keyframe(0,[0]),Keyframe(1,[32])])])]
+        n.bindings=[MettleBinding("translationX",base:[0],tracks:[Track([Keyframe(0,[0]),Keyframe(1,[32])])])]
         let start=render(n,time:0),end=render(n,time:1)
         XCTAssertEqual(pixel(start,8,8),[0,0,255,255]);XCTAssertEqual(pixel(end,8,8),[0,0,0,0]);XCTAssertEqual(pixel(end,40,8),[0,0,255,255])
     }
@@ -68,14 +68,14 @@ final class MetalTests: XCTestCase {
         XCTAssertEqual(pixel(bytes,24,16),[0,255,0,255]);XCTAssertEqual(pixel(bytes,8,16),[0,0,0,0])
     }
     func testRepeatedFrameResourceReuseIsStable() throws {
-        let renderer=try MetalRenderer(scene:Scene(width:64,height:64,root:rectangle("r",0,0,32,32,RGBA(1,0,0))))
+        let renderer=try MetalRenderer(scene:MettleScene(width:64,height:64,root:rectangle("r",0,0,32,32,RGBA(1,0,0))))
         let first=try renderer.pixels(width:64,height:64,time:0)
         for _ in 0..<5 { XCTAssertEqual(try renderer.pixels(width:64,height:64,time:0),first) }
     }
     func testSingleSampleRenderingReusesOffscreenSurfacesAfterBothSlotsWarm() throws {
         var group = rectangle("card", 0, 0, 32, 32, RGBA(1, 0, 0))
         group.opacity = 0.5
-        let renderer = try MetalRenderer(scene: Scene(width: 64, height: 64, root: group), sampleCount: 1)
+        let renderer = try MetalRenderer(scene: MettleScene(width: 64, height: 64, root: group), sampleCount: 1)
         let first = try renderer.pixels(width: 64, height: 64, time: 0)
         XCTAssertEqual(renderer.lastStatistics.surfaceAllocations, 1)
         XCTAssertEqual(try renderer.pixels(width: 64, height: 64, time: 0), first)
@@ -89,7 +89,7 @@ final class MetalTests: XCTestCase {
     }
     func testSupersampleResolvePreservesOutputSizeAndPremultipliedCoverage() throws {
         let shape = rectangle("subpixel", 2.1, 3.1, 0.4, 0.4, RGBA(1, 0, 0, 0.5))
-        let renderer = try MetalRenderer(scene: Scene(width: 64, height: 64, root: shape),
+        let renderer = try MetalRenderer(scene: MettleScene(width: 64, height: 64, root: shape),
                                          sampleCount: 1, rasterScale: 2)
         let bytes = Array(try renderer.pixels(width: 64, height: 64, time: 0))
         XCTAssertEqual(bytes.count, 64*64*4)
@@ -106,7 +106,7 @@ final class MetalTests: XCTestCase {
                          children: [rectangle("first", 0, 0, 32, 32, RGBA(1, 0, 0)),
                                     rectangle("overlap", 8, 0, 32, 32, RGBA(1, 0, 0))])
         group.opacity = 0.5
-        let renderer = try MetalRenderer(scene: Scene(width: 64, height: 64, root: group), rasterScale: 2)
+        let renderer = try MetalRenderer(scene: MettleScene(width: 64, height: 64, root: group), rasterScale: 2)
         let first = try renderer.pixels(width: 64, height: 64, time: 0)
         XCTAssertEqual(Int(pixel(Array(first), 12, 8)[3]), 128, accuracy: 1)
         XCTAssertEqual(pixel(Array(first), 24, 8), [0, 0, 0, 0])
@@ -120,12 +120,72 @@ final class MetalTests: XCTestCase {
         XCTAssertEqual(try renderer.pixels(width: 64, height: 64, time: 0), first)
     }
     func testSupersampleLimitsApplyToInternalTargetsBeforeAllocation() throws {
-        let scene = Scene(width: 64, height: 64, root: Node(id: "root"))
+        let scene = MettleScene(width: 64, height: 64, root: Node(id: "root"))
         let renderer = try MetalRenderer(scene: scene, rasterScale: 2)
         XCTAssertThrowsError(try renderer.makeTarget(width: 4097, height: 1))
-        XCTAssertThrowsError(try renderer.makeTarget(width: 2048, height: 1025))
+        XCTAssertThrowsError(try renderer.makeTarget(width: 2048, height: 2049))
         for scale in [0, 3, Int.max] { XCTAssertThrowsError(try MetalRenderer(scene: scene, rasterScale: scale)) }
         XCTAssertNoThrow(try renderer.pixels(width: 64, height: 64, time: 0))
+    }
+    /// Reloading multisampled contents for every draw dominated GPU time.
+    func testLayersThatNeedNoIsolationShareOneRenderPass() throws {
+        let rows=(0..<50).map { rectangle("\($0)",0,Double($0),64,1,RGBA(1,0,0)) }
+        let renderer=try MetalRenderer(scene:MettleScene(width:64,height:64,root:Node(id:"root",children:rows)))
+        _=try renderer.pixels(width:64,height:64,time:0)
+        XCTAssertEqual(renderer.lastStatistics.drawCalls,50);XCTAssertEqual(renderer.lastStatistics.renderPasses,1)
+    }
+    /// More translucent siblings than fit in memory at once must still composite in order.
+    func testManyTranslucentSiblingsRenderAtTabletSize() throws {
+        let rows=(0..<16).map { index -> Node in
+            var row=rectangle("\(index)",0,Double(index)*4,64,8,index%2==0 ? RGBA(1,0,0) : RGBA(0,0,1));row.opacity=0.5;return row
+        }
+        let scene=MettleScene(width:64,height:64,root:Node(id:"root",children:rows))
+        let renderer=try MetalRenderer(scene:scene)
+        let target=try renderer.makeTarget(width:2752,height:2752)
+        for _ in 0..<3 { try renderer.render(to:target,time:0,waitUntilCompleted:true) }
+        XCTAssertEqual(renderer.lastStatistics.surfaceAllocations,0,"Split passes must reuse their storage")
+        let large=Array(try renderer.pixels(width:2752,height:2752,time:0))
+        let small=Array(try MetalRenderer(scene:scene).pixels(width:64,height:64,time:0))
+        for row in stride(from:2,to:64,by:4) {
+            let i=(row*43+21)*2752*4+1376*4
+            XCTAssertEqual(Array(large[i..<i+4]),pixel(small,32,row),"row \(row)")
+        }
+    }
+    func testClippedTranslucentContentRendersAtFullScreenPhoneSizeInHighQuality() throws {
+        var card=rectangle("card",0,0,64,64,RGBA(1,0,0));card.clip=[VectorPath("M0 0H32V64H0Z")]
+        card.children=[rectangle("child",0,0,64,64,RGBA(0,1,0))];card.opacity=0.5
+        let renderer=try MetalRenderer(scene:MettleScene(width:64,height:139,root:Node(id:"root",children:[card])),rasterScale:2)
+        let bytes=Array(try renderer.pixels(width:1206,height:2622,time:0)), row=300*1206*4
+        XCTAssertEqual(Array(bytes[row+300*4..<row+301*4]),[0,128,0,128]);XCTAssertEqual(Array(bytes[row+900*4..<row+901*4]),[0,0,128,128])
+    }
+    func testEnlargedCurvesStaySmoothWithoutChangingNormalSizes() throws {
+        let circle="M24 12C24 18.627 18.627 24 12 24C5.373 24 0 18.627 0 12C0 5.373 5.373 0 12 0C18.627 0 24 5.373 24 12Z"
+        let scene=MettleScene(width:24,height:24,root:Node(id:"icon",draws:[Draw(paths:[VectorPath(circle)],paint:Paint(),size:Point(24,24))]))
+        func alpha(_ size:Int,_ tolerance:Double) throws -> [Int] {
+            let bytes=Array(try MetalRenderer(scene:scene,curveTolerance:tolerance).pixels(width:size,height:size,time:0))
+            return stride(from:3,to:bytes.count,by:4).map { Int(bytes[$0]) }
+        }
+        let wrong=zip(try alpha(1024,Tessellator.renderTolerance),try alpha(1024,0.001)).filter { abs($0-$1)>64 }.count
+        XCTAssertLessThan(wrong,20,"Visible facets on an enlarged circle")
+        let renderer=try MetalRenderer(scene:scene),before=renderer.vertexCount
+        _=try renderer.pixels(width:96,height:96,time:0);XCTAssertEqual(renderer.vertexCount,before)
+    }
+    /// Denser meshes need sample storage that can exceed the budget and blank a working scene.
+    func testRefinementNeverMakesARenderableSceneTooDense() throws {
+        let circle="M24 12C24 18.627 18.627 24 12 24C5.373 24 0 18.627 0 12C0 5.373 5.373 0 12 0C18.627 0 24 5.373 24 12Z"
+        let paths=Array(repeating:Draw(paths:[VectorPath(circle)],paint:Paint(),size:Point(24,24)),count:1400)
+        let renderer=try MetalRenderer(scene:MettleScene(width:24,height:24,root:Node(id:"dense",draws:paths))),before=renderer.vertexCount
+        _=try renderer.pixels(width:1206,height:1206,time:0)
+        XCTAssertEqual(renderer.vertexCount,before)
+    }
+    func testEveryWaitingViewIsToldWhenTheMeshIsRefined() throws {
+        let circle="M24 12C24 18.627 18.627 24 12 24C5.373 24 0 18.627 0 12C0 5.373 5.373 0 12 0C18.627 0 24 5.373 24 12Z"
+        let renderer=try MetalRenderer(scene:MettleScene(width:24,height:24,root:Node(id:"icon",draws:[Draw(paths:[VectorPath(circle)],paint:Paint(),size:Point(24,24))])))
+        let target=try renderer.makeTarget(width:1024,height:1024),before=renderer.vertexCount
+        let views=[expectation(description:"first view"),expectation(description:"second view")]
+        for view in views { renderer.refineInBackground(for:target) { view.fulfill() } }
+        XCTAssertEqual(renderer.vertexCount,before,"Drawing must not wait for the finer mesh")
+        wait(for:views,timeout:10);XCTAssertGreaterThan(renderer.vertexCount,before)
     }
     func testColorMotionUsesTheOriginalPaintIndexAndEffectiveAlpha() {
         var node = rectangle("multi-fill", 0, 0, 16, 16, RGBA(1, 0, 0))
@@ -133,7 +193,7 @@ final class MetalTests: XCTestCase {
         node.draws.append(Draw(paths: [VectorPath("M16 0 H32 V16 H16 Z")],
                                paint: Paint(color: RGBA(0, 0, 1), opacity: 0.25),
                                size: Point(32, 16), paintIndex: 7))
-        node.bindings = [Binding("fills:7", base: [0, 0, 1, 0.25], tracks: [
+        node.bindings = [MettleBinding("fills:7", base: [0, 0, 1, 0.25], tracks: [
             Track([Keyframe(0, [0, 0, 1, 0.25]), Keyframe(1, [0, 1, 0, 0.5])])
         ])]
         let bytes = render(node, time: 1)
@@ -144,7 +204,7 @@ final class MetalTests: XCTestCase {
         XCTAssertEqual(Int(animated[3]), 128, accuracy: 1)
     }
     func testRenderRejectsNonRenderTargetsBeforeEncoding() throws {
-        let renderer = try MetalRenderer(scene: Scene(width: 64, height: 64, root: Node(id: "root")))
+        let renderer = try MetalRenderer(scene: MettleScene(width: 64, height: 64, root: Node(id: "root")))
         let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: 64, height: 64, mipmapped: false)
         descriptor.usage = .shaderRead
         let texture = try XCTUnwrap(renderer.device.makeTexture(descriptor: descriptor))
@@ -153,7 +213,7 @@ final class MetalTests: XCTestCase {
         XCTAssertNoThrow(try renderer.pixels(width: 64, height: 64, time: 0))
     }
     func testInvalidTessellationConfigurationFailsBeforeGPUPreparation() {
-        let scene = Scene(width: 64, height: 64, root: Node(id: "root"))
+        let scene = MettleScene(width: 64, height: 64, root: Node(id: "root"))
         for tolerance in [0.0, -1.0, Double.nan, Double.infinity] {
             XCTAssertThrowsError(try MetalRenderer(scene: scene, curveTolerance: tolerance))
         }

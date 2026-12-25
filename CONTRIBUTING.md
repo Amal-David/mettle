@@ -17,7 +17,7 @@ swift test --jobs 4
 ./scripts/verify_live.sh
 ```
 
-The GPU suites require a Metal-capable Mac. A missing device is an error, not a silently skipped success. Public hosted CI separately checks source/compiler/core behavior and native compilation. Do not describe a green hosted run as GPU validation.
+The GPU suites require a Metal-capable Mac. A missing device is an error, not a silently skipped success. The default hosted checks cover source, compiler and core behavior plus native compilation. They run no GPU tests, so do not describe a green run as GPU validation; the Community report cites a separate run that executed them on a virtualized Mac.
 
 Commit `plugin/code.js` after changing plugin sources. Run `python3 scripts/update_checksums.py` after staging all intended changes. Keep `artifacts/`, build output, virtual environments, credentials, and fonts out of commits.
 

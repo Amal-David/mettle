@@ -1,0 +1,3320 @@
+{
+  "provenance": {
+    "fileKey": "dKRxrva7njGnaezwZCp75G",
+    "node": "16:3",
+    "kind": "live-Figma-Plugin-API",
+    "note": "Captured 2026-12-25 from shapes made for this project. Geometry, paints and effects as returned by Figma."
+  },
+  "snapshot": {
+    "id": "16:3",
+    "name": "Backdrop blur",
+    "type": "FRAME",
+    "visible": true,
+    "opacity": 1,
+    "blendMode": "PASS_THROUGH",
+    "width": 640,
+    "height": 600,
+    "relativeTransform": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "effects": [],
+    "clipsContent": true,
+    "fills": [
+      {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+        }
+      }
+    ],
+    "strokes": [],
+    "strokeAlign": "INSIDE",
+    "fillGeometry": [
+      {
+        "windingRule": "NONZERO",
+        "data": "M0 0 L640 0 L640 600 L0 600 L0 0 Z"
+      }
+    ],
+    "strokeGeometry": [],
+    "children": [
+      {
+        "id": "16:4",
+        "name": "ink",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 70,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            10
+          ],
+          [
+            0,
+            1,
+            10
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.05000000074505806,
+              "g": 0.10000000149011612,
+              "b": 0.4000000059604645
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:5",
+        "name": "bar",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 140,
+        "height": 10,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            10
+          ],
+          [
+            0,
+            1,
+            55
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0.3499999940395355,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:6",
+        "name": "ink",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 70,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            170
+          ],
+          [
+            0,
+            1,
+            10
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.05000000074505806,
+              "g": 0.10000000149011612,
+              "b": 0.4000000059604645
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:7",
+        "name": "bar",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 140,
+        "height": 10,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            170
+          ],
+          [
+            0,
+            1,
+            55
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0.3499999940395355,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:8",
+        "name": "ink",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 70,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            330
+          ],
+          [
+            0,
+            1,
+            10
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.05000000074505806,
+              "g": 0.10000000149011612,
+              "b": 0.4000000059604645
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:9",
+        "name": "bar",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 140,
+        "height": 10,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            330
+          ],
+          [
+            0,
+            1,
+            55
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0.3499999940395355,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:10",
+        "name": "ink",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 70,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            490
+          ],
+          [
+            0,
+            1,
+            10
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.05000000074505806,
+              "g": 0.10000000149011612,
+              "b": 0.4000000059604645
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:11",
+        "name": "bar",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 140,
+        "height": 10,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            490
+          ],
+          [
+            0,
+            1,
+            55
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0.3499999940395355,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:12",
+        "name": "ink",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 70,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            10
+          ],
+          [
+            0,
+            1,
+            130
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.05000000074505806,
+              "g": 0.10000000149011612,
+              "b": 0.4000000059604645
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:13",
+        "name": "bar",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 140,
+        "height": 10,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            10
+          ],
+          [
+            0,
+            1,
+            175
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0.3499999940395355,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:14",
+        "name": "ink",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 70,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            170
+          ],
+          [
+            0,
+            1,
+            130
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.05000000074505806,
+              "g": 0.10000000149011612,
+              "b": 0.4000000059604645
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:15",
+        "name": "bar",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 140,
+        "height": 10,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            170
+          ],
+          [
+            0,
+            1,
+            175
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0.3499999940395355,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:16",
+        "name": "ink",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 70,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            330
+          ],
+          [
+            0,
+            1,
+            130
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.05000000074505806,
+              "g": 0.10000000149011612,
+              "b": 0.4000000059604645
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:17",
+        "name": "bar",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 140,
+        "height": 10,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            330
+          ],
+          [
+            0,
+            1,
+            175
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0.3499999940395355,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:18",
+        "name": "ink",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 70,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            490
+          ],
+          [
+            0,
+            1,
+            130
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.05000000074505806,
+              "g": 0.10000000149011612,
+              "b": 0.4000000059604645
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:19",
+        "name": "bar",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 140,
+        "height": 10,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            490
+          ],
+          [
+            0,
+            1,
+            175
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0.3499999940395355,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:20",
+        "name": "ink",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 70,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            10
+          ],
+          [
+            0,
+            1,
+            250
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.05000000074505806,
+              "g": 0.10000000149011612,
+              "b": 0.4000000059604645
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:21",
+        "name": "bar",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 140,
+        "height": 10,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            10
+          ],
+          [
+            0,
+            1,
+            295
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0.3499999940395355,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:22",
+        "name": "ink",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 70,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            170
+          ],
+          [
+            0,
+            1,
+            250
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.05000000074505806,
+              "g": 0.10000000149011612,
+              "b": 0.4000000059604645
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:23",
+        "name": "bar",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 140,
+        "height": 10,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            170
+          ],
+          [
+            0,
+            1,
+            295
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0.3499999940395355,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:24",
+        "name": "ink",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 70,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            330
+          ],
+          [
+            0,
+            1,
+            250
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.05000000074505806,
+              "g": 0.10000000149011612,
+              "b": 0.4000000059604645
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:25",
+        "name": "bar",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 140,
+        "height": 10,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            330
+          ],
+          [
+            0,
+            1,
+            295
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0.3499999940395355,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:26",
+        "name": "ink",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 70,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            490
+          ],
+          [
+            0,
+            1,
+            250
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.05000000074505806,
+              "g": 0.10000000149011612,
+              "b": 0.4000000059604645
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:27",
+        "name": "bar",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 140,
+        "height": 10,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            490
+          ],
+          [
+            0,
+            1,
+            295
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0.3499999940395355,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:28",
+        "name": "ink",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 70,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            10
+          ],
+          [
+            0,
+            1,
+            370
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.05000000074505806,
+              "g": 0.10000000149011612,
+              "b": 0.4000000059604645
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:29",
+        "name": "bar",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 140,
+        "height": 10,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            10
+          ],
+          [
+            0,
+            1,
+            415
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0.3499999940395355,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:30",
+        "name": "ink",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 70,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            170
+          ],
+          [
+            0,
+            1,
+            370
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.05000000074505806,
+              "g": 0.10000000149011612,
+              "b": 0.4000000059604645
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:31",
+        "name": "bar",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 140,
+        "height": 10,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            170
+          ],
+          [
+            0,
+            1,
+            415
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0.3499999940395355,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:32",
+        "name": "ink",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 70,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            330
+          ],
+          [
+            0,
+            1,
+            370
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.05000000074505806,
+              "g": 0.10000000149011612,
+              "b": 0.4000000059604645
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:33",
+        "name": "bar",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 140,
+        "height": 10,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            330
+          ],
+          [
+            0,
+            1,
+            415
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0.3499999940395355,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:34",
+        "name": "ink",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 70,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            490
+          ],
+          [
+            0,
+            1,
+            370
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.05000000074505806,
+              "g": 0.10000000149011612,
+              "b": 0.4000000059604645
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:35",
+        "name": "bar",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 140,
+        "height": 10,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            490
+          ],
+          [
+            0,
+            1,
+            415
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0.3499999940395355,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:36",
+        "name": "ink",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 70,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            10
+          ],
+          [
+            0,
+            1,
+            490
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.05000000074505806,
+              "g": 0.10000000149011612,
+              "b": 0.4000000059604645
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:37",
+        "name": "bar",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 140,
+        "height": 10,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            10
+          ],
+          [
+            0,
+            1,
+            535
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0.3499999940395355,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:38",
+        "name": "ink",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 70,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            170
+          ],
+          [
+            0,
+            1,
+            490
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.05000000074505806,
+              "g": 0.10000000149011612,
+              "b": 0.4000000059604645
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:39",
+        "name": "bar",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 140,
+        "height": 10,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            170
+          ],
+          [
+            0,
+            1,
+            535
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0.3499999940395355,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:40",
+        "name": "ink",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 70,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            330
+          ],
+          [
+            0,
+            1,
+            490
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.05000000074505806,
+              "g": 0.10000000149011612,
+              "b": 0.4000000059604645
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:41",
+        "name": "bar",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 140,
+        "height": 10,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            330
+          ],
+          [
+            0,
+            1,
+            535
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0.3499999940395355,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:42",
+        "name": "ink",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 70,
+        "height": 100,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            490
+          ],
+          [
+            0,
+            1,
+            490
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.05000000074505806,
+              "g": 0.10000000149011612,
+              "b": 0.4000000059604645
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L70 0 L70 100 L0 100 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:43",
+        "name": "bar",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 140,
+        "height": 10,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            490
+          ],
+          [
+            0,
+            1,
+            535
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0.3499999940395355,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L140 0 L140 10 L0 10 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:44",
+        "name": "radius 10",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 90,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            35
+          ],
+          [
+            0,
+            1,
+            30
+          ]
+        ],
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 10,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0.20000000298023224,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L90 0 L90 60 L0 60 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:45",
+        "name": "radius 20",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 90,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            195
+          ],
+          [
+            0,
+            1,
+            30
+          ]
+        ],
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 20,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0.20000000298023224,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L90 0 L90 60 L0 60 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:46",
+        "name": "radius 40",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 90,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            355
+          ],
+          [
+            0,
+            1,
+            30
+          ]
+        ],
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 40,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0.20000000298023224,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L90 0 L90 60 L0 60 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:47",
+        "name": "radius 4",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 90,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            515
+          ],
+          [
+            0,
+            1,
+            30
+          ]
+        ],
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 4,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0.20000000298023224,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L90 0 L90 60 L0 60 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:48",
+        "name": "no fill",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 90,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            35
+          ],
+          [
+            0,
+            1,
+            150
+          ]
+        ],
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 20,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": false,
+        "fills": [],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L90 0 L90 60 L0 60 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:49",
+        "name": "barely filled",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 90,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            195
+          ],
+          [
+            0,
+            1,
+            150
+          ]
+        ],
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 20,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0.009999999776482582,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L90 0 L90 60 L0 60 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:50",
+        "name": "stroke only",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 90,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            355
+          ],
+          [
+            0,
+            1,
+            150
+          ]
+        ],
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 20,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": false,
+        "fills": [],
+        "strokes": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0.4000000059604645,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0,
+              "g": 0.6000000238418579,
+              "b": 0.20000000298023224
+            }
+          }
+        ],
+        "strokeAlign": "CENTER",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L90 0 L90 60 L0 60 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L0 -8 L-8 -8 L-8 0 L0 0 Z M90 0 L98 0 L98 -8 L90 -8 L90 0 Z M90 60 L90 68 L98 68 L98 60 L90 60 Z M0 60 L-8 60 L-8 68 L0 68 L0 60 Z M0 0 L0 8 L90 8 L90 0 L90 -8 L0 -8 L0 0 Z M90 0 L82 0 L82 60 L90 60 L98 60 L98 0 L90 0 Z M90 60 L90 52 L0 52 L0 60 L0 68 L90 68 L90 60 Z M0 60 L8 60 L8 0 L0 0 L-8 0 L-8 60 L0 60 Z"
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "16:51",
+        "name": "opacity",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 0.5,
+        "blendMode": "PASS_THROUGH",
+        "width": 90,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            515
+          ],
+          [
+            0,
+            1,
+            150
+          ]
+        ],
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 20,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0.20000000298023224,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L90 0 L90 60 L0 60 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:52",
+        "name": "stack one",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 90,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            23
+          ],
+          [
+            0,
+            1,
+            262
+          ]
+        ],
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 12,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0.20000000298023224,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L90 0 L90 60 L0 60 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:53",
+        "name": "stack two",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 90,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            47
+          ],
+          [
+            0,
+            1,
+            280
+          ]
+        ],
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 12,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0.20000000298023224,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0,
+              "g": 1,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L90 0 L90 60 L0 60 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:54",
+        "name": "clipped filled parent",
+        "type": "FRAME",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 110,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            185
+          ],
+          [
+            0,
+            1,
+            260
+          ]
+        ],
+        "effects": [],
+        "clipsContent": true,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0.30000001192092896,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 0
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L110 0 L110 80 L0 80 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": [
+          {
+            "id": "16:55",
+            "name": "inside clip",
+            "type": "RECTANGLE",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "PASS_THROUGH",
+            "width": 90,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "effects": [
+              {
+                "type": "BACKGROUND_BLUR",
+                "visible": true,
+                "radius": 20,
+                "blurType": "NORMAL"
+              }
+            ],
+            "clipsContent": false,
+            "fills": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "opacity": 0.20000000298023224,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1
+                }
+              }
+            ],
+            "strokes": [],
+            "strokeAlign": "INSIDE",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L90 0 L90 60 L0 60 L0 0 Z"
+              }
+            ],
+            "strokeGeometry": [],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "16:56",
+        "name": "faded parent",
+        "type": "FRAME",
+        "visible": true,
+        "opacity": 0.5,
+        "blendMode": "PASS_THROUGH",
+        "width": 110,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            345
+          ],
+          [
+            0,
+            1,
+            260
+          ]
+        ],
+        "effects": [],
+        "clipsContent": false,
+        "fills": [],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L110 0 L110 80 L0 80 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": [
+          {
+            "id": "16:57",
+            "name": "inside faded",
+            "type": "RECTANGLE",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "PASS_THROUGH",
+            "width": 90,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "effects": [
+              {
+                "type": "BACKGROUND_BLUR",
+                "visible": true,
+                "radius": 20,
+                "blurType": "NORMAL"
+              }
+            ],
+            "clipsContent": false,
+            "fills": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "opacity": 0.20000000298023224,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1
+                }
+              }
+            ],
+            "strokes": [],
+            "strokeAlign": "INSIDE",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L90 0 L90 60 L0 60 L0 0 Z"
+              }
+            ],
+            "strokeGeometry": [],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "16:58",
+        "name": "shadowed",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 90,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            515
+          ],
+          [
+            0,
+            1,
+            270
+          ]
+        ],
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "visible": true,
+            "radius": 0,
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 1
+            },
+            "offset": {
+              "x": 10,
+              "y": 10
+            },
+            "spread": 0,
+            "blendMode": "NORMAL",
+            "showShadowBehindNode": false
+          },
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 20,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0.20000000298023224,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L90 0 L90 60 L0 60 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:59",
+        "name": "gradient",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 90,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            35
+          ],
+          [
+            0,
+            1,
+            390
+          ]
+        ],
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 20,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 0
+                },
+                "position": 0
+              },
+              {
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                },
+                "position": 1
+              }
+            ],
+            "gradientTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L90 0 L90 60 L0 60 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:60",
+        "name": "rotated round",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 90,
+        "height": 60,
+        "relativeTransform": [
+          [
+            0.9659258723258972,
+            0.2588190734386444,
+            203
+          ],
+          [
+            -0.2588190734386444,
+            0.9659258723258972,
+            404
+          ]
+        ],
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 20,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0.20000000298023224,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 20 C0 8.9543 8.95431 0 20 0 L70 0 C81.0457 0 90 8.95431 90 20 L90 40 C90 51.0457 81.0457 60 70 60 L20 60 C8.9543 60 0 51.0457 0 40 L0 20 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:61",
+        "name": "frosted frame",
+        "type": "FRAME",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 110,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            345
+          ],
+          [
+            0,
+            1,
+            380
+          ]
+        ],
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 20,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": true,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0.20000000298023224,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L110 0 L110 80 L0 80 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": [
+          {
+            "id": "16:62",
+            "name": "child",
+            "type": "RECTANGLE",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "PASS_THROUGH",
+            "width": 70,
+            "height": 40,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                60
+              ],
+              [
+                0,
+                1,
+                -10
+              ]
+            ],
+            "effects": [],
+            "clipsContent": false,
+            "fills": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 0.800000011920929,
+                  "g": 0,
+                  "b": 0.5
+                }
+              }
+            ],
+            "strokes": [],
+            "strokeAlign": "INSIDE",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L70 0 L70 40 L0 40 L0 0 Z"
+              }
+            ],
+            "strokeGeometry": [],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "16:63",
+        "name": "blurred parent",
+        "type": "FRAME",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 110,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            505
+          ],
+          [
+            0,
+            1,
+            380
+          ]
+        ],
+        "effects": [
+          {
+            "type": "LAYER_BLUR",
+            "visible": true,
+            "radius": 6,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": false,
+        "fills": [],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L110 0 L110 80 L0 80 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": [
+          {
+            "id": "16:64",
+            "name": "inside blurred",
+            "type": "RECTANGLE",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "PASS_THROUGH",
+            "width": 90,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "effects": [
+              {
+                "type": "BACKGROUND_BLUR",
+                "visible": true,
+                "radius": 20,
+                "blurType": "NORMAL"
+              }
+            ],
+            "clipsContent": false,
+            "fills": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "opacity": 0.20000000298023224,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1
+                }
+              }
+            ],
+            "strokes": [],
+            "strokeAlign": "INSIDE",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L90 0 L90 60 L0 60 L0 0 Z"
+              }
+            ],
+            "strokeGeometry": [],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "16:65",
+        "name": "canvas edge",
+        "type": "RECTANGLE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 90,
+        "height": 60,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            -25
+          ],
+          [
+            0,
+            1,
+            570
+          ]
+        ],
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "visible": true,
+            "radius": 20,
+            "blurType": "NORMAL"
+          }
+        ],
+        "clipsContent": false,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0.20000000298023224,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L90 0 L90 60 L0 60 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": []
+      },
+      {
+        "id": "16:66",
+        "name": "shadow parent",
+        "type": "FRAME",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 110,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            185
+          ],
+          [
+            0,
+            1,
+            500
+          ]
+        ],
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "visible": true,
+            "radius": 0,
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 1
+            },
+            "offset": {
+              "x": 10,
+              "y": 10
+            },
+            "spread": 0,
+            "blendMode": "NORMAL",
+            "showShadowBehindNode": false
+          }
+        ],
+        "clipsContent": false,
+        "fills": [],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L110 0 L110 80 L0 80 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": [
+          {
+            "id": "16:67",
+            "name": "inside shadow",
+            "type": "RECTANGLE",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "PASS_THROUGH",
+            "width": 90,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                10
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "effects": [
+              {
+                "type": "BACKGROUND_BLUR",
+                "visible": true,
+                "radius": 20,
+                "blurType": "NORMAL"
+              }
+            ],
+            "clipsContent": false,
+            "fills": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "opacity": 0.20000000298023224,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1
+                }
+              }
+            ],
+            "strokes": [],
+            "strokeAlign": "INSIDE",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L90 0 L90 60 L0 60 L0 0 Z"
+              }
+            ],
+            "strokeGeometry": [],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "16:71",
+        "name": "blend parent",
+        "type": "FRAME",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "width": 110,
+        "height": 80,
+        "relativeTransform": [
+          [
+            1,
+            0,
+            505
+          ],
+          [
+            0,
+            1,
+            500
+          ]
+        ],
+        "effects": [],
+        "clipsContent": true,
+        "fills": [],
+        "strokes": [],
+        "strokeAlign": "INSIDE",
+        "fillGeometry": [
+          {
+            "windingRule": "NONZERO",
+            "data": "M0 0 L110 0 L110 80 L0 80 L0 0 Z"
+          }
+        ],
+        "strokeGeometry": [],
+        "children": [
+          {
+            "id": "16:72",
+            "name": "inside empty clip",
+            "type": "RECTANGLE",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "PASS_THROUGH",
+            "width": 90,
+            "height": 60,
+            "relativeTransform": [
+              [
+                1,
+                0,
+                40
+              ],
+              [
+                0,
+                1,
+                10
+              ]
+            ],
+            "effects": [
+              {
+                "type": "BACKGROUND_BLUR",
+                "visible": true,
+                "radius": 20,
+                "blurType": "NORMAL"
+              }
+            ],
+            "clipsContent": false,
+            "fills": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "opacity": 0.20000000298023224,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1
+                }
+              }
+            ],
+            "strokes": [],
+            "strokeAlign": "INSIDE",
+            "fillGeometry": [
+              {
+                "windingRule": "NONZERO",
+                "data": "M0 0 L90 0 L90 60 L0 60 L0 0 Z"
+              }
+            ],
+            "strokeGeometry": [],
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

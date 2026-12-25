@@ -63,7 +63,7 @@ public struct Track: Codable, Equatable, Sendable {
         return zip(a.value,b.value).map { $0 + ($1-$0)*t }
     }
 }
-public struct Binding: Codable, Equatable, Sendable {
+public struct MettleBinding: Codable, Equatable, Sendable {
     public var field: String
     public var base: [Double]
     public var tracks: [Track]
@@ -122,6 +122,14 @@ public struct NodeState: Sendable {
     public var colors: [String: RGBA]
 }
 public extension Node {
+    var hasShadows: Bool { !(shadows ?? []).isEmpty || children.contains(where: \.hasShadows) }
+    var hasMask: Bool { mask != nil || children.contains(where: \.hasMask) }
+    var hasBlend: Bool {
+        blend != nil || draws.contains { $0.paint.blend != nil } || (shadows ?? []).contains { $0.blend != nil } || children.contains(where: \.hasBlend)
+    }
+    var hasBlur: Bool { (blur ?? 0) > 0 || (backgroundBlur ?? 0) > 0 || children.contains(where: \.hasBlur) }
+    var hasBackgroundBlur: Bool { (backgroundBlur ?? 0) > 0 || children.contains(where: \.hasBackgroundBlur) }
+    var hasMotion: Bool { !bindings.isEmpty || children.contains(where: \.hasMotion) }
     func evaluate(at time: Double) -> NodeState {
         var matrix = transform
         var alpha = opacity
