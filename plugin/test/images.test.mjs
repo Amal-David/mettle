@@ -56,7 +56,10 @@ test('a shadow is refused only where Figma casts more than the visible photo',as
 test('images over the player limits are reported before export',()=>{
   const heavy=extra=>({...layer(),images:{photo:picture(extra)}});
   assert.deepEqual(errors(compileScene(heavy({data:'A'.repeat(29*1024*1024)}))),['IMAGE_BYTES']);
-  assert.deepEqual(errors(compileScene(heavy({width:10000,height:10000}))),['IMAGE_BYTES']);
+  assert.deepEqual(errors(compileScene(heavy({width:5000,height:100}))),['IMAGE_BYTES'],'too long on one side');
+  const many=Array.from({length:5},(_,i)=>'photo'+i);
+  const album={...layer(),fills:many.flatMap(hash=>fill({imageHash:hash})),images:Object.fromEntries(many.map(hash=>[hash,picture({width:4096,height:4096})]))};
+  assert.deepEqual(errors(compileScene(album)),['IMAGE_BYTES'],'too many pixels together');
 });
 test('a transition keeps the pictures of both states and refuses to swap one',()=>{
   const a=shot(),b=shot(undefined,{relativeTransform:[[1,0,9],[0,1,0]]});

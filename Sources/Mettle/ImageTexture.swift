@@ -31,7 +31,8 @@ enum ImageTexture {
         // Phones store photos sideways and record how to turn them.
         let orientation = info[kCGImagePropertyOrientation] as? Int ?? 1
         // Checked before decoding, so a small file cannot expand into a huge picture.
-        guard (orientation >= 5 ? [height,width] : [width,height]) == [asset.width,asset.height] else {
+        let turned = orientation >= 5
+        guard asset.width == (turned ? height : width), asset.height == (turned ? width : height) else {
             throw SceneError.invalid("Image \(id) does not have the size the scene gives")
         }
         // ImageIO fills the rest of a file that was cut short with blank pixels and does not always

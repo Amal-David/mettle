@@ -348,12 +348,14 @@ export function compileScene(snapshot,options={}) {
   return {format:'figma-metal',version:hasBlur?5:used.size?4:hasShadows?3:2,scenes:[scene],diagnostics,sourceMotion,motionSupport:{...MOTION_SUPPORT},exporter:{name:'Mettle',version:'0.3.0',source:'Figma Plugin API'}};
 }
 
-/** The player refuses more than 1024 images, more than 64 megapixels and files over 32 MiB, of which 4 are left for the artwork. */
+/** The player refuses more than 1024 images, images over 4096 pixels on a side, more than 64 megapixels and files over 32 MiB, of which 4 are left for the artwork. */
 function checkImageLimits(scene,node,report) {
   const size=Object.values(scene.images).reduce((total,image)=>total+image.data.length,0);
   if(size>28*1024*1024) report('error','IMAGE_BYTES',node,`The images take ${Math.ceil(size/1024/1024)} MB in this export; the limit is 28 MB.`);
   const count=Object.keys(scene.images).length;
   if(count>1024) report('error','IMAGE_BYTES',node,`This export has ${count} different images; the limit is 1024.`);
+  const largest=Math.max(...Object.values(scene.images).flatMap(image=>[image.width,image.height]));
+  if(largest>4096) report('error','IMAGE_BYTES',node,`An image in this export is ${largest} pixels on its longer side; the limit is 4096.`);
   const pixels=Object.values(scene.images).reduce((total,image)=>total+image.width*image.height,0);
   if(pixels>64*1024*1024) report('error','IMAGE_BYTES',node,'The images in this export have more than 64 megapixels in total, the limit for graphics memory.');
 }
