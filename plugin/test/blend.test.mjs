@@ -56,6 +56,8 @@ test('a plain rectangle as a luminance mask warns that Figma may ignore its brig
 });
 test('the plugin reads blend modes',async()=>{
   const {captureNode}=createCapture({mixed:Symbol()});
-  const document=compileScene(await captureNode(frame('root',[shape('a',{blendMode:'COLOR_DODGE'})]),{includeMotion:false}));
-  assert.deepEqual(codes(document),[]);assert.equal(blend(document,'a'),'colorDodge');
+  const effects=[{type:'DROP_SHADOW',visible:true,radius:4,spread:0,color:{r:0,g:0,b:0,a:1},offset:{x:0,y:2},blendMode:'MULTIPLY'}];
+  const source=shape('a',{blendMode:'COLOR_DODGE',fills:[fill({blendMode:'OVERLAY'})],effects});
+  const document=compileScene(await captureNode(frame('root',[source]),{includeMotion:false})),a=find(document.scenes[0].root,'a');
+  assert.deepEqual(codes(document),[]);assert.deepEqual([a.blend,a.draws[0].paint.blend,a.shadows[0].blend],['colorDodge','overlay','multiply']);
 });

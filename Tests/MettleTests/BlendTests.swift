@@ -40,14 +40,20 @@ final class BlendTests: XCTestCase {
     }
     /// A screenful of blended layers, inside a rounded screen that needs textures of its own.
     func testManyBlendedLayersRenderAtDeviceSizes() throws {
-        for (width, height, scale, opacity) in [(1206,2622,1,0.5),(1206,2622,2,1),(2064,2752,1,0.5),(3840,2160,1,1)] {
+        for (width, height, scale, opacity, clips) in [(1206,2622,1,0.5,true),(1206,2622,2,1,false),(2064,2752,1,0.5,true),(3840,2160,1,1,true),(3840,2160,1,0.5,false),(1206,2622,2,0.5,true)] {
             let canvas = Point(390,390*Double(height)/Double(width))
-            let clip = scale == 2 ? [] : [VectorPath("M9 0L\(canvas.x) 0L\(canvas.x) \(canvas.y)L0 \(canvas.y)L0 9Z")]
+            let clip = !clips ? [] : [VectorPath("M9 0L\(canvas.x) 0L\(canvas.x) \(canvas.y)L0 \(canvas.y)L0 9Z")]
             let layers = (0..<40).map { box("layer\($0)",canvas,color: RGBA(0.98,0.98,0.98),blend: "multiply") }
             let scene = MettleScene(width: canvas.x, height: canvas.y, root: Node(id: "root", children: [
                 box("back",canvas), Node(id: "card", opacity: opacity, clip: clip, children: layers)
             ]))
-            let frame = try MetalRenderer(scene: scene, rasterScale: scale).pixels(width: width, height: height, time: 0)
+            let renderer = try MetalRenderer(scene: scene, rasterScale: scale)
+            if scale == 2, clips {
+                // Needs more textures than the memory limit allows, which must be an error and not a wrong picture.
+                XCTAssertThrowsError(try renderer.pixels(width: width, height: height, time: 0)) { XCTAssertTrue("\($0)".contains("budget")) }
+                continue
+            }
+            let frame = try renderer.pixels(width: width, height: height, time: 0)
             // 0.98 to the power 40, in 8-bit steps.
             let dark = (0..<40).reduce(255.0) { value, _ in (value*0.98).rounded() }
             XCTAssertEqual(Int(frame[(height/2*width+width/2)*4]), Int(dark*opacity+255*(1-opacity)), accuracy: 12, "\(width)x\(height), scale \(scale)")

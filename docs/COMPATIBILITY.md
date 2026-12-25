@@ -18,6 +18,7 @@ The October Community pass adds replayable source bundles, verified descendant p
 | Shadow on an opaque picture that leaves part of its layer empty | Error, unless a filled frame that clips it is behind it. Transparent PNGs cast from their visible pixels. |
 | Videos, patterns, shader fills | Error. |
 | Blend modes | All of Figma's modes on layers, groups, frames, fills, strokes, gradients, images and shadows. Compared with five Figma frames in `fixtures/blend`. |
+| Full-screen blended layer inside a full-screen faded or clipped parent | Can exceed the memory limit, which stops rendering with an error. Seen at 1206×2622 with High quality, and at 3840×2160 when the parent is both faded and clipped. |
 | Blend mode on the exported frame itself | Exported with a warning and left out; there is nothing beneath it. |
 | Blend mode that differs between two Smart Animate states | Error. |
 | Frame clipsContent | Native child clipping using source fill geometry. |
